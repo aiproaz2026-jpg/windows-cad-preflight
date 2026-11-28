@@ -143,7 +143,7 @@ class Equip3D(object):
             od = F3.PIPE_OD[preset]; ro = od / 2.0; ri = ro - F3.WALL_SCH40[preset]
             obj.FaceToFace = ff; obj.FlangeOD = f['od']; obj.FlangeThickness = f['thickness_min']; obj.BoltCircle = f['bolt_circle']
             obj.BoltHoleDiameter = f['hole_dia']; obj.BoltHoles = f['holes']; obj.Bore = 2 * ri
-            bd = round(1.5 * od, 1)
+            bd = round(min(1.5 * od, 0.85 * f['od']), 1)  # v21cn fix: v21cl NPS 10 gate valve failed (1.5*OD 409.6 > flange OD 406.4)
             obj.BodyDiameter = bd; obj.StemDiameter = max(6.0, round(0.2 * 2 * ri, 1))
             if k == 'gate_valve':
                 obj.BonnetDiameter = round(0.7 * bd, 1); obj.BonnetHeight = round(0.8 * bd, 1); obj.StemHeight = round(1.2 * bd, 1)
