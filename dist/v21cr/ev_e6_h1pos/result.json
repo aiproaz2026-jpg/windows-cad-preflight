@@ -1,0 +1,765 @@
+{
+ "done": true,
+ "note": "UNTESTED: written by a code-only writer; CI has not run this file.",
+ "out": "C:/seed/ev_e6_h1pos",
+ "scripts_dir": "C:/gsrc_e6_h1pos",
+ "passes": [
+  "off"
+ ],
+ "sheets_measured": 1,
+ "sheets_failed": 0,
+ "skipped": [],
+ "pass_failures": [],
+ "summary": [
+  {
+   "sheet": "gallery_elec6",
+   "pass": "off",
+   "before": {
+    "wires": 14,
+    "overlap_pairs": 1,
+    "overlap_mm": 0.0,
+    "junction_overlaps": 0,
+    "junction_mm": 0,
+    "crossings": 2,
+    "segments_in_foreign_box": 0,
+    "min_clearance_mm": 230.0,
+    "min_clearance_who": [
+     [
+      230.0,
+      "TerminalWire013",
+      "KR1",
+      [
+       [
+        5240.0,
+        -720.0
+       ],
+       [
+        6060.0,
+        -720.0
+       ]
+      ],
+      [
+       5537.0,
+       -490.0,
+       5663.0,
+       -410.0
+      ]
+     ],
+     [
+      252.0,
+      "TerminalWire009",
+      "H1",
+      [
+       [
+        5165.0,
+        -450.0
+       ],
+       [
+        5165.0,
+        -450.0
+       ]
+      ],
+      [
+       5157.0,
+       -738.0,
+       5243.0,
+       -702.0
+      ]
+     ],
+     [
+      252.0,
+      "TerminalWire010",
+      "H1",
+      [
+       [
+        5235.0,
+        -450.0
+       ],
+       [
+        5391.5,
+        -450.0
+       ]
+      ],
+      [
+       5157.0,
+       -738.0,
+       5243.0,
+       -702.0
+      ]
+     ]
+    ],
+    "plan_matches_shape": 0,
+    "plan_checked": 14,
+    "device_boxes": 10,
+    "label_boxes": 40
+   },
+   "after": {
+    "wires": 14,
+    "overlap_pairs": 0,
+    "overlap_mm": 0,
+    "junction_overlaps": 2,
+    "junction_mm": 23.0,
+    "crossings": 7,
+    "segments_in_foreign_box": 0,
+    "min_clearance_mm": 230.0,
+    "min_clearance_who": [
+     [
+      230.0,
+      "TerminalWire013",
+      "KR1",
+      [
+       [
+        5240.0,
+        -720.0
+       ],
+       [
+        6075.0,
+        -720.0
+       ]
+      ],
+      [
+       5537.0,
+       -490.0,
+       5663.0,
+       -410.0
+      ]
+     ],
+     [
+      252.0,
+      "TerminalWire009",
+      "H1",
+      [
+       [
+        4860.0,
+        -450.0
+       ],
+       [
+        5165.0,
+        -450.0
+       ]
+      ],
+      [
+       5157.0,
+       -738.0,
+       5243.0,
+       -702.0
+      ]
+     ],
+     [
+      252.0,
+      "TerminalWire010",
+      "H1",
+      [
+       [
+        5235.0,
+        -450.0
+       ],
+       [
+        5526.0,
+        -450.0
+       ]
+      ],
+      [
+       5157.0,
+       -738.0,
+       5243.0,
+       -702.0
+      ]
+     ]
+    ],
+    "plan_matches_shape": 14,
+    "plan_checked": 14,
+    "device_boxes": 10,
+    "label_boxes": 40
+   },
+   "reroute_rows": 14,
+   "reroute_plan_matches_shape": 14,
+   "wires_changed_by_reroute": 14,
+   "pdf": "C:/seed/ev_e6_h1pos/gallery_elec6_A3.pdf"
+  }
+ ],
+ "sheets": {
+  "gallery_elec6": {
+   "script": "C:/gsrc_e6_h1pos\\gallery_elec6.py",
+   "doc": "VF",
+   "passes": {
+    "off": {
+     "before": {
+      "wires": 14,
+      "overlap_pairs": 1,
+      "overlap_mm": 0.0,
+      "junction_overlaps": 0,
+      "junction_mm": 0,
+      "crossings": 2,
+      "segments_in_foreign_box": 0,
+      "min_clearance_mm": 230.0,
+      "min_clearance_who": [
+       [
+        230.0,
+        "TerminalWire013",
+        "KR1",
+        [
+         [
+          5240.0,
+          -720.0
+         ],
+         [
+          6060.0,
+          -720.0
+         ]
+        ],
+        [
+         5537.0,
+         -490.0,
+         5663.0,
+         -410.0
+        ]
+       ],
+       [
+        252.0,
+        "TerminalWire009",
+        "H1",
+        [
+         [
+          5165.0,
+          -450.0
+         ],
+         [
+          5165.0,
+          -450.0
+         ]
+        ],
+        [
+         5157.0,
+         -738.0,
+         5243.0,
+         -702.0
+        ]
+       ],
+       [
+        252.0,
+        "TerminalWire010",
+        "H1",
+        [
+         [
+          5235.0,
+          -450.0
+         ],
+         [
+          5391.5,
+          -450.0
+         ]
+        ],
+        [
+         5157.0,
+         -738.0,
+         5243.0,
+         -702.0
+        ]
+       ]
+      ],
+      "plan_matches_shape": 0,
+      "plan_checked": 14,
+      "device_boxes": 10,
+      "label_boxes": 40
+     },
+     "after": {
+      "wires": 14,
+      "overlap_pairs": 0,
+      "overlap_mm": 0,
+      "junction_overlaps": 2,
+      "junction_mm": 23.0,
+      "crossings": 7,
+      "segments_in_foreign_box": 0,
+      "min_clearance_mm": 230.0,
+      "min_clearance_who": [
+       [
+        230.0,
+        "TerminalWire013",
+        "KR1",
+        [
+         [
+          5240.0,
+          -720.0
+         ],
+         [
+          6075.0,
+          -720.0
+         ]
+        ],
+        [
+         5537.0,
+         -490.0,
+         5663.0,
+         -410.0
+        ]
+       ],
+       [
+        252.0,
+        "TerminalWire009",
+        "H1",
+        [
+         [
+          4860.0,
+          -450.0
+         ],
+         [
+          5165.0,
+          -450.0
+         ]
+        ],
+        [
+         5157.0,
+         -738.0,
+         5243.0,
+         -702.0
+        ]
+       ],
+       [
+        252.0,
+        "TerminalWire010",
+        "H1",
+        [
+         [
+          5235.0,
+          -450.0
+         ],
+         [
+          5526.0,
+          -450.0
+         ]
+        ],
+        [
+         5157.0,
+         -738.0,
+         5243.0,
+         -702.0
+        ]
+       ]
+      ],
+      "plan_matches_shape": 14,
+      "plan_checked": 14,
+      "device_boxes": 10,
+      "label_boxes": 40
+     },
+     "wires_changed_by_reroute": 14,
+     "routed": 14,
+     "fallback": [],
+     "reroute_plan_matches_shape": 14,
+     "hook_installed_at_build": false,
+     "per_wire": [
+      {
+       "wire": "W1",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 15.6,
+       "strict": "strict",
+       "path": [
+        [
+         4060.0,
+         21.0
+        ],
+        [
+         4426.0,
+         21.0
+        ],
+        [
+         4426.0,
+         42.0
+        ],
+        [
+         4440.0,
+         42.0
+        ]
+       ]
+      },
+      {
+       "wire": "W2",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 15.6,
+       "strict": "strict",
+       "path": [
+        [
+         4060.0,
+         -7.0
+        ],
+        [
+         4412.0,
+         -7.0
+        ],
+        [
+         4412.0,
+         28.0
+        ],
+        [
+         4440.0,
+         28.0
+        ]
+       ]
+      },
+      {
+       "wire": "W3",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 15.6,
+       "strict": "strict",
+       "path": [
+        [
+         4060.0,
+         -35.0
+        ],
+        [
+         4398.0,
+         -35.0
+        ],
+        [
+         4398.0,
+         14.0
+        ],
+        [
+         4440.0,
+         14.0
+        ]
+       ]
+      },
+      {
+       "wire": "W4",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 31.3,
+       "strict": "strict",
+       "path": [
+        [
+         4560.0,
+         0.0
+        ],
+        [
+         5026.0,
+         0.0
+        ],
+        [
+         5026.0,
+         18.0
+        ],
+        [
+         5040.0,
+         18.0
+        ]
+       ]
+      },
+      {
+       "wire": "W5",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 19.3,
+       "strict": "strict",
+       "path": [
+        [
+         4560.0,
+         -14.0
+        ],
+        [
+         5034.0,
+         -14.0
+        ],
+        [
+         5034.0,
+         6.0
+        ],
+        [
+         5040.0,
+         6.0
+        ]
+       ]
+      },
+      {
+       "wire": "W6",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 27.8,
+       "strict": "strict",
+       "path": [
+        [
+         4560.0,
+         -28.0
+        ],
+        [
+         5026.0,
+         -28.0
+        ],
+        [
+         5026.0,
+         -6.0
+        ],
+        [
+         5040.0,
+         -6.0
+        ]
+       ]
+      },
+      {
+       "wire": "W7",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 168.1,
+       "strict": "strict",
+       "path": [
+        [
+         4440.0,
+         -42.0
+        ],
+        [
+         4384.0,
+         -42.0
+        ],
+        [
+         4384.0,
+         -47.0
+        ],
+        [
+         5034.0,
+         -47.0
+        ],
+        [
+         5034.0,
+         -18.0
+        ],
+        [
+         5040.0,
+         -18.0
+        ]
+       ]
+      },
+      {
+       "wire": "W8",
+       "points": 2,
+       "routed": true,
+       "reason": "straight",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4060.0,
+         -450.0
+        ],
+        [
+         4360.0,
+         -450.0
+        ]
+       ]
+      },
+      {
+       "wire": "W9",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 129.1,
+       "strict": "strict",
+       "path": [
+        [
+         4440.0,
+         -450.0
+        ],
+        [
+         4759.0,
+         -450.0
+        ],
+        [
+         4759.0,
+         -475.0
+        ],
+        [
+         4869.0,
+         -475.0
+        ],
+        [
+         4869.0,
+         -435.0
+        ],
+        [
+         4860.0,
+         -435.0
+        ]
+       ]
+      },
+      {
+       "wire": "W10",
+       "points": 2,
+       "routed": true,
+       "reason": "straight",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4860.0,
+         -450.0
+        ],
+        [
+         5165.0,
+         -450.0
+        ]
+       ]
+      },
+      {
+       "wire": "W11",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 15.6,
+       "strict": "strict",
+       "path": [
+        [
+         5235.0,
+         -450.0
+        ],
+        [
+         5526.0,
+         -450.0
+        ],
+        [
+         5526.0,
+         -440.0
+        ],
+        [
+         5540.0,
+         -440.0
+        ]
+       ]
+      },
+      {
+       "wire": "W12",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         5660.0,
+         -460.0
+        ],
+        [
+         6069.0,
+         -460.0
+        ],
+        [
+         6069.0,
+         -450.0
+        ],
+        [
+         6060.0,
+         -450.0
+        ]
+       ]
+      },
+      {
+       "wire": "W13",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 78.1,
+       "strict": "strict",
+       "path": [
+        [
+         5235.0,
+         -450.0
+        ],
+        [
+         5249.0,
+         -450.0
+        ],
+        [
+         5249.0,
+         -696.0
+        ],
+        [
+         5153.0,
+         -696.0
+        ],
+        [
+         5153.0,
+         -720.0
+        ],
+        [
+         5160.0,
+         -720.0
+        ]
+       ]
+      },
+      {
+       "wire": "W14",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 282.8,
+       "strict": "strict",
+       "path": [
+        [
+         5240.0,
+         -720.0
+        ],
+        [
+         6075.0,
+         -720.0
+        ],
+        [
+         6075.0,
+         -450.0
+        ],
+        [
+         6060.0,
+         -450.0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "pdf": "C:/seed/ev_e6_h1pos/gallery_elec6_A3.pdf",
+   "pdf_bytes": 25903,
+   "demo": {
+    "error": null,
+    "demo_done": true,
+    "demo_error": null,
+    "demo_sheet": null,
+    "demo_route_findings": 5,
+    "stdout_tail": "{\"done\": true, \"term_table\": 71, \"netlist\": 14, \"route\": 5, \"devices\": 10, \"wires\": 14, \"pdf_bytes\": 26864}\n"
+   }
+  }
+ },
+ "freecad": "1.1.4",
+ "preset_name": "balanced",
+ "preset": {
+  "NEAR": 12.0,
+  "LANE": 8.0,
+  "CROSS": 120.0,
+  "OVERLAP": 2000.0,
+  "STUB": 14.0
+ },
+ "call_site_present": true,
+ "scripts_seen": [
+  "gallery_elec6.py"
+ ]
+}
