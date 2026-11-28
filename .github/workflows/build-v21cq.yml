@@ -1,0 +1,52 @@
+name: Build v21cq (lean) motor starters layout variants on the installed v21cn app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21cq:
+    runs-on: windows-2022
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21cn installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r4 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21cn.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: Motor starters layout variants (metrics, headless)
+        continue-on-error: true
+        timeout-minutes: 50
+        shell: pwsh
+        run: |
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $env:PYTHONUTF8 = '1'; $env:GALLERY_PASSES = 'off'
+          New-Item -ItemType Directory -Force C:/seed | Out-Null
+          Copy-Item patches/v118/gallery_metrics.py C:/gallery_metrics.py -Force
+          New-Item -ItemType Directory -Force C:/gallery_ms | Out-Null
+          Copy-Item patches/v133/demo_motor_starters.py C:/gallery_ms/demo_motor_starters.py -Force
+          $env:GALLERY_SCRIPTS = 'C:/gallery_ms'
+          foreach ($v in @('base','swap_km','wide','swap_wide','kmoff','kmoff_wide')) {
+            $d = "C:/seed/msv_" + $v
+            New-Item -ItemType Directory -Force $d | Out-Null
+            $env:GALLERY_METRICS_OUT = $d; $env:MS_VARIANT = $v; $env:MS_OUT = "$d/sheet"
+            $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/gallery_metrics.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput "$d/out.txt" -RedirectStandardError "$d/err.txt"
+            if (-not $pr.WaitForExit(600000)) { $pr.Kill(); "timeout" | Set-Content "$d/timeout.txt" }
+            "variant $v done"
+          }
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21cq
+          for d in /c/seed/msv_*; do [ -d "$d" ] && { mkdir -p dist/v21cq/$(basename $d); cp $d/result.json $d/out.txt $d/err.txt dist/v21cq/$(basename $d)/ 2>/dev/null || true; }; done
+          git config user.name ci; git config user.email ci@example.invalid
+          git add dist
+          git commit -m "Add v21cq motor starters variant evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
