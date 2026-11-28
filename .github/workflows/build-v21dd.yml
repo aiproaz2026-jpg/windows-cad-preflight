@@ -1,0 +1,56 @@
+name: Build v21dd (lean) best-of-N ordering router (v146 with foreign-box gap guard) on all 15 sheets on the installed v21cn app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21dd:
+    runs-on: windows-2022
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21cn installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r4 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21cn.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: elec6 and elec8 variants (metrics, headless)
+        continue-on-error: true
+        timeout-minutes: 70
+        shell: pwsh
+        run: |
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $te = Get-ChildItem C:/DeltaTest -Recurse -Filter term_ends2.py | Select-Object -First 1
+          Copy-Item patches/v146/wire_route.py (Join-Path $te.DirectoryName 'wire_route.py') -Force
+          python -m py_compile (Join-Path $te.DirectoryName 'wire_route.py')
+          $env:PYTHONUTF8 = '1'; $env:GALLERY_PASSES = 'off'
+          Copy-Item patches/v118/gallery_metrics.py C:/gallery_metrics.py -Force
+          New-Item -ItemType Directory -Force C:/seed, C:/gallery_src | Out-Null
+          $scripts = @('patches/v64/gallery_elec2.py','patches/v64/gallery_elec3.py','patches/v70_elec4.py','patches/v71/elec5.py','patches/v75/demos/gallery_elec6.py','patches/v119/demos/gallery_elec7.py','patches/v119/demos/gallery_elec8.py','patches/v114/gallery_terms.py','patches/v137/demo_control_panel.py','patches/v76/demo_motor_starters.py','patches/v76/demo_dol_vertical.py','patches/v62/elec_sheet.py','patches/v60/elec60.py','patches/v75/iec45/elec_iec4_ci.py','patches/v75/iec_full/elec72.py')
+          foreach ($s in $scripts) { if (Test-Path $s) { Copy-Item $s ("C:/gallery_src/" + (Split-Path $s -Leaf)) -Force; "staged $s" } else { "missing (skipped): $s" } }
+          $env:GALLERY_SCRIPTS = 'C:/gallery_src'
+          $variants = @(@{n='b3'; of='doc,long-first,short-first'})
+          foreach ($v in $variants) {
+            $d = "C:/seed/zv_" + $v.n
+            New-Item -ItemType Directory -Force $d | Out-Null
+            $env:GALLERY_METRICS_OUT = $d; $env:WIRE_RIPUP = '1'; $env:WIRE_BESTOF = $v.of
+            $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/gallery_metrics.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput "$d/out.txt" -RedirectStandardError "$d/err.txt"
+            if (-not $pr.WaitForExit(1500000)) { $pr.Kill(); "timeout" | Set-Content "$d/timeout.txt" }
+            "variant $($v.n) done"
+          }
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21dd
+          for d in /c/seed/zv_*; do [ -d "$d" ] && { mkdir -p dist/v21dd/$(basename $d); cp $d/result.json $d/out.txt $d/err.txt $d/ripup.log dist/v21dd/$(basename $d)/ 2>/dev/null || true; }; done
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21dd elec6/elec8 variant evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
