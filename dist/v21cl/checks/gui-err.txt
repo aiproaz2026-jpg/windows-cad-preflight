@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\DeltaTest\Mod\DeltaEngineering\DeltaEngineering\equipment3d.py", line 173, in execute
+    self._build(obj)
+  File "C:\DeltaTest\Mod\DeltaEngineering\DeltaEngineering\equipment3d.py", line 195, in _build
+    self.exec_valve(obj, k)
+  File "C:\DeltaTest\Mod\DeltaEngineering\DeltaEngineering\equipment3d.py", line 203, in exec_valve
+    raise ValueError('Invalid valve dimensions')
+<class 'ValueError'>: Invalid valve dimensions
+محبس بوابة (عام) 10: Invalid valve dimensions
