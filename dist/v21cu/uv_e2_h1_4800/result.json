@@ -1,0 +1,641 @@
+{
+ "done": true,
+ "note": "UNTESTED: written by a code-only writer; CI has not run this file.",
+ "out": "C:/seed/uv_e2_h1_4800",
+ "scripts_dir": "C:/gsrc_e2_h1_4800",
+ "passes": [
+  "off"
+ ],
+ "sheets_measured": 1,
+ "sheets_failed": 0,
+ "skipped": [],
+ "pass_failures": [],
+ "summary": [
+  {
+   "sheet": "gallery_elec2",
+   "pass": "off",
+   "before": {
+    "wires": 10,
+    "overlap_pairs": 1,
+    "overlap_mm": 0.0,
+    "junction_overlaps": 0,
+    "junction_mm": 0,
+    "crossings": 0,
+    "segments_in_foreign_box": 0,
+    "min_clearance_mm": 230.0,
+    "min_clearance_who": [
+     [
+      230.0,
+      "TerminalWire009",
+      "KM1-coil",
+      [
+       [
+        4840.0,
+        -720.0
+       ],
+       [
+        5660.0,
+        -720.0
+       ]
+      ],
+      [
+       5137.0,
+       -490.0,
+       5263.0,
+       -410.0
+      ]
+     ],
+     [
+      252.0,
+      "TerminalWire005",
+      "H1",
+      [
+       [
+        4765.0,
+        -450.0
+       ],
+       [
+        4765.0,
+        -450.0
+       ]
+      ],
+      [
+       4757.0,
+       -738.0,
+       4843.0,
+       -702.0
+      ]
+     ],
+     [
+      252.0,
+      "TerminalWire006",
+      "H1",
+      [
+       [
+        4835.0,
+        -450.0
+       ],
+       [
+        4991.5,
+        -450.0
+       ]
+      ],
+      [
+       4757.0,
+       -738.0,
+       4843.0,
+       -702.0
+      ]
+     ]
+    ],
+    "plan_matches_shape": 0,
+    "plan_checked": 10,
+    "device_boxes": 11,
+    "label_boxes": 30
+   },
+   "after": {
+    "wires": 10,
+    "overlap_pairs": 0,
+    "overlap_mm": 0,
+    "junction_overlaps": 2,
+    "junction_mm": 23.0,
+    "crossings": 0,
+    "segments_in_foreign_box": 0,
+    "min_clearance_mm": 230.0,
+    "min_clearance_who": [
+     [
+      230.0,
+      "TerminalWire009",
+      "KM1-coil",
+      [
+       [
+        4840.0,
+        -720.0
+       ],
+       [
+        5677.0,
+        -720.0
+       ]
+      ],
+      [
+       5137.0,
+       -490.0,
+       5263.0,
+       -410.0
+      ]
+     ],
+     [
+      252.0,
+      "TerminalWire005",
+      "H1",
+      [
+       [
+        4440.0,
+        -450.0
+       ],
+       [
+        4765.0,
+        -450.0
+       ]
+      ],
+      [
+       4757.0,
+       -738.0,
+       4843.0,
+       -702.0
+      ]
+     ],
+     [
+      252.0,
+      "TerminalWire006",
+      "H1",
+      [
+       [
+        4835.0,
+        -450.0
+       ],
+       [
+        5126.0,
+        -450.0
+       ]
+      ],
+      [
+       4757.0,
+       -738.0,
+       4843.0,
+       -702.0
+      ]
+     ]
+    ],
+    "plan_matches_shape": 10,
+    "plan_checked": 10,
+    "device_boxes": 11,
+    "label_boxes": 30
+   },
+   "reroute_rows": 10,
+   "reroute_plan_matches_shape": 10,
+   "wires_changed_by_reroute": 10,
+   "pdf": "C:/seed/uv_e2_h1_4800/gallery_elec2_A3.pdf"
+  }
+ ],
+ "sheets": {
+  "gallery_elec2": {
+   "script": "C:/gsrc_e2_h1_4800\\gallery_elec2.py",
+   "doc": "PC",
+   "passes": {
+    "off": {
+     "before": {
+      "wires": 10,
+      "overlap_pairs": 1,
+      "overlap_mm": 0.0,
+      "junction_overlaps": 0,
+      "junction_mm": 0,
+      "crossings": 0,
+      "segments_in_foreign_box": 0,
+      "min_clearance_mm": 230.0,
+      "min_clearance_who": [
+       [
+        230.0,
+        "TerminalWire009",
+        "KM1-coil",
+        [
+         [
+          4840.0,
+          -720.0
+         ],
+         [
+          5660.0,
+          -720.0
+         ]
+        ],
+        [
+         5137.0,
+         -490.0,
+         5263.0,
+         -410.0
+        ]
+       ],
+       [
+        252.0,
+        "TerminalWire005",
+        "H1",
+        [
+         [
+          4765.0,
+          -450.0
+         ],
+         [
+          4765.0,
+          -450.0
+         ]
+        ],
+        [
+         4757.0,
+         -738.0,
+         4843.0,
+         -702.0
+        ]
+       ],
+       [
+        252.0,
+        "TerminalWire006",
+        "H1",
+        [
+         [
+          4835.0,
+          -450.0
+         ],
+         [
+          4991.5,
+          -450.0
+         ]
+        ],
+        [
+         4757.0,
+         -738.0,
+         4843.0,
+         -702.0
+        ]
+       ]
+      ],
+      "plan_matches_shape": 0,
+      "plan_checked": 10,
+      "device_boxes": 11,
+      "label_boxes": 30
+     },
+     "after": {
+      "wires": 10,
+      "overlap_pairs": 0,
+      "overlap_mm": 0,
+      "junction_overlaps": 2,
+      "junction_mm": 23.0,
+      "crossings": 0,
+      "segments_in_foreign_box": 0,
+      "min_clearance_mm": 230.0,
+      "min_clearance_who": [
+       [
+        230.0,
+        "TerminalWire009",
+        "KM1-coil",
+        [
+         [
+          4840.0,
+          -720.0
+         ],
+         [
+          5677.0,
+          -720.0
+         ]
+        ],
+        [
+         5137.0,
+         -490.0,
+         5263.0,
+         -410.0
+        ]
+       ],
+       [
+        252.0,
+        "TerminalWire005",
+        "H1",
+        [
+         [
+          4440.0,
+          -450.0
+         ],
+         [
+          4765.0,
+          -450.0
+         ]
+        ],
+        [
+         4757.0,
+         -738.0,
+         4843.0,
+         -702.0
+        ]
+       ],
+       [
+        252.0,
+        "TerminalWire006",
+        "H1",
+        [
+         [
+          4835.0,
+          -450.0
+         ],
+         [
+          5126.0,
+          -450.0
+         ]
+        ],
+        [
+         4757.0,
+         -738.0,
+         4843.0,
+         -702.0
+        ]
+       ]
+      ],
+      "plan_matches_shape": 10,
+      "plan_checked": 10,
+      "device_boxes": 11,
+      "label_boxes": 30
+     },
+     "wires_changed_by_reroute": 10,
+     "routed": 10,
+     "fallback": [],
+     "reroute_plan_matches_shape": 10,
+     "hook_installed_at_build": false,
+     "per_wire": [
+      {
+       "wire": "W1",
+       "points": 2,
+       "routed": true,
+       "reason": "straight",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4060.0,
+         0.0
+        ],
+        [
+         4360.0,
+         0.0
+        ]
+       ]
+      },
+      {
+       "wire": "W2",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4440.0,
+         0.0
+        ],
+        [
+         4726.0,
+         0.0
+        ],
+        [
+         4726.0,
+         10.0
+        ],
+        [
+         4740.0,
+         10.0
+        ]
+       ]
+      },
+      {
+       "wire": "W3",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4860.0,
+         -10.0
+        ],
+        [
+         5126.0,
+         -10.0
+        ],
+        [
+         5126.0,
+         15.0
+        ],
+        [
+         5140.0,
+         15.0
+        ]
+       ]
+      },
+      {
+       "wire": "W4",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 46.9,
+       "strict": "strict",
+       "path": [
+        [
+         5260.0,
+         0.0
+        ],
+        [
+         5587.0,
+         0.0
+        ],
+        [
+         5587.0,
+         -9.0
+        ],
+        [
+         5669.0,
+         -9.0
+        ],
+        [
+         5669.0,
+         0.0
+        ],
+        [
+         5660.0,
+         0.0
+        ]
+       ]
+      },
+      {
+       "wire": "W5",
+       "points": 2,
+       "routed": true,
+       "reason": "straight",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4060.0,
+         -450.0
+        ],
+        [
+         4360.0,
+         -450.0
+        ]
+       ]
+      },
+      {
+       "wire": "W6",
+       "points": 2,
+       "routed": true,
+       "reason": "straight",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4440.0,
+         -450.0
+        ],
+        [
+         4765.0,
+         -450.0
+        ]
+       ]
+      },
+      {
+       "wire": "W7",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4835.0,
+         -450.0
+        ],
+        [
+         5126.0,
+         -450.0
+        ],
+        [
+         5126.0,
+         -440.0
+        ],
+        [
+         5140.0,
+         -440.0
+        ]
+       ]
+      },
+      {
+       "wire": "W8",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 15.6,
+       "strict": "strict",
+       "path": [
+        [
+         5260.0,
+         -460.0
+        ],
+        [
+         5669.0,
+         -460.0
+        ],
+        [
+         5669.0,
+         -450.0
+        ],
+        [
+         5660.0,
+         -450.0
+        ]
+       ]
+      },
+      {
+       "wire": "W9",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 62.5,
+       "strict": "strict",
+       "path": [
+        [
+         4835.0,
+         -450.0
+        ],
+        [
+         4849.0,
+         -450.0
+        ],
+        [
+         4849.0,
+         -696.0
+        ],
+        [
+         4753.0,
+         -696.0
+        ],
+        [
+         4753.0,
+         -720.0
+        ],
+        [
+         4760.0,
+         -720.0
+        ]
+       ]
+      },
+      {
+       "wire": "W10",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 250.0,
+       "strict": "strict",
+       "path": [
+        [
+         4840.0,
+         -720.0
+        ],
+        [
+         5677.0,
+         -720.0
+        ],
+        [
+         5677.0,
+         -450.0
+        ],
+        [
+         5660.0,
+         -450.0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "pdf": "C:/seed/uv_e2_h1_4800/gallery_elec2_A3.pdf",
+   "pdf_bytes": 18581,
+   "demo": {
+    "error": null,
+    "demo_done": true,
+    "demo_error": null,
+    "demo_sheet": null,
+    "demo_route_findings": 2,
+    "stdout_tail": "{\"done\": true, \"term_table\": 71, \"netlist\": 10, \"route\": 2, \"devices\": 11, \"wires\": 10, \"pdf_bytes\": 19011}\n"
+   }
+  }
+ },
+ "freecad": "1.1.4",
+ "preset_name": "balanced",
+ "preset": {
+  "NEAR": 12.0,
+  "LANE": 8.0,
+  "CROSS": 120.0,
+  "OVERLAP": 2000.0,
+  "STUB": 14.0
+ },
+ "call_site_present": true,
+ "scripts_seen": [
+  "gallery_elec2.py"
+ ]
+}

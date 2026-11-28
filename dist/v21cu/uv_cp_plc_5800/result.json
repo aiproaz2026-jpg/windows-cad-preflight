@@ -1,0 +1,1077 @@
+{
+ "done": true,
+ "note": "UNTESTED: written by a code-only writer; CI has not run this file.",
+ "out": "C:/seed/uv_cp_plc_5800",
+ "scripts_dir": "C:/gallery_cp2",
+ "passes": [
+  "off"
+ ],
+ "sheets_measured": 1,
+ "sheets_failed": 0,
+ "skipped": [],
+ "pass_failures": [],
+ "summary": [
+  {
+   "sheet": "demo_control_panel",
+   "pass": "off",
+   "before": {
+    "wires": 22,
+    "overlap_pairs": 8,
+    "overlap_mm": 1691.0,
+    "junction_overlaps": 13,
+    "junction_mm": 2667.0,
+    "crossings": 50,
+    "segments_in_foreign_box": 26,
+    "min_clearance_mm": 0.0,
+    "min_clearance_who": [
+     [
+      0.0,
+      "TerminalWire005",
+      "B1",
+      [
+       [
+        5511.0,
+        0.0
+       ],
+       [
+        5511.0,
+        -945.0
+       ]
+      ],
+      [
+       5477.0,
+       -534.0,
+       5563.0,
+       -506.0
+      ]
+     ],
+     [
+      0.0,
+      "TerminalWire005",
+      "Y1",
+      [
+       [
+        5511.0,
+        -945.0
+       ],
+       [
+        5740.0,
+        -945.0
+       ]
+      ],
+      [
+       5636.0,
+       -1023.0,
+       5664.0,
+       -937.0
+      ]
+     ],
+     [
+      0.0,
+      "TerminalWire006",
+      "H1",
+      [
+       [
+        5128.0,
+        -18.0
+       ],
+       [
+        5128.0,
+        -959.0
+       ]
+      ],
+      [
+       5097.0,
+       -538.0,
+       5183.0,
+       -502.0
+      ]
+     ]
+    ],
+    "plan_matches_shape": 1,
+    "plan_checked": 22,
+    "device_boxes": 17,
+    "label_boxes": 54
+   },
+   "after": {
+    "wires": 22,
+    "overlap_pairs": 0,
+    "overlap_mm": 0,
+    "junction_overlaps": 17,
+    "junction_mm": 264.0,
+    "crossings": 36,
+    "segments_in_foreign_box": 0,
+    "min_clearance_mm": 2.0,
+    "min_clearance_who": [
+     [
+      2.0,
+      "TerminalWire019",
+      "K1",
+      [
+       [
+        5334.0,
+        6.0
+       ],
+       [
+        5334.0,
+        -1226.0
+       ]
+      ],
+      [
+       5336.0,
+       -1023.0,
+       5364.0,
+       -937.0
+      ]
+     ],
+     [
+      5.0,
+      "TerminalWire012",
+      "K1",
+      [
+       [
+        5286.0,
+        -1028.0
+       ],
+       [
+        5684.0,
+        -1028.0
+       ]
+      ],
+      [
+       5336.0,
+       -1023.0,
+       5364.0,
+       -937.0
+      ]
+     ],
+     [
+      5.0,
+      "TerminalWire012",
+      "Y1",
+      [
+       [
+        5286.0,
+        -1028.0
+       ],
+       [
+        5684.0,
+        -1028.0
+       ]
+      ],
+      [
+       5636.0,
+       -1023.0,
+       5664.0,
+       -937.0
+      ]
+     ]
+    ],
+    "plan_matches_shape": 22,
+    "plan_checked": 22,
+    "device_boxes": 17,
+    "label_boxes": 54
+   },
+   "reroute_rows": 22,
+   "reroute_plan_matches_shape": 22,
+   "wires_changed_by_reroute": 21,
+   "pdf": "C:/seed/uv_cp_plc_5800/demo_control_panel_A3.pdf"
+  }
+ ],
+ "sheets": {
+  "demo_control_panel": {
+   "script": "C:/gallery_cp2\\demo_control_panel.py",
+   "doc": "CP",
+   "passes": {
+    "off": {
+     "before": {
+      "wires": 22,
+      "overlap_pairs": 8,
+      "overlap_mm": 1691.0,
+      "junction_overlaps": 13,
+      "junction_mm": 2667.0,
+      "crossings": 50,
+      "segments_in_foreign_box": 26,
+      "min_clearance_mm": 0.0,
+      "min_clearance_who": [
+       [
+        0.0,
+        "TerminalWire005",
+        "B1",
+        [
+         [
+          5511.0,
+          0.0
+         ],
+         [
+          5511.0,
+          -945.0
+         ]
+        ],
+        [
+         5477.0,
+         -534.0,
+         5563.0,
+         -506.0
+        ]
+       ],
+       [
+        0.0,
+        "TerminalWire005",
+        "Y1",
+        [
+         [
+          5511.0,
+          -945.0
+         ],
+         [
+          5740.0,
+          -945.0
+         ]
+        ],
+        [
+         5636.0,
+         -1023.0,
+         5664.0,
+         -937.0
+        ]
+       ],
+       [
+        0.0,
+        "TerminalWire006",
+        "H1",
+        [
+         [
+          5128.0,
+          -18.0
+         ],
+         [
+          5128.0,
+          -959.0
+         ]
+        ],
+        [
+         5097.0,
+         -538.0,
+         5183.0,
+         -502.0
+        ]
+       ]
+      ],
+      "plan_matches_shape": 1,
+      "plan_checked": 22,
+      "device_boxes": 17,
+      "label_boxes": 54
+     },
+     "after": {
+      "wires": 22,
+      "overlap_pairs": 0,
+      "overlap_mm": 0,
+      "junction_overlaps": 17,
+      "junction_mm": 264.0,
+      "crossings": 36,
+      "segments_in_foreign_box": 0,
+      "min_clearance_mm": 2.0,
+      "min_clearance_who": [
+       [
+        2.0,
+        "TerminalWire019",
+        "K1",
+        [
+         [
+          5334.0,
+          6.0
+         ],
+         [
+          5334.0,
+          -1226.0
+         ]
+        ],
+        [
+         5336.0,
+         -1023.0,
+         5364.0,
+         -937.0
+        ]
+       ],
+       [
+        5.0,
+        "TerminalWire012",
+        "K1",
+        [
+         [
+          5286.0,
+          -1028.0
+         ],
+         [
+          5684.0,
+          -1028.0
+         ]
+        ],
+        [
+         5336.0,
+         -1023.0,
+         5364.0,
+         -937.0
+        ]
+       ],
+       [
+        5.0,
+        "TerminalWire012",
+        "Y1",
+        [
+         [
+          5286.0,
+          -1028.0
+         ],
+         [
+          5684.0,
+          -1028.0
+         ]
+        ],
+        [
+         5636.0,
+         -1023.0,
+         5664.0,
+         -937.0
+        ]
+       ]
+      ],
+      "plan_matches_shape": 22,
+      "plan_checked": 22,
+      "device_boxes": 17,
+      "label_boxes": 54
+     },
+     "wires_changed_by_reroute": 21,
+     "routed": 22,
+     "fallback": [],
+     "reroute_plan_matches_shape": 22,
+     "hook_installed_at_build": false,
+     "per_wire": [
+      {
+       "wire": "W1",
+       "points": 5,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 47.0,
+       "strict": "strict",
+       "path": [
+        [
+         4000.0,
+         25.0
+        ],
+        [
+         4000.0,
+         39.0
+        ],
+        [
+         4226.0,
+         39.0
+        ],
+        [
+         4226.0,
+         10.0
+        ],
+        [
+         4240.0,
+         10.0
+        ]
+       ]
+      },
+      {
+       "wire": "W2",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 15.7,
+       "strict": "strict",
+       "path": [
+        [
+         4360.0,
+         -10.0
+        ],
+        [
+         4526.0,
+         -10.0
+        ],
+        [
+         4526.0,
+         18.0
+        ],
+        [
+         4540.0,
+         18.0
+        ]
+       ]
+      },
+      {
+       "wire": "W3",
+       "points": 5,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 93.9,
+       "strict": "strict",
+       "path": [
+        [
+         4660.0,
+         6.0
+        ],
+        [
+         4937.0,
+         6.0
+        ],
+        [
+         4937.0,
+         58.0
+        ],
+        [
+         4950.0,
+         58.0
+        ],
+        [
+         4950.0,
+         55.0
+        ]
+       ]
+      },
+      {
+       "wire": "W4",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 15.6,
+       "strict": "strict",
+       "path": [
+        [
+         4660.0,
+         -6.0
+        ],
+        [
+         5196.0,
+         -6.0
+        ],
+        [
+         5196.0,
+         0.0
+        ],
+        [
+         5210.0,
+         0.0
+        ]
+       ]
+      },
+      {
+       "wire": "W5",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4000.0,
+         -195.0
+        ],
+        [
+         4000.0,
+         -181.0
+        ],
+        [
+         4300.0,
+         -181.0
+        ],
+        [
+         4300.0,
+         -192.0
+        ]
+       ]
+      },
+      {
+       "wire": "W6",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 391.5,
+       "strict": "strict",
+       "path": [
+        [
+         5290.0,
+         0.0
+        ],
+        [
+         5726.0,
+         0.0
+        ],
+        [
+         5726.0,
+         -945.0
+        ],
+        [
+         5740.0,
+         -945.0
+        ]
+       ]
+      },
+      {
+       "wire": "W7",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 1547.4,
+       "strict": "strict",
+       "path": [
+        [
+         4540.0,
+         -18.0
+        ],
+        [
+         4526.0,
+         -18.0
+        ],
+        [
+         4526.0,
+         -923.0
+        ],
+        [
+         5712.0,
+         -923.0
+        ],
+        [
+         5712.0,
+         -959.0
+        ],
+        [
+         5740.0,
+         -959.0
+        ]
+       ]
+      },
+      {
+       "wire": "W8",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 3097.3,
+       "strict": "strict",
+       "path": [
+        [
+         5290.0,
+         0.0
+        ],
+        [
+         5304.0,
+         0.0
+        ],
+        [
+         5304.0,
+         -465.0
+        ],
+        [
+         3956.0,
+         -465.0
+        ],
+        [
+         3956.0,
+         -520.0
+        ],
+        [
+         3965.0,
+         -520.0
+        ]
+       ]
+      },
+      {
+       "wire": "W9",
+       "points": 2,
+       "routed": true,
+       "reason": "straight",
+       "segments_in_foreign_box": 0,
+       "ms": 0.0,
+       "strict": "strict",
+       "path": [
+        [
+         4035.0,
+         -520.0
+        ],
+        [
+         4345.0,
+         -520.0
+        ]
+       ]
+      },
+      {
+       "wire": "W10",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 93.7,
+       "strict": "strict",
+       "path": [
+        [
+         4415.0,
+         -498.0
+        ],
+        [
+         4711.0,
+         -498.0
+        ],
+        [
+         4711.0,
+         -520.0
+        ],
+        [
+         4725.0,
+         -520.0
+        ]
+       ]
+      },
+      {
+       "wire": "W11",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 468.8,
+       "strict": "strict",
+       "path": [
+        [
+         4795.0,
+         -520.0
+        ],
+        [
+         5091.0,
+         -520.0
+        ],
+        [
+         5091.0,
+         -917.0
+        ],
+        [
+         5698.0,
+         -917.0
+        ],
+        [
+         5698.0,
+         -973.0
+        ],
+        [
+         5740.0,
+         -973.0
+        ]
+       ]
+      },
+      {
+       "wire": "W12",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 2939.2,
+       "strict": "strict",
+       "path": [
+        [
+         5290.0,
+         0.0
+        ],
+        [
+         5296.0,
+         0.0
+        ],
+        [
+         5296.0,
+         -988.0
+        ],
+        [
+         3956.0,
+         -988.0
+        ],
+        [
+         3956.0,
+         -980.0
+        ],
+        [
+         3965.0,
+         -980.0
+        ]
+       ]
+      },
+      {
+       "wire": "W13",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 797.1,
+       "strict": "strict",
+       "path": [
+        [
+         4035.0,
+         -980.0
+        ],
+        [
+         5286.0,
+         -980.0
+        ],
+        [
+         5286.0,
+         -1028.0
+        ],
+        [
+         5684.0,
+         -1028.0
+        ],
+        [
+         5684.0,
+         -987.0
+        ],
+        [
+         5740.0,
+         -987.0
+        ]
+       ]
+      },
+      {
+       "wire": "W14",
+       "points": 5,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 93.8,
+       "strict": "strict",
+       "path": [
+        [
+         5860.0,
+         -1001.0
+        ],
+        [
+         5874.0,
+         -1001.0
+        ],
+        [
+         5874.0,
+         -910.0
+        ],
+        [
+         5350.0,
+         -910.0
+        ],
+        [
+         5350.0,
+         -940.0
+        ]
+       ]
+      },
+      {
+       "wire": "W15",
+       "points": 5,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 187.5,
+       "strict": "strict",
+       "path": [
+        [
+         5350.0,
+         -1020.0
+        ],
+        [
+         5350.0,
+         -1034.0
+        ],
+        [
+         5678.0,
+         -1034.0
+        ],
+        [
+         5678.0,
+         -959.0
+        ],
+        [
+         5740.0,
+         -959.0
+        ]
+       ]
+      },
+      {
+       "wire": "W16",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 2033.3,
+       "strict": "strict",
+       "path": [
+        [
+         5860.0,
+         -1015.0
+        ],
+        [
+         5882.0,
+         -1015.0
+        ],
+        [
+         5882.0,
+         -489.0
+        ],
+        [
+         5093.0,
+         -489.0
+        ],
+        [
+         5093.0,
+         -520.0
+        ],
+        [
+         5100.0,
+         -520.0
+        ]
+       ]
+      },
+      {
+       "wire": "W17",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 860.4,
+       "strict": "strict",
+       "path": [
+        [
+         5180.0,
+         -520.0
+        ],
+        [
+         5471.0,
+         -520.0
+        ],
+        [
+         5471.0,
+         -904.0
+        ],
+        [
+         5718.0,
+         -904.0
+        ],
+        [
+         5718.0,
+         -959.0
+        ],
+        [
+         5740.0,
+         -959.0
+        ]
+       ]
+      },
+      {
+       "wire": "W18",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 484.8,
+       "strict": "strict",
+       "path": [
+        [
+         5860.0,
+         -1015.0
+        ],
+        [
+         5890.0,
+         -1015.0
+        ],
+        [
+         5890.0,
+         -506.0
+        ],
+        [
+         5473.0,
+         -506.0
+        ],
+        [
+         5473.0,
+         -520.0
+        ],
+        [
+         5480.0,
+         -520.0
+        ]
+       ]
+      },
+      {
+       "wire": "W19",
+       "points": 4,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 130.2,
+       "strict": "strict",
+       "path": [
+        [
+         5560.0,
+         -520.0
+        ],
+        [
+         5732.0,
+         -520.0
+        ],
+        [
+         5732.0,
+         -959.0
+        ],
+        [
+         5740.0,
+         -959.0
+        ]
+       ]
+      },
+      {
+       "wire": "W20",
+       "points": 7,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 698.9,
+       "strict": "strict",
+       "path": [
+        [
+         5290.0,
+         0.0
+        ],
+        [
+         5304.0,
+         0.0
+        ],
+        [
+         5304.0,
+         6.0
+        ],
+        [
+         5334.0,
+         6.0
+        ],
+        [
+         5334.0,
+         -1226.0
+        ],
+        [
+         5350.0,
+         -1226.0
+        ],
+        [
+         5350.0,
+         -1240.0
+        ]
+       ]
+      },
+      {
+       "wire": "W21",
+       "points": 6,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 297.1,
+       "strict": "strict",
+       "path": [
+        [
+         5350.0,
+         -1280.0
+        ],
+        [
+         5350.0,
+         -1294.0
+        ],
+        [
+         5630.0,
+         -1294.0
+        ],
+        [
+         5630.0,
+         -937.0
+        ],
+        [
+         5650.0,
+         -937.0
+        ],
+        [
+         5650.0,
+         -940.0
+        ]
+       ]
+      },
+      {
+       "wire": "W22",
+       "points": 7,
+       "routed": true,
+       "reason": "routed",
+       "segments_in_foreign_box": 0,
+       "ms": 125.0,
+       "strict": "strict",
+       "path": [
+        [
+         5650.0,
+         -1020.0
+        ],
+        [
+         5650.0,
+         -1042.0
+        ],
+        [
+         5672.0,
+         -1042.0
+        ],
+        [
+         5672.0,
+         -965.0
+        ],
+        [
+         5712.0,
+         -965.0
+        ],
+        [
+         5712.0,
+         -959.0
+        ],
+        [
+         5740.0,
+         -959.0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "pdf": "C:/seed/uv_cp_plc_5800/demo_control_panel_A3.pdf",
+   "pdf_bytes": 35074,
+   "demo": {
+    "error": null,
+    "demo_done": true,
+    "demo_error": null,
+    "demo_sheet": "control_panel_A3.pdf",
+    "demo_route_findings": 82,
+    "stdout_tail": "{\"variant\": \"plc_5800\", \"done\": true, \"sheet\": \"control_panel_A3.pdf\", \"warnings\": [], \"term_ends_table\": 103, \"netlist\": 22, \"route\": 82, \"devices\": 17, \"wires\": 22, \"pdf_bytes\": 39421, \"devices_supply\": 7, \"devices_front\": 5, \"devices_logic\": 5}\n"
+   }
+  }
+ },
+ "freecad": "1.1.4",
+ "preset_name": "balanced",
+ "preset": {
+  "NEAR": 12.0,
+  "LANE": 8.0,
+  "CROSS": 120.0,
+  "OVERLAP": 2000.0,
+  "STUB": 14.0
+ },
+ "call_site_present": true,
+ "scripts_seen": [
+  "demo_control_panel.py"
+ ]
+}
