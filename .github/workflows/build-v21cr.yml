@@ -1,0 +1,64 @@
+name: Build v21cr (lean) elec6 and elec8 layout variants on the installed v21cn app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21cr:
+    runs-on: windows-2022
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21cn installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r4 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21cn.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: elec6 and elec8 variants (metrics, headless)
+        continue-on-error: true
+        timeout-minutes: 55
+        shell: pwsh
+        run: |
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $env:PYTHONUTF8 = '1'; $env:GALLERY_PASSES = 'off'
+          New-Item -ItemType Directory -Force C:/seed | Out-Null
+          Copy-Item patches/v118/gallery_metrics.py C:/gallery_metrics.py -Force
+          $src6 = 'patches/v75/demos/gallery_elec6.py'; $src8 = 'patches/v119/demos/gallery_elec8.py'
+          $vars = @(
+            @('e6_base', $src6, '{}', '{}'),
+            @('e6_pe', $src6, '{}', '{"U1":{"PE":"Right"}}'),
+            @('e6_h1pos', $src6, '{"H1":[5200,null]}', '{}'),
+            @('e6_h1side', $src6, '{}', '{"H1":{"X1":"Left","X2":"Right"}}'),
+            @('e6_pe_h1side', $src6, '{}', '{"U1":{"PE":"Right"},"H1":{"X1":"Left","X2":"Right"}}'),
+            @('e8_base', $src8, '{}', '{}'),
+            @('e8_h2side', $src8, '{}', '{"H2":{"X1":"Left","X2":"Right"}}'),
+            @('e8_h2pos', $src8, '{"H2":[5200,null]}', '{"H2":{"X1":"Left","X2":"Right"}}'),
+            @('e8_h2far', $src8, '{"H2":[5400,null]}', '{"H2":{"X1":"Left","X2":"Right"}}')
+          )
+          foreach ($v in $vars) {
+            $name = $v[0]; $dir = "C:/gsrc_$name"
+            New-Item -ItemType Directory -Force $dir | Out-Null
+            python patches/v134/make_variant.py $v[1] "$dir/$(Split-Path $v[1] -Leaf)" $v[2] $v[3]
+            $d = "C:/seed/ev_" + $name
+            New-Item -ItemType Directory -Force $d | Out-Null
+            $env:GALLERY_SCRIPTS = $dir; $env:GALLERY_METRICS_OUT = $d; $env:SV_POS = $v[2]; $env:SV_SIDES = $v[3]
+            $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/gallery_metrics.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput "$d/out.txt" -RedirectStandardError "$d/err.txt"
+            if (-not $pr.WaitForExit(400000)) { $pr.Kill(); "timeout" | Set-Content "$d/timeout.txt" }
+            "variant $name done"
+          }
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21cr
+          for d in /c/seed/ev_*; do [ -d "$d" ] && { mkdir -p dist/v21cr/$(basename $d); cp $d/result.json $d/out.txt $d/err.txt dist/v21cr/$(basename $d)/ 2>/dev/null || true; }; done
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21cr elec6/elec8 variant evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
