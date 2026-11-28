@@ -1,0 +1,53 @@
+{
+ "steps": {
+  "commands_and_toolbar": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "make": true,
+    "move": true,
+    "toolbar_count": 1,
+    "toolbar_actions": [
+     "تجميع بسيط: قطعتان ومفصل",
+     "تحريك مفصل التجميع"
+    ]
+   }
+  },
+  "make_revolute_30deg_via_dialogs": {
+   "ok": false,
+   "secs": 1.64,
+   "detail": "Traceback (most recent call last):\n  File \"C:/DeltaTest/AsmGuiTest.FCMacro\", line 25, in run\n    res['steps'][name] = {'ok': True, 'secs': round(time.time() - t0, 2), 'detail': fn()}\n                                                                                    ^^^^\n  File \"C:/DeltaTest/AsmGuiTest.FCMacro\", line 103, in s_make_revolute\n    assert state['answered'] == 3, out\n           ~~~~~^^^^^^^^^^^^\nKeyError: 'answered'\n"
+  },
+  "move_joint_to_60deg_via_dialog": {
+   "ok": false,
+   "secs": 0.32,
+   "detail": "Traceback (most recent call last):\n  File \"C:/DeltaTest/AsmGuiTest.FCMacro\", line 25, in run\n    res['steps'][name] = {'ok': True, 'secs': round(time.time() - t0, 2), 'detail': fn()}\n                                                                                    ^^^^\n  File \"C:/DeltaTest/AsmGuiTest.FCMacro\", line 118, in s_move\n    assert state['answered'] == 1 and abs(yaw(b) - 60) < 1e-6 and out['pivot_dev'] < 1e-3, out\n           ~~~~~^^^^^^^^^^^^\nKeyError: 'answered'\n"
+  },
+  "one_part_selected_shows_message": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "seen": [
+     {
+      "msgbox": "تجميع بسيط",
+      "text": ""
+     }
+    ]
+   }
+  },
+  "make_slider_25mm_via_dialogs": {
+   "ok": false,
+   "secs": 1.46,
+   "detail": "Traceback (most recent call last):\n  File \"C:/DeltaTest/AsmGuiTest.FCMacro\", line 25, in run\n    res['steps'][name] = {'ok': True, 'secs': round(time.time() - t0, 2), 'detail': fn()}\n                                                                                    ^^^^\n  File \"C:/DeltaTest/AsmGuiTest.FCMacro\", line 144, in s_slider\n    assert state['answered'] == 3 and abs(mx - 125) < 1e-6, out\n           ~~~~~^^^^^^^^^^^^\nKeyError: 'answered'\n"
+  },
+  "save_reopen_keeps_pose": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "b_yaw_after_reopen": 60.00000000000001,
+    "size": 10896
+   }
+  }
+ },
+ "done": true
+}
