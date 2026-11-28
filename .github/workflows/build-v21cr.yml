@@ -44,7 +44,7 @@ jobs:
           foreach ($v in $vars) {
             $name = $v[0]; $dir = "C:/gsrc_$name"
             New-Item -ItemType Directory -Force $dir | Out-Null
-            python patches/v134/make_variant.py $v[1] "$dir/$(Split-Path $v[1] -Leaf)" $v[2] $v[3]
+            python patches/v134/make_variant.py $v[1] "$dir/$(Split-Path $v[1] -Leaf)"
             $d = "C:/seed/ev_" + $name
             New-Item -ItemType Directory -Force $d | Out-Null
             $env:GALLERY_SCRIPTS = $dir; $env:GALLERY_METRICS_OUT = $d; $env:SV_POS = $v[2]; $env:SV_SIDES = $v[3]

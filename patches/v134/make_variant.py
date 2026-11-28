@@ -3,7 +3,7 @@ pos = {tag: [x_or_null, y_or_null]}, sides = {tag: {terminal: Left|Right}}. The 
 the variant is a new file. Position overrides apply when the device is created; side overrides are
 applied before the first wire is made."""
 import sys, json
-src, dst, pos, sides = sys.argv[1:5]
+src, dst = sys.argv[1:3]
 s = open(src, encoding='utf-8').read()
 a = "from DeltaEngineering.symbols import create\n"
 b = "from DeltaEngineering.domain import add_terminal_wire, netlist\n"
