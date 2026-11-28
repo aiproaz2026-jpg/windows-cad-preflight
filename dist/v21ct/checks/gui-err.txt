@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\DeltaTest\Mod\DeltaEngineering\DeltaEngineering\fittings3d.py", line 184, in execute
+    self._build(obj)
+  File "C:\DeltaTest\Mod\DeltaEngineering\DeltaEngineering\fittings3d.py", line 198, in _build
+    raise ValueError('Center-to-end is shorter than the bend allows')
+<class 'ValueError'>: Center-to-end is shorter than the bend allows
+كوع ٤٥° 22: Center-to-end is shorter than the bend allows
