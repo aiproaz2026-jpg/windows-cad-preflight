@@ -1,0 +1,71 @@
+{
+ "steps": {
+  "commands_and_toolbar": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "check": true,
+    "parts": true,
+    "toolbar_count": 1,
+    "toolbar_actions": [
+     "فحص التداخل بين القطع",
+     "قائمة القطع (تصدير CSV)"
+    ]
+   }
+  },
+  "check_two_selected_reports_overlap_4000": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "seen": [
+     {
+      "title": "فحص التداخل (المحدد: 2 قطعة)",
+      "text": "تداخل: A مع B بحجم 4000.00 مم3"
+     }
+    ]
+   }
+  },
+  "check_no_selection_checks_all_3": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "seen": [
+     {
+      "title": "فحص التداخل (كل القطع: 3 قطعة)",
+      "text": "تداخل: A مع B بحجم 4000.00 مم3"
+     }
+    ]
+   }
+  },
+  "check_apart_reports_none": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "seen": [
+     {
+      "title": "فحص التداخل (المحدد: 2 قطعة)",
+      "text": "لا يوجد تداخل ولا تلامس بين القطع المحددة (فحص هندسي للمجسمات في أماكنها الحالية فقط)"
+     }
+    ]
+   }
+  },
+  "check_single_part_shows_message": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "seen": [
+     {
+      "title": "فحص التداخل",
+      "text": "يلزم قطعتان على الأقل."
+     }
+    ]
+   }
+  },
+  "parts_list_csv_via_command": {
+   "ok": false,
+   "secs": 0.26,
+   "detail": "Traceback (most recent call last):\n  File \"C:/DeltaTest/AsmChkGuiTest.FCMacro\", line 26, in run\n    res['steps'][name] = {'ok': True, 'secs': round(time.time() - t0, 2), 'detail': fn()}\n                                                                                    ^^^^\n  File \"C:/DeltaTest/AsmChkGuiTest.FCMacro\", line 136, in s_parts_csv\n    assert len(rows) == 2 and rows[1][2] == '3' and rows[0][1] == 'الاسم', out\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'seen': [{'title': 'قائمة القطع', 'text': '1  A  x1  40000.0 مم3'}], 'rows': [['البند', 'الاسم', 'العدد', 'الحجم (مم3)', 'الطول س (مم)', 'العرض ص (مم)', 'الارتفاع ع (مم)'], ['1', 'A', '1', '40000.0', '100.0', '20.0', '20.0']]}\n"
+  }
+ },
+ "done": true
+}

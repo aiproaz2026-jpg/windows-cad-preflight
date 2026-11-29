@@ -1,0 +1,340 @@
+This system is running OpenGL 1.1. FreeCAD requires OpenGL 2.0 or above. Upgrade the graphics driver and/or card as required.
+QOpenGLWidget: Failed to create wrapper texture
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+QOpenGLWidget: Failed to create wrapper texture
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+QOpenGLWidget: Failed to create wrapper texture
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+QOpenGLWidget: Failed to create wrapper texture
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+QOpenGLWidget: Failed to create wrapper texture
+QOpenGLWidget: Failed to create wrapper texture
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+QOpenGLWidget: Failed to create wrapper texture
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+QOpenGLWidget: Failed to create wrapper texture
+QOpenGLWidget: Failed to create wrapper texture
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+The frame buffer has become invalid, a new frame buffer will be created
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Attempted to call beginFrame() within a still active frame; ignored
+Resource update batch pool exhausted (max is 64)
+Unhandled Base::Exception caught in GUIApplication::notify.
+The error message is: Access violation
+Abnormal program termination...
