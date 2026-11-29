@@ -1,0 +1,21 @@
+{
+ "files": 76,
+ "digits": {
+  "C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\precision.py": 20
+ },
+ "tatweel": {},
+ "double_space": {},
+ "samples": [
+  [
+   "digits",
+   "precision.py",
+   7,
+   "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫−"
+  ]
+ ],
+ "totals": {
+  "digits": 20,
+  "tatweel": 0,
+  "double_space": 0
+ }
+}
