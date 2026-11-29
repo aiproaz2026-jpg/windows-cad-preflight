@@ -1,0 +1,98 @@
+{
+ "steps": {
+  "Top_den5_rejected": "View exceeds the A3 drawing area (340 x 165 mm, room kept for dimensions) at this scale; c",
+  "Top": {
+   "den": 8,
+   "result": {
+    "view": "Top",
+    "projection_direction": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale_denominator": 8.0,
+    "projected_model_mm": [
+     2300.0,
+     250.0
+    ],
+    "paper_geometry_mm": [
+     287.5,
+     31.25
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 6,
+    "font": "Tahoma",
+    "sheet_version": "v162"
+   },
+   "bytes": 18629
+  },
+  "Front_den5_rejected": "View exceeds the A3 drawing area (340 x 165 mm, room kept for dimensions) at this scale; c",
+  "Front": {
+   "den": 8,
+   "result": {
+    "view": "Front",
+    "projection_direction": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "scale_denominator": 8.0,
+    "projected_model_mm": [
+     2300.0,
+     1050.0
+    ],
+    "paper_geometry_mm": [
+     287.5,
+     131.25
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 6,
+    "font": "Tahoma",
+    "sheet_version": "v162"
+   },
+   "bytes": 18430
+  },
+  "Right_den5_rejected": "View exceeds the A3 drawing area (340 x 165 mm, room kept for dimensions) at this scale; c",
+  "Right": {
+   "den": 8,
+   "result": {
+    "view": "Right",
+    "projection_direction": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "scale_denominator": 8.0,
+    "projected_model_mm": [
+     250.00000000000006,
+     1050.0000000000002
+    ],
+    "paper_geometry_mm": [
+     31.250000000000007,
+     131.25000000000003
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 6,
+    "font": "Tahoma",
+    "sheet_version": "v162"
+   },
+   "bytes": 18382
+  }
+ },
+ "app": "<PySide6.QtGui.QGuiApplication(0x12d5bc3af10) at 0x0000012D5C9F94C0>",
+ "n_model_objects": 6,
+ "ok": true,
+ "done": true
+}
