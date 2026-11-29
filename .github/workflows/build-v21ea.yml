@@ -1,0 +1,59 @@
+name: Build v21ea (lean) assembly interference check and parts list (v158) GUI test on the installed v21cn app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21ea:
+    runs-on: windows-2022
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21cn installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r4 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21cn.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: Interference check and parts list commands through the real GUI (installed app, GUI macro)
+        continue-on-error: true
+        timeout-minutes: 12
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/seed/asmchkgui | Out-Null
+          $ne = Get-ChildItem C:/DeltaTest -Recurse -Filter net_export.py | Select-Object -First 1
+          $M = $ne.DirectoryName
+          $ig = Join-Path $M 'InitGui.py'
+          if (-not (Test-Path $ig)) { $ig = (Get-ChildItem C:/DeltaTest -Recurse -Filter InitGui.py | Where-Object { $_.FullName -like '*DeltaEngineering*' } | Select-Object -First 1).FullName }
+          "module dir $M ; initgui $ig"
+          Copy-Item patches/v128/assembly_simple.py $M/assembly_simple.py -Force
+          Copy-Item patches/v128/asm_commands.py $M/asm_commands.py -Force
+          Copy-Item patches/v158/asm_check.py $M/asm_check.py -Force
+          Copy-Item patches/v159/asm_commands2.py $M/asm_commands2.py -Force
+          Get-Content patches/v128/initgui_append6.txt -Raw | Add-Content $ig -Encoding utf8
+          Get-Content patches/v158/initgui_append10.txt -Raw | Add-Content $ig -Encoding utf8
+          python -m py_compile $M/asm_check.py
+          python -m py_compile $M/asm_commands2.py
+          $exe = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCAD.exe | Where-Object { $_.Directory.Name -eq 'bin' } | Select-Object -First 1
+          $root = $exe.Directory.Parent.FullName
+          Copy-Item patches/v160/asm_check_gui_test.py "$root\AsmChkGuiTest.FCMacro" -Force
+          $env:DELTA_OUT = 'C:/seed/asmchkgui'; $env:GALLIUM_DRIVER = 'llvmpipe'; $env:MESA_GL_VERSION_OVERRIDE = '4.5'; $env:PYTHONUTF8 = '1'
+          Start-Process $exe.FullName -ArgumentList "`"$root\AsmChkGuiTest.FCMacro`"" -RedirectStandardOutput C:/seed/asmchkgui/fc-out.txt -RedirectStandardError C:/seed/asmchkgui/fc-err.txt
+          $t = 0
+          while ($t -lt 300) { Start-Sleep 5; $t += 5; if ((Test-Path C:/seed/asmchkgui/asmchk-gui-result.json) -and (Select-String -Path C:/seed/asmchkgui/asmchk-gui-result.json -Pattern '"done": true' -Quiet)) { break } }
+          Start-Sleep 4; Get-Process FreeCAD -ErrorAction SilentlyContinue | Stop-Process -Force
+          exit 0
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21ea/asmchkgui; cp /c/seed/asmchkgui/* dist/v21ea/asmchkgui/ || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21ea assembly check GUI evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
