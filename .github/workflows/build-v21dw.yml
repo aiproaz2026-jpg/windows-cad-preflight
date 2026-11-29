@@ -1,0 +1,49 @@
+name: Build v21dw (lean) assembly interference check and parts list (v158) headless test on the installed v21cn app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21dw:
+    runs-on: windows-2022
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21cn installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r4 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21cn.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21cn.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: Assembly check and parts list v158 (headless FreeCAD)
+        continue-on-error: true
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/seed/asmchk | Out-Null
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $ne = Get-ChildItem C:/DeltaTest -Recurse -Filter net_export.py | Select-Object -First 1
+          $M = $ne.DirectoryName
+          Copy-Item patches/v158/asm_check.py patches/v158/asm_commands2.py $M/ -Force
+          python -m py_compile $M/asm_check.py
+          python -m py_compile $M/asm_commands2.py
+          $env:PYTHONUTF8 = '1'
+          Copy-Item patches/v158/asm_check_test.py C:/asm_check_test.py -Force
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/asm_check_test.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/asmchk/out.txt -RedirectStandardError C:/seed/asmchk/err.txt
+          if (-not $pr.WaitForExit(300000)) { $pr.Kill(); "timeout" | Set-Content C:/seed/asmchk/timeout.txt }
+          Get-Content C:/seed/asmchk/out.txt -ErrorAction SilentlyContinue
+          Get-Content C:/seed/asmchk/err.txt -ErrorAction SilentlyContinue
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21dw/asmchk; cp /c/seed/asmchk/* dist/v21dw/asmchk/ || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21dw assembly check evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done

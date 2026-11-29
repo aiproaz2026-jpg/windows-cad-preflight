@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import asm_commands2 as _ac2
+    _ac2.register()
+except Exception as _e10:
+    import FreeCAD as _A10
+    _A10.Console.PrintError("assembly check commands failed: " + str(_e10) + "\n")
