@@ -1,0 +1,41 @@
+name: Build v21ef (lean) string scan of the installed v21ee app (Arabic-Indic digits, tatweel, double spaces)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21ef:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21ee installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r18 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21ee.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21ee.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21ee.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: Scan the installed package strings
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/seed/scan | Out-Null
+          $f = Get-ChildItem C:/DeltaTest -Recurse -Filter net_export.py | Select-Object -First 1
+          $d = $f.DirectoryName
+          "package dir $d"
+          $env:PYTHONUTF8 = '1'
+          python patches/v164/scan_text.py $d C:/seed/scan/scan.json
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21ef/scan; cp /c/seed/scan/* dist/v21ef/scan/ || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21ef string scan evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
