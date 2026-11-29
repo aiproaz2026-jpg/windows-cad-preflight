@@ -1,0 +1,128 @@
+{
+ "steps": {
+  "commands_and_toolbar": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "make": true,
+    "move": true,
+    "toolbar_count": 1,
+    "toolbar_actions": [
+     "تجميع بسيط: قطعتان ومفصل",
+     "تحريك مفصل التجميع"
+    ]
+   }
+  },
+  "make_revolute_30deg_via_dialogs": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "dialogs": [
+     {
+      "title": "تجميع بسيط",
+      "label": "نوع المفصل",
+      "items": [
+       "مفصل دوران",
+       "منزلق",
+       "ثابت"
+      ]
+     },
+     {
+      "title": "تجميع بسيط",
+      "label": "محور المفصل",
+      "items": [
+       "Z",
+       "X",
+       "Y"
+      ]
+     },
+     {
+      "title": "تجميع بسيط",
+      "label": "قيمة الحركة (درجة)",
+      "items": []
+     }
+    ],
+    "answered": 3,
+    "b_yaw": 30.00000000000003,
+    "a_base": "Vector (0.0, 0.0, 0.0)",
+    "assembly_objs": [
+     "Assembly::AssemblyObject",
+     "Assembly::JointGroup"
+    ],
+    "joint_types": [
+     "Revolute"
+    ]
+   }
+  },
+  "move_joint_to_60deg_via_dialog": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "dialogs": [
+     {
+      "title": "تحريك مفصل",
+      "label": "القيمة (درجة أو مم)",
+      "items": []
+     }
+    ],
+    "answered": 1,
+    "b_yaw": 60.00000000000002,
+    "pivot_dev": 0.0
+   }
+  },
+  "one_part_selected_shows_message": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "seen": [
+     {
+      "msgbox": "تجميع بسيط",
+      "text": ""
+     }
+    ]
+   }
+  },
+  "make_slider_25mm_via_dialogs": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "dialogs": [
+     {
+      "title": "تجميع بسيط",
+      "label": "نوع المفصل",
+      "items": [
+       "مفصل دوران",
+       "منزلق",
+       "ثابت"
+      ]
+     },
+     {
+      "title": "تجميع بسيط",
+      "label": "محور المفصل",
+      "items": [
+       "Z",
+       "X",
+       "Y"
+      ]
+     },
+     {
+      "title": "تجميع بسيط",
+      "label": "قيمة الحركة (مم)",
+      "items": []
+     }
+    ],
+    "answered": 3,
+    "d_min_x": 124.99999999999997
+   }
+  },
+  "save_reopen_keeps_pose": {
+   "ok": true,
+   "secs": 0.0,
+   "detail": {
+    "b_yaw_after_reopen": 60.00000000000001,
+    "size": 10899
+   }
+  }
+ },
+ "done": true
+}
