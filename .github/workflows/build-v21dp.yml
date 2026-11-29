@@ -32,7 +32,7 @@ jobs:
           $env:PYTHONUTF8 = '1'; $env:GALLERY_PASSES = 'off'
           Copy-Item patches/v153/gallery_metrics.py C:/gallery_metrics.py -Force
           New-Item -ItemType Directory -Force C:/seed, C:/gallery_src | Out-Null
-          $scripts = @('patches/v76/demo_motor_starters.py')
+          $scripts = @('patches/v76/demo_motor_starters.py','patches/v137/demo_control_panel.py')
           foreach ($s in $scripts) { if (Test-Path $s) { Copy-Item $s ("C:/gallery_src/" + (Split-Path $s -Leaf)) -Force; "staged $s" } else { "missing (skipped): $s" } }
           $env:GALLERY_SCRIPTS = 'C:/gallery_src'
           $variants = @(
