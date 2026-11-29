@@ -1,4 +1,4 @@
-name: Build v21di (lean) best-of-N ordering router (v150 rip-up margin sweeps: 2 passes and wider margins) on all 15 sheets on the installed v21cn app
+name: Build v21di (lean) best-of router v150 rip-up margin sweeps, 2 passes and wider margins, on all 15 sheets on the installed v21cn app
 on:
   workflow_dispatch:
 permissions:
