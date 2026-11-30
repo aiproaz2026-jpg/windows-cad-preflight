@@ -1,0 +1,187 @@
+{
+ "steps": {
+  "Front": {
+   "den": 1,
+   "result": {
+    "view": "Front",
+    "projection_direction": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "scale_denominator": 1.0,
+    "projected_model_mm": [
+     149.99999999999994,
+     20.00000000000002
+    ],
+    "paper_geometry_mm": [
+     149.99999999999994,
+     20.00000000000002
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 2,
+    "font": "Tahoma",
+    "sheet_version": "v166"
+   },
+   "bytes": 17936
+  },
+  "Top": {
+   "den": 1,
+   "result": {
+    "view": "Top",
+    "projection_direction": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale_denominator": 1.0,
+    "projected_model_mm": [
+     149.99999999999994,
+     96.60254037844389
+    ],
+    "paper_geometry_mm": [
+     149.99999999999994,
+     96.60254037844389
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 2,
+    "font": "Tahoma",
+    "sheet_version": "v166"
+   },
+   "bytes": 18372
+  },
+  "Right": {
+   "den": 1,
+   "result": {
+    "view": "Right",
+    "projection_direction": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "scale_denominator": 1.0,
+    "projected_model_mm": [
+     96.60254037844392,
+     20.000000000000036
+    ],
+    "paper_geometry_mm": [
+     96.60254037844392,
+     20.000000000000036
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 2,
+    "font": "Tahoma",
+    "sheet_version": "v166"
+   },
+   "bytes": 17730
+  }
+ },
+ "app": "<PySide6.QtGui.QGuiApplication(0x1cd6b2a87b0) at 0x000001CD6B99B980>",
+ "objects": [
+  [
+   "BoxA",
+   "BoxA",
+   "Part::Box"
+  ],
+  [
+   "BoxB",
+   "BoxB",
+   "Part::Box"
+  ],
+  [
+   "DrawingSystem",
+   "\u0627\u0644\u0631\u0633\u0645 \u0648\u0627\u0644\u0623\u0628\u0639\u0627\u062f",
+   "App::DocumentObjectGroup"
+  ],
+  [
+   "MechanicalSystem",
+   "\u0627\u0644\u0645\u064a\u0643\u0627\u0646\u064a\u0643\u0627",
+   "App::DocumentObjectGroup"
+  ],
+  [
+   "PipingSystem",
+   "\u0627\u0644\u0645\u0648\u0627\u0633\u064a\u0631",
+   "App::DocumentObjectGroup"
+  ],
+  [
+   "ElectricalSystem",
+   "\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621",
+   "App::DocumentObjectGroup"
+  ],
+  [
+   "Assembly",
+   "Assembly",
+   "Assembly::AssemblyObject"
+  ],
+  [
+   "Origin",
+   "Origin",
+   "App::Origin"
+  ],
+  [
+   "X_Axis",
+   "X-axis",
+   "App::Line"
+  ],
+  [
+   "Y_Axis",
+   "Y-axis",
+   "App::Line"
+  ],
+  [
+   "Z_Axis",
+   "Z-axis",
+   "App::Line"
+  ],
+  [
+   "XY_Plane",
+   "XY-plane",
+   "App::Plane"
+  ],
+  [
+   "XZ_Plane",
+   "XZ-plane",
+   "App::Plane"
+  ],
+  [
+   "YZ_Plane",
+   "YZ-plane",
+   "App::Plane"
+  ],
+  [
+   "Origin001",
+   "Origin001",
+   "App::Point"
+  ],
+  [
+   "Joints",
+   "Joints",
+   "Assembly::JointGroup"
+  ],
+  [
+   "GroundedJoint",
+   "GroundedJoint",
+   "App::FeaturePython"
+  ],
+  [
+   "Joint",
+   "Joint",
+   "App::FeaturePython"
+  ]
+ ],
+ "n_model_objects": 2,
+ "ok": true,
+ "done": true
+}
