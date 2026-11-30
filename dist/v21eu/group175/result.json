@@ -1,0 +1,76 @@
+{
+ "steps": {
+  "Front_den1_rejected": "View exceeds the A3 drawing area (340 x 165 mm, room kept for dimensions) at this scale; c",
+  "Front": {
+   "den": 2,
+   "result": {
+    "view": "Front",
+    "projection_direction": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "scale_denominator": 2.0,
+    "projected_model_mm": [
+     440.0,
+     42.00000000000001
+    ],
+    "paper_geometry_mm": [
+     220.0,
+     21.000000000000004
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 8,
+    "distinct_items": 4,
+    "font": "Tahoma",
+    "sheet_version": "v175",
+    "materials": [
+     "\u0633\u062a\u0627\u0646\u0644\u0633",
+     "\u0641\u0648\u0644\u0627\u0630 \u0643\u0631\u0628\u0648\u0646\u064a"
+    ]
+   }
+  },
+  "Top_den1_rejected": "View exceeds the A3 drawing area (340 x 165 mm, room kept for dimensions) at this scale; c",
+  "Top": {
+   "den": 2,
+   "result": {
+    "view": "Top",
+    "projection_direction": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale_denominator": 2.0,
+    "projected_model_mm": [
+     440.0,
+     60.0
+    ],
+    "paper_geometry_mm": [
+     220.0,
+     30.0
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 8,
+    "distinct_items": 4,
+    "font": "Tahoma",
+    "sheet_version": "v175",
+    "materials": [
+     "\u0633\u062a\u0627\u0646\u0644\u0633",
+     "\u0641\u0648\u0644\u0627\u0630 \u0643\u0631\u0628\u0648\u0646\u064a"
+    ]
+   }
+  }
+ },
+ "app": "<PySide6.QtGui.QGuiApplication(0x186349365c0) at 0x0000018635749140>",
+ "n_model_objects": 8,
+ "ok": true,
+ "done": true
+}
