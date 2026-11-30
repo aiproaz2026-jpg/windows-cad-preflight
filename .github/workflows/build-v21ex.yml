@@ -1,0 +1,55 @@
+name: Build v21ex (lean) drawing sheet v177 exploded drawing command and export function, 3 views and a 4-part model, plus v173 fix, on the installed v21ek app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21ex:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21ek installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r20 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21ek.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21ek.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21ek.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: Assembly drawing sheets (headless FreeCAD)
+        continue-on-error: true
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/seed/explode177 | Out-Null
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $env:PYTHONUTF8 = '1'
+          $dp = Get-ChildItem C:/DeltaTest -Recurse -Filter documents.py | Select-Object -First 1
+          "documents.py at $($dp.FullName)"
+          python patches/v173/patch_documents.py $dp.FullName
+          python -m py_compile $dp.FullName
+          $so = Get-ChildItem C:/DeltaTest -Recurse -Filter scaled_output.py | Select-Object -First 1
+          Copy-Item patches/v175/scaled_output.py $so.FullName -Force
+          python -m py_compile $so.FullName
+          Copy-Item patches/v172/asm_gui_pose.FCStd C:/asm_gui_pose.FCStd -Force
+          Copy-Item patches/v177/explode_test.py C:/explode_test.py -Force
+          Copy-Item patches/v177/explode.py C:/explode177.py -Force
+          Copy-Item patches/v177/asm_commands3.py C:/asm_commands3.py -Force
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/explode_test.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/explode177/out.txt -RedirectStandardError C:/seed/explode177/err.txt
+          if (-not $pr.WaitForExit(300000)) { $pr.Kill(); "timeout" | Set-Content C:/seed/explode177/timeout.txt }
+          Get-Content C:/seed/explode177/out.txt -ErrorAction SilentlyContinue
+          Get-Content C:/seed/explode177/err.txt -ErrorAction SilentlyContinue
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21ex/explode177; cp /c/seed/explode177/* dist/v21ex/explode177/ || true
+          for f in dist/v21ex/explode177/*.pdf; do [ -f "$f" ] && base64 -w0 "$f" > "$f.b64"; done
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21ex assembly drawing evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
