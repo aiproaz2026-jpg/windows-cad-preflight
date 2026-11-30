@@ -1,0 +1,74 @@
+{
+ "steps": {
+  "Front": {
+   "den": 1,
+   "result": {
+    "view": "Front",
+    "projection_direction": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "scale_denominator": 1.0,
+    "projected_model_mm": [
+     203.07179676972441,
+     20.00000000000003
+    ],
+    "paper_geometry_mm": [
+     203.07179676972441,
+     20.00000000000003
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 2,
+    "distinct_items": 2,
+    "font": "Tahoma",
+    "sheet_version": "v175",
+    "materials": []
+   }
+  },
+  "Top": {
+   "den": 1,
+   "result": {
+    "view": "Top",
+    "projection_direction": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale_denominator": 1.0,
+    "projected_model_mm": [
+     203.07179676972441,
+     127.24355652982145
+    ],
+    "paper_geometry_mm": [
+     203.07179676972441,
+     127.24355652982145
+    ],
+    "paper_calibration_mm": 100,
+    "paper_size_mm": [
+     420,
+     297
+    ],
+    "items": 2,
+    "distinct_items": 2,
+    "font": "Tahoma",
+    "sheet_version": "v175",
+    "materials": []
+   }
+  }
+ },
+ "app": "<PySide6.QtGui.QGuiApplication(0x1eb2d642280) at 0x000001EB2E961040>",
+ "n_src": 2,
+ "n_exploded": 2,
+ "src_unchanged": true,
+ "moved": [
+  true,
+  true
+ ],
+ "ok": true,
+ "done": true
+}
