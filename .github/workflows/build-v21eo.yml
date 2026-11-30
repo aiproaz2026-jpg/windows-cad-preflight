@@ -1,0 +1,63 @@
+name: Build v21eo (lean) router presets x layouts (v170 layouts) for motor_starters and control_panel, matrix, on the installed v21ee app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21eo:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: base-fewer-crossings, ms: base, cp: plc_mid, pre: fewer-crossings}
+          - {name: base-cross-first, ms: base, cp: plc_mid, pre: cross-first}
+          - {name: base-cross-max, ms: base, cp: plc_mid, pre: cross-max}
+          - {name: swapstag-fewer-crossings, ms: swapstag, cp: plc_mid, pre: fewer-crossings}
+          - {name: swapstag-cross-first, ms: swapstag, cp: plc_mid, pre: cross-first}
+          - {name: swapstag-cross-max, ms: swapstag, cp: plc_mid, pre: cross-max}
+          - {name: swap-fewer-crossings, ms: swap, cp: plc_mid, pre: fewer-crossings}
+          - {name: swap-cross-first, ms: swap, cp: plc_mid, pre: cross-first}
+          - {name: swap-cross-max, ms: swap, cp: plc_mid, pre: cross-max}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21ee installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r18 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21ee.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21ee.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21ee.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: Gallery wiring metrics with line jumps, two sheets (installed app, headless FreeCAD)
+        continue-on-error: true
+        timeout-minutes: 60
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/seed/gallerymetrics,C:/gallery_src | Out-Null
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $env:PYTHONUTF8 = '1'
+          $env:GALLERY_PASSES = 'off,on'
+          $env:MS_LAY = '${{ matrix.ms }}'
+          $env:CP_VARIANT = '${{ matrix.cp }}'
+          $env:WIRE_ROUTE_PRESET = '${{ matrix.pre }}'
+          Copy-Item patches/v169/gallery_metrics.py C:/gallery_metrics.py -Force
+          foreach ($s in @('patches/v137/demo_control_panel.py','patches/v170/demo_motor_starters.py')) {
+            Copy-Item $s ("C:/gallery_src/" + (Split-Path $s -Leaf)) -Force; "staged $s"
+          }
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/gallery_metrics.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/gallerymetrics/out.txt -RedirectStandardError C:/seed/gallerymetrics/err.txt
+          if (-not $pr.WaitForExit(3000000)) { $pr.Kill(); "timeout" | Set-Content C:/seed/gallerymetrics/timeout.txt }
+          Get-Content C:/seed/gallerymetrics/out.txt -ErrorAction SilentlyContinue | Select-Object -Last 30
+          Get-Content C:/seed/gallerymetrics/err.txt -ErrorAction SilentlyContinue | Select-Object -Last 40
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21eo/${{ matrix.name }}; cp /c/seed/gallerymetrics/* dist/v21eo/${{ matrix.name }}/ || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21eo ${{ matrix.name }} evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
