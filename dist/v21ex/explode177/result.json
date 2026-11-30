@@ -1,0 +1,155 @@
+{
+ "steps": {
+  "asm_Front": {
+   "view": "Front",
+   "projection_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "scale_denominator": 1.0,
+   "projected_model_mm": [
+    203.07179676972441,
+    20.00000000000003
+   ],
+   "paper_geometry_mm": [
+    203.07179676972441,
+    20.00000000000003
+   ],
+   "paper_calibration_mm": 100,
+   "paper_size_mm": [
+    420,
+    297
+   ],
+   "items": 2,
+   "distinct_items": 2,
+   "font": "Tahoma",
+   "sheet_version": "v175",
+   "materials": [],
+   "explode_factor": 0.8
+  },
+  "asm_Top": {
+   "view": "Top",
+   "projection_direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale_denominator": 1.0,
+   "projected_model_mm": [
+    203.07179676972441,
+    127.24355652982145
+   ],
+   "paper_geometry_mm": [
+    203.07179676972441,
+    127.24355652982145
+   ],
+   "paper_calibration_mm": 100,
+   "paper_size_mm": [
+    420,
+    297
+   ],
+   "items": 2,
+   "distinct_items": 2,
+   "font": "Tahoma",
+   "sheet_version": "v175",
+   "materials": [],
+   "explode_factor": 0.8
+  },
+  "asm_Right": {
+   "view": "Right",
+   "projection_direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale_denominator": 1.0,
+   "projected_model_mm": [
+    127.24355652982149,
+    20.000000000000046
+   ],
+   "paper_geometry_mm": [
+    127.24355652982149,
+    20.000000000000046
+   ],
+   "paper_calibration_mm": 100,
+   "paper_size_mm": [
+    420,
+    297
+   ],
+   "items": 2,
+   "distinct_items": 2,
+   "font": "Tahoma",
+   "sheet_version": "v175",
+   "materials": [],
+   "explode_factor": 0.8
+  },
+  "four_Front": {
+   "view": "Front",
+   "projection_direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "scale_denominator": 1.0,
+   "projected_model_mm": [
+    162.0,
+    98.00000000000001
+   ],
+   "paper_geometry_mm": [
+    162.0,
+    98.00000000000001
+   ],
+   "paper_calibration_mm": 100,
+   "paper_size_mm": [
+    420,
+    297
+   ],
+   "items": 4,
+   "distinct_items": 4,
+   "font": "Tahoma",
+   "sheet_version": "v175",
+   "materials": [],
+   "explode_factor": 0.8
+  },
+  "four_Top": {
+   "view": "Top",
+   "projection_direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale_denominator": 1.0,
+   "projected_model_mm": [
+    162.0,
+    130.0
+   ],
+   "paper_geometry_mm": [
+    162.0,
+    130.0
+   ],
+   "paper_calibration_mm": 100,
+   "paper_size_mm": [
+    420,
+    297
+   ],
+   "items": 4,
+   "distinct_items": 4,
+   "font": "Tahoma",
+   "sheet_version": "v175",
+   "materials": [],
+   "explode_factor": 0.8
+  }
+ },
+ "app": "<PySide6.QtGui.QGuiApplication(0x25f006c0020) at 0x0000025F00C7A400>",
+ "command_keys": [
+  "Delta_Asm_Explode"
+ ],
+ "open_docs_after": [
+  "Four",
+  "asm_gui_pose"
+ ],
+ "four_unchanged": true,
+ "ok": true,
+ "done": true
+}
