@@ -1,0 +1,27 @@
+Known gaps in the mechanical libraries (fittings, flanges, valves)
+الفجوات المعروفة في مكتبات الميكانيكا (وصلات، فلنجات، محابس)
+
+Rule used: a library value is added only when two separate fetched sources agree.
+Where only one source was found, the value is NOT in the program and is listed here.
+القاعدة: لا تُضاف قيمة إلا إذا اتفق عليها مصدران مختلفان. القيم ذات المصدر الواحد غير موجودة في البرنامج وهي مذكورة هنا.
+
+Not in the program (single source or no source found):
+1. NPS 22 weld-neck flange hub dimensions (only one source found).
+2. NPS 22 valves.
+3. Gate valves NPS 32 and 34.
+4. Ball and check valves above NPS 24.
+5. Reducer pairs from NPS 26 up (only one source for the pairs found).
+6. Short-radius elbows from NPS 26 up (not covered by ASME B16.9).
+7. Pipe fittings and flanges above NPS 36 (NPS 38 and up).
+8. Series B flanges (Series A is used and labelled).
+9. NPS 5 ball valve. Checked 30 Nov: two fetched pages (decktwin.com/dimensions/ball-valve-dimensions and mechcodex.com/reference/valve-face-to-face-dimensions) both show no ASME B16.10 ball valve length at NPS 5 (blank in every class). So this is a gap in the standard tables, not a missing source. Keep it out; use the manufacturer drawing.
+
+Left out on purpose because the sources disagree or look wrong:
+- NPS 8 schedule 160 (one value is an outlier).
+- NPS 14 schedule 60.
+
+Reading note, not a gap: NPS 22 class 150 flange plate thickness is 44.4 mm.
+Two sources give 46.0 and 45.97 mm and both include the 1.6 mm raised face, so the plate is 44.4 mm.
+A third page gave 34.9 mm and was discarded. The "includes the raised face" reading is the author's interpretation.
+
+Everything above was tested only in a CI build on Windows Server 2022 with software OpenGL, not on real hardware.
