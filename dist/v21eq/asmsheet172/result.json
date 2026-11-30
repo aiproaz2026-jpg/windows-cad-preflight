@@ -1,0 +1,6 @@
+{
+ "steps": {},
+ "app": "<PySide6.QtGui.QGuiApplication(0x1f8dc774cd0) at 0x000001F8DD67F580>",
+ "error": "Traceback (most recent call last):\n  File \"<string>\", line 21, in <module>\n  File \"C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\documents.py\", line 48, in model_objects\n    if any(hasattr(parent,'ViewObject') and not parent.ViewObject.Visibility for parent in obj.InListRecursive if parent.isDerivedFrom('App::Part') or parent.isDerivedFrom('PartDesign::Body')):continue\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\documents.py\", line 48, in <genexpr>\n    if any(hasattr(parent,'ViewObject') and not parent.ViewObject.Visibility for parent in obj.InListRecursive if parent.isDerivedFrom('App::Part') or parent.isDerivedFrom('PartDesign::Body')):continue\n                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'Visibility'\n",
+ "done": true
+}
