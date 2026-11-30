@@ -1,0 +1,53 @@
+name: Build v21es (lean) drawing sheet v174: identical parts share an item number and a quantity (plus v173 fix), on the installed v21ek app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21es:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21ek installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r20 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21ek.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21ek.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21ek.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: Assembly drawing sheets (headless FreeCAD)
+        continue-on-error: true
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/seed/group174 | Out-Null
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $env:PYTHONUTF8 = '1'
+          $dp = Get-ChildItem C:/DeltaTest -Recurse -Filter documents.py | Select-Object -First 1
+          "documents.py at $($dp.FullName)"
+          python patches/v173/patch_documents.py $dp.FullName
+          python -m py_compile $dp.FullName
+          $so = Get-ChildItem C:/DeltaTest -Recurse -Filter scaled_output.py | Select-Object -First 1
+          Copy-Item patches/v174/scaled_output.py $so.FullName -Force
+          python -m py_compile $so.FullName
+          Copy-Item patches/v172/asm_gui_pose.FCStd C:/asm_gui_pose.FCStd -Force
+          Copy-Item patches/v174/group_test.py C:/group_test.py -Force
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/group_test.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/group174/out.txt -RedirectStandardError C:/seed/group174/err.txt
+          if (-not $pr.WaitForExit(300000)) { $pr.Kill(); "timeout" | Set-Content C:/seed/group174/timeout.txt }
+          Get-Content C:/seed/group174/out.txt -ErrorAction SilentlyContinue
+          Get-Content C:/seed/group174/err.txt -ErrorAction SilentlyContinue
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21es/group174; cp /c/seed/group174/* dist/v21es/group174/ || true
+          for f in dist/v21es/group174/*.pdf; do [ -f "$f" ] && base64 -w0 "$f" > "$f.b64"; done
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21es assembly drawing evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
