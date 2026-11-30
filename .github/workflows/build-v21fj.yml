@@ -1,0 +1,49 @@
+name: Build v21fj loaded mechanical library audit v187
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21fj:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21fd installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r27 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21fd.exe' --dir C:/out
+          (Get-FileHash C:/out/CAD-Mahmoud-Zuhair-Setup-v21fd.exe -Algorithm SHA256).Hash
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21fd.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: Assembly drawing sheets (headless FreeCAD)
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/seed/audit187 | Out-Null
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $env:PYTHONUTF8 = '1'
+          Copy-Item patches/v187/library_audit.py C:/library_audit.py -Force
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/library_audit.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/audit187/out.txt -RedirectStandardError C:/seed/audit187/err.txt
+          if (-not $pr.WaitForExit(300000)) { $pr.Kill(); "timeout" | Set-Content C:/seed/audit187/timeout.txt }
+          Get-Content C:/seed/audit187/out.txt -ErrorAction SilentlyContinue
+          Get-Content C:/seed/audit187/err.txt -ErrorAction SilentlyContinue
+      - name: Gate balloon evidence
+        shell: pwsh
+        run: |
+          $r = Get-Content C:/seed/audit187/result.json -Raw | ConvertFrom-Json
+          if (-not $r.done -or -not $r.ok -or $r.error) { throw 'balloon test failed' }
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21fj/audit187; cp /c/seed/audit187/* dist/v21fj/audit187/ || true
+          for f in dist/v21fj/audit187/*.pdf; do [ -f "$f" ] && base64 -w0 "$f" > "$f.b64"; done
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21fj assembly drawing evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
