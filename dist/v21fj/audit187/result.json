@@ -1,0 +1,879 @@
+{
+  "done": true,
+  "modules": {
+    "DeltaEngineering.fittings_library": {
+      "file": "C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\fittings_library.py",
+      "sha256": "aea46a12463ccacbe264469690d6f58f1047afaec98957400c24e7ee5a6048a0"
+    },
+    "DeltaEngineering.fittings3d": {
+      "file": "C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\fittings3d.py",
+      "sha256": "52293c39dab8fa9f60d93f102162b723aca7bfdebcc2a45b6674d2830a5ea45b"
+    },
+    "DeltaEngineering.equipment3d": {
+      "file": "C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\equipment3d.py",
+      "sha256": "7f77df1b724e28ea4db7c0f9c5c3cc634eb5c51872169631f73f172b8ed05f25"
+    }
+  },
+  "fittings_presets": {
+    "elbow90lr": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "3 1/2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24",
+      "22",
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "elbow90sr": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "3 1/2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24",
+      "22"
+    ],
+    "elbow45": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "3 1/2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24",
+      "22",
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "tee_eq": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "3 1/2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24",
+      "22",
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "reducer": [
+      "1 1/4 x 1",
+      "1 1/2 x 1",
+      "1 1/2 x 1 1/4",
+      "2 x 1",
+      "2 x 1 1/4",
+      "2 x 1 1/2",
+      "2 1/2 x 1",
+      "2 1/2 x 1 1/4",
+      "2 1/2 x 1 1/2",
+      "2 1/2 x 2",
+      "3 x 1 1/4",
+      "3 x 1 1/2",
+      "3 x 2",
+      "3 x 2 1/2",
+      "3 1/2 x 1 1/4",
+      "3 1/2 x 1 1/2",
+      "3 1/2 x 2",
+      "3 1/2 x 2 1/2",
+      "3 1/2 x 3",
+      "4 x 1 1/2",
+      "4 x 2",
+      "4 x 2 1/2",
+      "4 x 3",
+      "4 x 3 1/2",
+      "5 x 4",
+      "5 x 3 1/2",
+      "5 x 3",
+      "5 x 2 1/2",
+      "5 x 2",
+      "6 x 5",
+      "6 x 4",
+      "6 x 3 1/2",
+      "6 x 3",
+      "6 x 2 1/2",
+      "8 x 6",
+      "8 x 5",
+      "8 x 4",
+      "8 x 3 1/2",
+      "10 x 8",
+      "10 x 6",
+      "10 x 5",
+      "10 x 4",
+      "12 x 10",
+      "12 x 8",
+      "12 x 6",
+      "12 x 5",
+      "14 x 12",
+      "14 x 10",
+      "14 x 8",
+      "14 x 6",
+      "16 x 14",
+      "16 x 12",
+      "16 x 10",
+      "16 x 8",
+      "18 x 16",
+      "18 x 14",
+      "18 x 12",
+      "18 x 10",
+      "20 x 18",
+      "20 x 16",
+      "20 x 14",
+      "20 x 12",
+      "24 x 20",
+      "24 x 18",
+      "24 x 16",
+      "22 x 20",
+      "22 x 18",
+      "22 x 16",
+      "22 x 14",
+      "26 x 24",
+      "26 x 22",
+      "26 x 20",
+      "26 x 18",
+      "28 x 26",
+      "28 x 24",
+      "28 x 20",
+      "28 x 18",
+      "30 x 28",
+      "30 x 26",
+      "30 x 24",
+      "30 x 20",
+      "32 x 30",
+      "32 x 28",
+      "32 x 26",
+      "32 x 24",
+      "34 x 32",
+      "34 x 30",
+      "34 x 26",
+      "34 x 24",
+      "36 x 34",
+      "36 x 32",
+      "36 x 30",
+      "36 x 26",
+      "36 x 24"
+    ],
+    "flange150": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "3 1/2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24",
+      "22",
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ]
+  },
+  "equipment_presets": {
+    "pipe": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "3 1/2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24",
+      "22",
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "weldneck150": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "3 1/2",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24",
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "gate_valve": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24",
+      "26",
+      "28",
+      "30",
+      "36"
+    ],
+    "ball_valve": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24"
+    ],
+    "check_valve": [
+      "1",
+      "1 1/4",
+      "1 1/2",
+      "2",
+      "2 1/2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "24"
+    ],
+    "pump": [
+      "1 1/4 x 1",
+      "1 1/2 x 1",
+      "1 1/2 x 1 1/4",
+      "2 x 1",
+      "2 x 1 1/4",
+      "2 x 1 1/2",
+      "2 1/2 x 1",
+      "2 1/2 x 1 1/4",
+      "2 1/2 x 1 1/2",
+      "2 1/2 x 2",
+      "3 x 1 1/4",
+      "3 x 1 1/2",
+      "3 x 2",
+      "3 x 2 1/2",
+      "3 1/2 x 1 1/4",
+      "3 1/2 x 1 1/2",
+      "3 1/2 x 2",
+      "3 1/2 x 2 1/2",
+      "3 1/2 x 3",
+      "4 x 1 1/2",
+      "4 x 2",
+      "4 x 2 1/2",
+      "4 x 3",
+      "4 x 3 1/2",
+      "5 x 4",
+      "5 x 3 1/2",
+      "5 x 3",
+      "5 x 2 1/2",
+      "5 x 2",
+      "6 x 5",
+      "6 x 4",
+      "6 x 3 1/2",
+      "6 x 3",
+      "6 x 2 1/2",
+      "8 x 6",
+      "8 x 5",
+      "8 x 4",
+      "8 x 3 1/2",
+      "10 x 8",
+      "10 x 6",
+      "10 x 5",
+      "10 x 4",
+      "12 x 10",
+      "12 x 8",
+      "12 x 6",
+      "12 x 5",
+      "14 x 12",
+      "14 x 10",
+      "14 x 8",
+      "14 x 6",
+      "16 x 14",
+      "16 x 12",
+      "16 x 10",
+      "16 x 8",
+      "18 x 16",
+      "18 x 14",
+      "18 x 12",
+      "18 x 10",
+      "20 x 18",
+      "20 x 16",
+      "20 x 14",
+      "20 x 12",
+      "24 x 20",
+      "24 x 18",
+      "24 x 16"
+    ]
+  },
+  "large_reducer_pairs": [
+    [
+      "24",
+      "20",
+      508
+    ],
+    [
+      "24",
+      "18",
+      508
+    ],
+    [
+      "24",
+      "16",
+      508
+    ],
+    [
+      "22",
+      "20",
+      508
+    ],
+    [
+      "22",
+      "18",
+      508
+    ],
+    [
+      "22",
+      "16",
+      508
+    ],
+    [
+      "22",
+      "14",
+      508
+    ],
+    [
+      "26",
+      "24",
+      610
+    ],
+    [
+      "26",
+      "22",
+      610
+    ],
+    [
+      "26",
+      "20",
+      610
+    ],
+    [
+      "26",
+      "18",
+      610
+    ],
+    [
+      "28",
+      "26",
+      610
+    ],
+    [
+      "28",
+      "24",
+      610
+    ],
+    [
+      "28",
+      "20",
+      610
+    ],
+    [
+      "28",
+      "18",
+      610
+    ],
+    [
+      "30",
+      "28",
+      610
+    ],
+    [
+      "30",
+      "26",
+      610
+    ],
+    [
+      "30",
+      "24",
+      610
+    ],
+    [
+      "30",
+      "20",
+      610
+    ],
+    [
+      "32",
+      "30",
+      610
+    ],
+    [
+      "32",
+      "28",
+      610
+    ],
+    [
+      "32",
+      "26",
+      610
+    ],
+    [
+      "32",
+      "24",
+      610
+    ],
+    [
+      "34",
+      "32",
+      610
+    ],
+    [
+      "34",
+      "30",
+      610
+    ],
+    [
+      "34",
+      "26",
+      610
+    ],
+    [
+      "34",
+      "24",
+      610
+    ],
+    [
+      "36",
+      "34",
+      610
+    ],
+    [
+      "36",
+      "32",
+      610
+    ],
+    [
+      "36",
+      "30",
+      610
+    ],
+    [
+      "36",
+      "26",
+      610
+    ],
+    [
+      "36",
+      "24",
+      610
+    ]
+  ],
+  "disputed_schedule_values": {
+    "NPS8_SCH160": 23.01,
+    "NPS14_SCH60": null
+  },
+  "geometry": [
+    {
+      "kind": "reducer",
+      "preset": "24 x 20",
+      "valid": true,
+      "volume": 14131339.220179886,
+      "length_mm": 508.0,
+      "expected_length_mm": 508
+    },
+    {
+      "kind": "reducer",
+      "preset": "24 x 18",
+      "valid": true,
+      "volume": 13175380.261920266,
+      "length_mm": 508.0,
+      "expected_length_mm": 508
+    },
+    {
+      "kind": "reducer",
+      "preset": "24 x 16",
+      "valid": true,
+      "volume": 11996677.324043646,
+      "length_mm": 508.0,
+      "expected_length_mm": 508
+    },
+    {
+      "kind": "reducer",
+      "preset": "22 x 20",
+      "valid": true,
+      "volume": 10195599.926354378,
+      "length_mm": 508.0,
+      "expected_length_mm": 508
+    },
+    {
+      "kind": "reducer",
+      "preset": "22 x 18",
+      "valid": true,
+      "volume": 9354675.003341563,
+      "length_mm": 508.0,
+      "expected_length_mm": 508
+    },
+    {
+      "kind": "reducer",
+      "preset": "22 x 16",
+      "valid": true,
+      "volume": 8297968.341270961,
+      "length_mm": 508.0,
+      "expected_length_mm": 508
+    },
+    {
+      "kind": "reducer",
+      "preset": "22 x 14",
+      "valid": true,
+      "volume": 7323495.754660115,
+      "length_mm": 508.0,
+      "expected_length_mm": 508
+    },
+    {
+      "kind": "reducer",
+      "preset": "26 x 24",
+      "valid": true,
+      "volume": 16010073.083490357,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "26 x 22",
+      "valid": true,
+      "volume": 10959090.755308196,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "26 x 20",
+      "valid": true,
+      "volume": 13350934.489081144,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "26 x 18",
+      "valid": true,
+      "volume": 12314552.978529543,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "28 x 26",
+      "valid": true,
+      "volume": 12350732.922979444,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "28 x 24",
+      "valid": true,
+      "volume": 16602944.772970483,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "28 x 20",
+      "valid": true,
+      "volume": 13905027.762090042,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "28 x 18",
+      "valid": true,
+      "volume": 12855341.522874668,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "30 x 28",
+      "valid": true,
+      "volume": 13278494.36809367,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "30 x 26",
+      "valid": true,
+      "volume": 12814613.645536572,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "30 x 24",
+      "valid": true,
+      "volume": 17195816.462450564,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "30 x 20",
+      "valid": true,
+      "volume": 14459121.035098955,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "32 x 30",
+      "valid": true,
+      "volume": 20083267.08806297,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "32 x 28",
+      "valid": true,
+      "volume": 19490395.398582906,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "32 x 26",
+      "valid": true,
+      "volume": 18897523.70910281,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "32 x 24",
+      "valid": true,
+      "volume": 23238353.369046807,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "34 x 32",
+      "valid": true,
+      "volume": 27492621.48567736,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "34 x 30",
+      "valid": true,
+      "volume": 20805129.744466037,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "34 x 26",
+      "valid": true,
+      "volume": 19619386.365505844,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "34 x 24",
+      "valid": true,
+      "volume": 24089206.99237293,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "36 x 34",
+      "valid": true,
+      "volume": 30490267.497994572,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "36 x 32",
+      "valid": true,
+      "volume": 29613940.186861187,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "36 x 30",
+      "valid": true,
+      "volume": 22779956.85462284,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "36 x 26",
+      "valid": true,
+      "volume": 21543266.100047797,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "reducer",
+      "preset": "36 x 24",
+      "valid": true,
+      "volume": 26108630.942326903,
+      "length_mm": 610.0,
+      "expected_length_mm": 610
+    },
+    {
+      "kind": "gate_valve",
+      "preset": "26",
+      "valid": true,
+      "volume": 210856647.04036453,
+      "face_to_face_mm": 559.0
+    },
+    {
+      "kind": "gate_valve",
+      "preset": "28",
+      "valid": true,
+      "volume": 251327993.85121003,
+      "face_to_face_mm": 610.0
+    },
+    {
+      "kind": "gate_valve",
+      "preset": "30",
+      "valid": true,
+      "volume": 289633488.3662767,
+      "face_to_face_mm": 610.0
+    },
+    {
+      "kind": "gate_valve",
+      "preset": "36",
+      "valid": true,
+      "volume": 486596784.6175911,
+      "face_to_face_mm": 711.0
+    }
+  ],
+  "ok": true
+}
