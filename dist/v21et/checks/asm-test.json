@@ -1,0 +1,94 @@
+{
+ "steps": {
+  "make": {
+   "solve_result": 0,
+   "ref_a": [
+    "Face5",
+    "Vertex6"
+   ],
+   "ref_b": [
+    "Face5",
+    "Vertex2"
+   ],
+   "dist_a": 0.0,
+   "dist_b": 0.0,
+   "a_pos": "Vector (0.0, 0.0, 0.0)",
+   "b_pos0": "Vector (100.0, 0.0, 0.0)"
+  },
+  "revolute": [
+   {
+    "angle_set": 0,
+    "solve": 0,
+    "b_yaw_deg": 0.0,
+    "b_pivot_vertex": "Vector (100.0, 0.0, 0.0)",
+    "b_placement_base": "Vector (100.0, 0.0, 0.0)",
+    "pivot_dev_mm": 0.0,
+    "a_moved": 0.0
+   },
+   {
+    "angle_set": 30,
+    "solve": 0,
+    "b_yaw_deg": 30.00000000000003,
+    "b_pivot_vertex": "Vector (100.0, 0.0, 0.0)",
+    "b_placement_base": "Vector (100.0, 0.0, 0.0)",
+    "pivot_dev_mm": 0.0,
+    "a_moved": 0.0
+   },
+   {
+    "angle_set": 60,
+    "solve": 0,
+    "b_yaw_deg": 60.00000000000002,
+    "b_pivot_vertex": "Vector (100.0, 0.0, 0.0)",
+    "b_placement_base": "Vector (100.0, 0.0, 0.0)",
+    "pivot_dev_mm": 0.0,
+    "a_moved": 0.0
+   },
+   {
+    "angle_set": -45,
+    "solve": 0,
+    "b_yaw_deg": -45.0,
+    "b_pivot_vertex": "Vector (100.0, 0.0, 0.0)",
+    "b_placement_base": "Vector (100.0, 0.0, 0.0)",
+    "pivot_dev_mm": 0.0,
+    "a_moved": 0.0
+   }
+  ],
+  "slider_refs": {
+   "ref_a": [
+    "Face2",
+    "Vertex6"
+   ],
+   "ref_b": [
+    "Face1",
+    "Vertex2"
+   ]
+  },
+  "slider": [
+   {
+    "shift_set": 0,
+    "solve": 0,
+    "d_pos": "Vector (99.99999999999994, 0.0, -2.5243548967072372e-29)",
+    "d_min_x": 99.99999999999994,
+    "expected_min_x": 100
+   },
+   {
+    "shift_set": 25,
+    "solve": 0,
+    "d_pos": "Vector (124.99999999999997, 0.0, -1.1102230246251572e-14)",
+    "d_min_x": 124.99999999999997,
+    "expected_min_x": 125
+   },
+   {
+    "shift_set": 50,
+    "solve": 0,
+    "d_pos": "Vector (150.0, 0.0, -2.2204460492503134e-14)",
+    "d_min_x": 150.0,
+    "expected_min_x": 150
+   }
+  ]
+ },
+ "revolute_rotation_ok": true,
+ "pivot_ok": true,
+ "slider_ok": true,
+ "done": true
+}
