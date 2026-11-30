@@ -1,0 +1,8 @@
+KNOWN_GAPS addendum, checked 2026-11-30 (items beyond item 9 in v180). Rule: a library value needs two agreeing fetched sources.
+Sources fetched: decktwin.com/dimensions/gate-valve-dimensions, emsalvana.com/en/asme-b16-10.
+
+Gate valve NPS 22: decktwin has no NPS 22 row; emsalvana shows no gate valve length at 22 (dash). No value from two sources. STAYS A GAP (sourcing gap).
+Gate valve NPS 32 and 34: neither page has a row (decktwin table stops at NPS 24 in the fetched text, and says NPS 30 and 36 are left out). STAYS A GAP.
+Ball valve above NPS 24: emsalvana lists up to 24 only; decktwin ball-valve page not rechecked here. STAYS A GAP.
+Note: the emsalvana 24 in ball valve (long) = 1067 mm and decktwin gate 24 in = 508 mm are different valve types; no cross-check was made between them.
+Not yet checked: NPS 22 hub dimensions, check valves above NPS 24, reducer pairs from NPS 26, short-radius elbows from NPS 26, NPS 38+.
