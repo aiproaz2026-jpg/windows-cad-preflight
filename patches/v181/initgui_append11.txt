@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import asm_commands3 as _ac3
+    _ac3.register()
+except Exception as _e11:
+    import FreeCAD as _A11
+    _A11.Console.PrintError("exploded drawing command failed: " + str(_e11) + "\n")
