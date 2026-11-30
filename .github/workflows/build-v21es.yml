@@ -1,4 +1,4 @@
-name: Build v21es (lean) drawing sheet v174: identical parts share an item number and a quantity (plus v173 fix), on the installed v21ek app
+name: Build v21es (lean) drawing sheet v174 groups identical parts with item number and quantity, plus v173 fix, on the installed v21ek app
 on:
   workflow_dispatch:
 permissions:
