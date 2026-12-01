@@ -975,7 +975,7 @@ jobs:
           if ($g.fit3d_error -or $g.fit3d_count -lt 64 -or @($g.fit3d_bad).Count -gt 0 -or @($g.fit_cmds).Count -ne 6) { throw 'V19 GATE FAIL: 3D fittings (valid solids, analytic volumes, 6 commands)' }
           if (-not $g.fit3d_edit_od_changes_volume -or -not $g.fit3d_tee_bbox_ok) { throw 'V19 GATE FAIL: 3D fitting edit or tee bbox' }
           if ($g.window_title -notlike '*محمود زهير*') { throw 'V19 GATE FAIL: window title not renamed' }
-          if ($g.eq3d_error -or $g.eq3d_count -lt 61 -or @($g.eq3d_bad).Count -gt 0 -or @($g.eq_cmds).Count -ne 7) { throw 'V19 GATE FAIL: equipment solids/commands' }
+          if ($g.eq3d_error -or $g.eq3d_count -lt 61 -or @($g.eq3d_bad).Count -gt 0 -or @($g.eq_cmds).Count -ne 8) { throw 'V19 GATE FAIL: equipment solids/commands' }
           if ($g.route_bad.Count -gt 0 -or $g.route_bad) { throw 'V19 GATE FAIL: route insertion' }
           if ($g.thread_error -or @($g.thread_bad).Count -gt 0 -or -not $g.threads) { throw 'V19 GATE FAIL: thread option (valid single solid, modeled, bbox, volume)' }
           if ($g.sched_wall_80 -ne 5.54 -or -not $g.sched_vol_changes -or $g.sched_3half_160_ignored -ne 5.74) { throw 'V19 GATE FAIL: wall schedules' }
