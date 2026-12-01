@@ -1,0 +1,224 @@
+{
+  "done": true,
+  "kinds": [
+    "pipe",
+    "weldneck150",
+    "gate_valve",
+    "gate_valve_conduit",
+    "ball_valve",
+    "check_valve",
+    "pump"
+  ],
+  "name": "\u0645\u062d\u0628\u0633 \u0628\u0648\u0627\u0628\u0629 \u0643\u0648\u0646\u062f\u0648\u062a (\u0639\u0627\u0645)",
+  "presets": [
+    "2",
+    "2 1/2",
+    "3",
+    "4",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18",
+    "20",
+    "22",
+    "24",
+    "26",
+    "28",
+    "30",
+    "32",
+    "34",
+    "36"
+  ],
+  "geometry": [
+    {
+      "preset": "2",
+      "valid": true,
+      "volume": 1523729.7681538984,
+      "ff": 178.0,
+      "expected": 178,
+      "note": true
+    },
+    {
+      "preset": "2 1/2",
+      "valid": true,
+      "volume": 2380465.3628267427,
+      "ff": 190.0,
+      "expected": 190,
+      "note": true
+    },
+    {
+      "preset": "3",
+      "valid": true,
+      "volume": 3415853.846534012,
+      "ff": 203.0,
+      "expected": 203,
+      "note": true
+    },
+    {
+      "preset": "4",
+      "valid": true,
+      "volume": 5939794.47218306,
+      "ff": 229.0,
+      "expected": 229,
+      "note": true
+    },
+    {
+      "preset": "6",
+      "valid": true,
+      "volume": 12079210.74076717,
+      "ff": 267.0,
+      "expected": 267,
+      "note": true
+    },
+    {
+      "preset": "8",
+      "valid": true,
+      "volume": 19532285.276937958,
+      "ff": 292.0,
+      "expected": 292,
+      "note": true
+    },
+    {
+      "preset": "10",
+      "valid": true,
+      "volume": 29515640.57293376,
+      "ff": 330.0,
+      "expected": 330,
+      "note": true
+    },
+    {
+      "preset": "12",
+      "valid": true,
+      "volume": 46656935.7231283,
+      "ff": 356.0,
+      "expected": 356,
+      "note": true
+    },
+    {
+      "preset": "14",
+      "valid": true,
+      "volume": 62294875.513882086,
+      "ff": 381.0,
+      "expected": 381,
+      "note": true
+    },
+    {
+      "preset": "16",
+      "valid": true,
+      "volume": 82998256.25947501,
+      "ff": 406.0,
+      "expected": 406,
+      "note": true
+    },
+    {
+      "preset": "18",
+      "valid": true,
+      "volume": 93716224.84185189,
+      "ff": 432.0,
+      "expected": 432,
+      "note": true
+    },
+    {
+      "preset": "20",
+      "valid": true,
+      "volume": 120331836.30447559,
+      "ff": 457.0,
+      "expected": 457,
+      "note": true
+    },
+    {
+      "preset": "22",
+      "valid": true,
+      "volume": 139879929.75136614,
+      "ff": 508.0,
+      "expected": 508,
+      "note": true
+    },
+    {
+      "preset": "24",
+      "valid": true,
+      "volume": 177738677.06328347,
+      "ff": 508.0,
+      "expected": 508,
+      "note": true
+    },
+    {
+      "preset": "26",
+      "valid": true,
+      "volume": 210856647.04036453,
+      "ff": 559.0,
+      "expected": 559,
+      "note": true
+    },
+    {
+      "preset": "28",
+      "valid": true,
+      "volume": 251327993.85121003,
+      "ff": 610.0,
+      "expected": 610,
+      "note": true
+    },
+    {
+      "preset": "30",
+      "valid": true,
+      "volume": 296836745.14535654,
+      "ff": 660.0,
+      "expected": 660,
+      "note": true
+    },
+    {
+      "preset": "32",
+      "valid": true,
+      "volume": 389127522.9180776,
+      "ff": 711.0,
+      "expected": 711,
+      "note": true
+    },
+    {
+      "preset": "34",
+      "valid": true,
+      "volume": 437181540.5495139,
+      "ff": 762.0,
+      "expected": 762,
+      "note": true
+    },
+    {
+      "preset": "36",
+      "valid": true,
+      "volume": 507812806.90730405,
+      "ff": 813.0,
+      "expected": 813,
+      "note": true
+    }
+  ],
+  "regression": [
+    {
+      "preset": "2",
+      "valid": true,
+      "ff": 178.0,
+      "expected": 178
+    },
+    {
+      "preset": "12",
+      "valid": true,
+      "ff": 356.0,
+      "expected": 356
+    },
+    {
+      "preset": "24",
+      "valid": true,
+      "ff": 508.0,
+      "expected": 508
+    },
+    {
+      "preset": "36",
+      "valid": true,
+      "ff": 711.0,
+      "expected": 711
+    }
+  ],
+  "ok": true
+}
