@@ -1,0 +1,21 @@
+Mechanical library status reconciliation, 2026-12-01 (v192 update).
+This supersedes conclusions in older gap notes, not the older files themselves.
+
+v192 change, implemented in this build: NPS 14 SCH 60 pipe wall = 15.09 mm.
+  Source A https://pipedata.org/pipes/nps-14/ prints Sch 60: 0.594 in = 15.09 mm, ID 12.812 in = 325.42 mm.
+  Source B https://www.skfitting.com/en/standard-hub/asme-b36-10-pipe-dimensions/ prints 15.09 for NPS 14 Sch 60.
+  Two fetched sources agree, so the value is added. 0.594 in converts to 15.0876 mm; 15.09 used as printed.
+  Conflict retained: https://www.wermac.org/pipes/dim_pipes_b.html prints 15.06 for the same cell; not used. Do not assert a cause.
+  Installed-app check in this build: table value, wall change when Schedule switches to SCH 60, shape validity and ID 325.42 mm.
+
+Earlier verified items, unchanged: NPS 22 class 150 weld-neck hub (MSS SP-44, X 609.6 / Y 149.4 incl RF, v190);
+NPS 8 SCH160 23.01 mm (skfitting, wermac, pipedata agree; remaxforge 22.23 conflict retained);
+32 reducer pairs large ends 22,24,26-36; gate valves 26,28,30,36; 36 audited shapes valid with positive volume.
+
+Still unresolved: NPS 22 valves; gate valves 32 and 34; ball/check valves above 24; short-radius elbows above 24;
+fittings/flanges above 36; Series B flanges; ball valve NPS 5.
+Do not infer that a dimension is absent from the standard just because two web tables omit it.
+Rounding: 609.6 and 610 are not identical printed dimensions. Preserve source units and document conversion conventions.
+
+All application tests to date use Windows Server 2022 with Mesa software OpenGL in CI, not real hardware.
+Engineering geometry remains illustrative and not certified for procurement, fabrication or design.
