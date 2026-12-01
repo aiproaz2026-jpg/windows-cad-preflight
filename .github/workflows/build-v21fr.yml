@@ -1,0 +1,50 @@
+name: Build v21fr PLC rip-up label-soft candidate v194 (isolated)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21fr:
+    runs-on: windows-2022
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21fn installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r30 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21fn.exe' --dir C:/out
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21fn.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: Overlay the v193 wire_route on the installed copy and run the four route demos (headless FreeCAD)
+        timeout-minutes: 55
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/seed/route194 | Out-Null
+          $te = Get-ChildItem C:/DeltaTest -Recurse -Filter term_ends2.py | Select-Object -First 1
+          Copy-Item patches/v194/wire_route.py (Join-Path $te.DirectoryName 'wire_route.py') -Force
+          python -m py_compile (Join-Path $te.DirectoryName 'wire_route.py')
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $env:PYTHONUTF8 = '1'
+          (Get-Content patches/v191/route_demos.py -Raw).Replace("C:/seed/route191","C:/seed/route194") | Set-Content C:/route_demos.py -Encoding utf8
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/route_demos.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/route194/out.txt -RedirectStandardError C:/seed/route194/err.txt
+          if (-not $pr.WaitForExit(3000000)) { $pr.Kill(); "timeout" | Set-Content C:/seed/route194/timeout.txt }
+          Get-Content C:/seed/route194/err.txt -ErrorAction SilentlyContinue | Select-Object -Last 5
+      - name: Gate result present
+        shell: pwsh
+        run: |
+          $r = Get-Content C:/seed/route194/result.json -Raw | ConvertFrom-Json
+          if (-not $r.done -or $r.error) { throw 'route demo failed' }
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21fr/route194; cp /c/seed/route194/* dist/v21fr/route194/ || true
+          for f in dist/v21fr/route194/*.pdf; do [ -f "$f" ] && base64 -w0 "$f" > "$f.b64"; done
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21fr label-soft routing evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
