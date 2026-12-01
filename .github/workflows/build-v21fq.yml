@@ -1,0 +1,44 @@
+name: Build v21fq PLC residual fallback diagnostic with v193 overlay v194
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v21fq:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the v21fn installer from the release (read only) and install silently
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force C:/out | Out-Null
+          gh release download standalone-v21-r30 --repo ${{ github.repository }} --pattern 'CAD-Mahmoud-Zuhair-Setup-v21fn.exe' --dir C:/out
+          $p = Start-Process C:/out/CAD-Mahmoud-Zuhair-Setup-v21fn.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+      - name: PLC residual fallback diagnostic with v193 overlay (headless FreeCAD)
+        timeout-minutes: 25
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/seed/diag194 | Out-Null
+          Copy-Item dist/v21fm/route191/plc.FCStd C:/seed/plc.FCStd -Force
+          $te = Get-ChildItem C:/DeltaTest -Recurse -Filter term_ends2.py | Select-Object -First 1
+          Copy-Item patches/v193/wire_route.py (Join-Path $te.DirectoryName 'wire_route.py') -Force
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          $env:PYTHONUTF8 = '1'
+          Copy-Item patches/v194/plc_diag.py C:/plc_diag.py -Force
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/plc_diag.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/diag194/out.txt -RedirectStandardError C:/seed/diag194/err.txt
+          if (-not $pr.WaitForExit(1200000)) { $pr.Kill(); "timeout" | Set-Content C:/seed/diag194/timeout.txt }
+          Get-Content C:/seed/diag194/out.txt -ErrorAction SilentlyContinue
+      - name: Commit evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v21fq/diag194; cp /c/seed/diag194/* dist/v21fq/diag194/ || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add dist
+          git commit -m "Add v21fq PLC residual fallback diagnostic with v193 overlay evidence" || true
+          for i in 1 2 3 4 5 6 7 8; do git push && break; git pull --rebase; sleep $((5 + RANDOM % 25)); done
