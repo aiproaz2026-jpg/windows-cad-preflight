@@ -1,0 +1,25 @@
+Mechanical library status reconciliation, 2026-12-01.
+This supersedes conclusions in older gap notes, not the older files themselves.
+
+Verified in current build workflow: fittings_library.py and equipment3d.py come from patches/v148.
+Already implemented there: 29 reducer size pairs with large ends NPS 22 and 26-36; gate valve sizes 26, 28, 30, 36. These must not be described as wholly absent. Their original cited source audit and installed geometry tests still need reconciliation with evidence before any whole-item acceptance claim.
+
+New source agreement, NOT IMPLEMENTED yet:
+NPS 22 class 150 weld-neck hub, MSS SP-44 basis.
+Yaang PDF and Teshi table both give X = 24.00 in and Y = 5.88 in.
+https://www.yaang.com/Pdf/ANSI_flanges_data_chart/ANSI_B16.47_FLANGE_series_A_mss_sp44.pdf
+https://teshigroup.com/dimensional-standards/mss-sp-44-class-150-flange-dimensions/
+Y includes raised face per Teshi note. Existing model Y is measured from raised face, matching that convention. Any implementation must label NPS 22 as MSS SP-44, not ASME B16.47, and carry these sources in object provenance. Other classes are not covered by this check.
+
+Still unresolved: NPS 22 valves; gate valves 32 and 34; ball/check valves above 24; short-radius elbows above 24; fittings/flanges above 36; Series B flanges; ball valve NPS 5; disputed pipe schedule values.
+Do not infer that a dimension is absent from the standard just because two web tables omit it. Prior standard-gap statements for NPS 5 ball valve and short-radius above 24 need primary-standard verification.
+Rounding: 609.6 and 610 are not identical printed dimensions. Preserve source units and document conversion conventions rather than silently choosing.
+
+All application tests to date use Windows Server 2022 with Mesa software OpenGL in CI, not real hardware. Engineering geometry remains illustrative and not certified for procurement, fabrication or design.
+
+Installed application audit, v21fj / v21fd installer:
+https://github.com/aiproaz2026-jpg/windows-cad-preflight/actions/runs/46540817599
+Loaded preset lists and actual geometry confirm 32 reducer pairs with large ends 22,24,26-36 plus gate sizes 26,28,30,36. All 36 generated shapes valid with positive volume. This proves availability and basic geometry validity, not source agreement or engineering certification.
+NPS 8 SCH160 is IMPLEMENTED at 23.01 mm. Older notes saying it was excluded are incorrect. Source disagreement still unresolved; do not treat it as validated by this shape test.
+NPS 14 SCH60 is absent.
+Actual presets confirm weld-neck22, gate32/34, ball/check above24 and ball5 are absent.
