@@ -1,0 +1,497 @@
+{
+  "done": true,
+  "elbow_presets_tail": [
+    "38",
+    "40",
+    "42",
+    "44",
+    "46",
+    "48"
+  ],
+  "sr_presets_last": "22",
+  "geometry": [
+    {
+      "kind": "elbow90lr",
+      "preset": "38",
+      "valid": true,
+      "solids": 1,
+      "volume": 65078744.39836955,
+      "rel_err": 2.2897124601286834e-16,
+      "cte": 1448.0,
+      "expected_cte": 1448,
+      "od": 965.2,
+      "wall": 9.53
+    },
+    {
+      "kind": "elbow45",
+      "preset": "38",
+      "valid": true,
+      "solids": 1,
+      "volume": 32551890.690126184,
+      "rel_err": 2.0599487142126018e-15,
+      "cte": 600.0,
+      "expected_cte": 600,
+      "od": 965.2,
+      "wall": 9.53
+    },
+    {
+      "kind": "pipe",
+      "preset": "38",
+      "valid": true,
+      "solids": 1,
+      "volume": 28612165.362470984,
+      "wall": 9.53,
+      "od": 965.2,
+      "cte": null,
+      "expected_cte": null,
+      "rel_err": null
+    },
+    {
+      "kind": "elbow90lr",
+      "preset": "40",
+      "valid": true,
+      "solids": 1,
+      "volume": 72135401.22073627,
+      "rel_err": 4.544586163200118e-15,
+      "cte": 1524.0,
+      "expected_cte": 1524,
+      "od": 1016.0,
+      "wall": 9.53
+    },
+    {
+      "kind": "elbow45",
+      "preset": "40",
+      "valid": true,
+      "solids": 1,
+      "volume": 36112209.042882666,
+      "rel_err": 1.6505399795568077e-15,
+      "cte": 632.0,
+      "expected_cte": 632,
+      "od": 1016.0,
+      "wall": 9.53
+    },
+    {
+      "kind": "pipe",
+      "preset": "40",
+      "valid": true,
+      "solids": 1,
+      "volume": 30133085.764297605,
+      "wall": 9.53,
+      "od": 1016.0,
+      "cte": null,
+      "expected_cte": null,
+      "rel_err": null
+    },
+    {
+      "kind": "elbow90lr",
+      "preset": "42",
+      "valid": true,
+      "solids": 1,
+      "volume": 79555194.58254528,
+      "rel_err": 1.8730594868178477e-15,
+      "cte": 1600.0,
+      "expected_cte": 1600,
+      "od": 1066.8,
+      "wall": 9.53
+    },
+    {
+      "kind": "elbow45",
+      "preset": "42",
+      "valid": true,
+      "solids": 1,
+      "volume": 39613151.38806808,
+      "rel_err": 1.2413511729467795e-14,
+      "cte": 660.0,
+      "expected_cte": 660,
+      "od": 1066.8,
+      "wall": 9.53
+    },
+    {
+      "kind": "pipe",
+      "preset": "42",
+      "valid": true,
+      "solids": 1,
+      "volume": 31654006.166124225,
+      "wall": 9.53,
+      "od": 1066.8,
+      "cte": null,
+      "expected_cte": null,
+      "rel_err": null
+    },
+    {
+      "kind": "elbow90lr",
+      "preset": "44",
+      "valid": true,
+      "solids": 1,
+      "volume": 87338124.48379469,
+      "rel_err": 4.606594824560678e-15,
+      "cte": 1676.0,
+      "expected_cte": 1676,
+      "od": 1117.6,
+      "wall": 9.53
+    },
+    {
+      "kind": "elbow45",
+      "preset": "44",
+      "valid": true,
+      "solids": 1,
+      "volume": 43720687.036476806,
+      "rel_err": 1.5337184732794662e-15,
+      "cte": 695.0,
+      "expected_cte": 695,
+      "od": 1117.6,
+      "wall": 9.53
+    },
+    {
+      "kind": "pipe",
+      "preset": "44",
+      "valid": true,
+      "solids": 1,
+      "volume": 33174926.567950487,
+      "wall": 9.53,
+      "od": 1117.6,
+      "cte": null,
+      "expected_cte": null,
+      "rel_err": null
+    },
+    {
+      "kind": "elbow90lr",
+      "preset": "46",
+      "valid": true,
+      "solids": 1,
+      "volume": 95538691.03346205,
+      "rel_err": 1.0917893811251841e-15,
+      "cte": 1753.0,
+      "expected_cte": 1753,
+      "od": 1168.4,
+      "wall": 9.53
+    },
+    {
+      "kind": "elbow45",
+      "preset": "46",
+      "valid": true,
+      "solids": 1,
+      "volume": 47830661.763388164,
+      "rel_err": 7.165418474741504e-15,
+      "cte": 727.0,
+      "expected_cte": 727,
+      "od": 1168.4,
+      "wall": 9.53
+    },
+    {
+      "kind": "pipe",
+      "preset": "46",
+      "valid": true,
+      "solids": 1,
+      "volume": 34695846.969777346,
+      "wall": 9.53,
+      "od": 1168.4,
+      "cte": null,
+      "expected_cte": null,
+      "rel_err": null
+    },
+    {
+      "kind": "elbow90lr",
+      "preset": "48",
+      "valid": true,
+      "solids": 1,
+      "volume": 104050283.06977558,
+      "rel_err": 1.5753227026052865e-15,
+      "cte": 1829.0,
+      "expected_cte": 1829,
+      "od": 1219.2,
+      "wall": 9.53
+    },
+    {
+      "kind": "elbow45",
+      "preset": "48",
+      "valid": true,
+      "solids": 1,
+      "volume": 52126794.353339,
+      "rel_err": 1.1434550218331729e-15,
+      "cte": 759.0,
+      "expected_cte": 759,
+      "od": 1219.2,
+      "wall": 9.53
+    },
+    {
+      "kind": "pipe",
+      "preset": "48",
+      "valid": true,
+      "solids": 1,
+      "volume": 36216767.37160385,
+      "wall": 9.53,
+      "od": 1219.2,
+      "cte": null,
+      "expected_cte": null,
+      "rel_err": null
+    }
+  ],
+  "tees": [
+    {
+      "preset": "38",
+      "valid": true,
+      "solids": 1,
+      "volume": 43621575.56445274,
+      "c": 711.0,
+      "expected": [
+        711,
+        711
+      ]
+    },
+    {
+      "preset": "40",
+      "valid": true,
+      "solids": 1,
+      "volume": 48401032.42827928,
+      "c": 749.0,
+      "expected": [
+        749,
+        749
+      ]
+    },
+    {
+      "preset": "42",
+      "valid": true,
+      "solids": 1,
+      "volume": 49440480.36942786,
+      "c": 762.0,
+      "expected": [
+        762,
+        711
+      ]
+    },
+    {
+      "preset": "44",
+      "valid": true,
+      "solids": 1,
+      "volume": 55818915.10793424,
+      "c": 813.0,
+      "expected": [
+        813,
+        762
+      ]
+    },
+    {
+      "preset": "46",
+      "valid": true,
+      "solids": 1,
+      "volume": 61211239.461177945,
+      "c": 851.0,
+      "expected": [
+        851,
+        800
+      ]
+    },
+    {
+      "preset": "48",
+      "valid": true,
+      "solids": 1,
+      "volume": 66851959.66865772,
+      "c": 889.0,
+      "expected": [
+        889,
+        838
+      ]
+    }
+  ],
+  "regression": [
+    {
+      "preset": "24",
+      "cte": 914.0
+    },
+    {
+      "preset": "36",
+      "cte": 1372.0
+    }
+  ],
+  "ok0": true,
+  "reducers": [
+    {
+      "preset": "40 x 30",
+      "valid": true,
+      "solids": 1,
+      "volume": 16061778.703436077,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "40 x 32",
+      "valid": true,
+      "solids": 1,
+      "volume": 23047625.535463423,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "40 x 34",
+      "valid": true,
+      "solids": 1,
+      "volume": 23769488.191866577,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "40 x 36",
+      "valid": true,
+      "solids": 1,
+      "volume": 25871683.741060436,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "40 x 38",
+      "valid": true,
+      "solids": 1,
+      "volume": 17917301.593664527,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "42 x 30",
+      "valid": true,
+      "solids": 1,
+      "volume": 16525659.425993264,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "42 x 32",
+      "valid": true,
+      "solids": 1,
+      "volume": 23640497.22494349,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "42 x 34",
+      "valid": true,
+      "solids": 1,
+      "volume": 24362359.881346524,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "42 x 36",
+      "valid": true,
+      "solids": 1,
+      "volume": 26490029.118348002,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "42 x 38",
+      "valid": true,
+      "solids": 1,
+      "volume": 18381182.316221535,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "42 x 40",
+      "valid": true,
+      "solids": 1,
+      "volume": 18845063.038778603,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "44 x 36",
+      "valid": true,
+      "solids": 1,
+      "volume": 27108374.49563551,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "44 x 38",
+      "valid": true,
+      "solids": 1,
+      "volume": 18845063.038778543,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "44 x 40",
+      "valid": true,
+      "solids": 1,
+      "volume": 19308943.76133573,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "44 x 42",
+      "valid": true,
+      "solids": 1,
+      "volume": 19772824.483892858,
+      "len": 610.0,
+      "exp": 610
+    },
+    {
+      "preset": "46 x 38",
+      "valid": true,
+      "solids": 1,
+      "volume": 22505998.384114265,
+      "len": 711.0,
+      "exp": 711
+    },
+    {
+      "preset": "46 x 40",
+      "valid": true,
+      "solids": 1,
+      "volume": 23046685.586963654,
+      "len": 711.0,
+      "exp": 711
+    },
+    {
+      "preset": "46 x 42",
+      "valid": true,
+      "solids": 1,
+      "volume": 23587372.789812922,
+      "len": 711.0,
+      "exp": 711
+    },
+    {
+      "preset": "46 x 44",
+      "valid": true,
+      "solids": 1,
+      "volume": 24128059.99266231,
+      "len": 711.0,
+      "exp": 711
+    },
+    {
+      "preset": "48 x 40",
+      "valid": true,
+      "solids": 1,
+      "volume": 23587372.789812624,
+      "len": 711.0,
+      "exp": 711
+    },
+    {
+      "preset": "48 x 42",
+      "valid": true,
+      "solids": 1,
+      "volume": 24128059.99266219,
+      "len": 711.0,
+      "exp": 711
+    },
+    {
+      "preset": "48 x 44",
+      "valid": true,
+      "solids": 1,
+      "volume": 24668747.19551146,
+      "len": 711.0,
+      "exp": 711
+    },
+    {
+      "preset": "48 x 46",
+      "valid": true,
+      "solids": 1,
+      "volume": 25209434.39836079,
+      "len": 711.0,
+      "exp": 711
+    }
+  ],
+  "reducers_ok": true,
+  "ok": true
+}
