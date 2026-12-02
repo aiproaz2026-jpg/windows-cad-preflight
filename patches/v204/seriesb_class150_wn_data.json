@@ -1,0 +1,131 @@
+{
+ "standard": "ASME B16.47 Series B class 150 (API 605), weld neck",
+ "sources_agreeing": [
+  "https://teshigroup.com/dimensional-standards/asme-b16-47-series-b-flange-dimensions/ (metric, used)",
+  "https://western-forge.com/wp-content/uploads/sites/7/2025/10/B16.47_150-Flange_B.pdf (inches, converted; agrees within 1 mm except OD within 2.3 mm rounding)"
+ ],
+ "conflict_recorded": "https://www.wermac.org/flanges/dimensions_welding-neck_blind-flanges_class-150_asme-b16-47-b.html lists a different thickness column (e.g. NPS 38 = 54.1 vs 52.5/52.6); not used",
+ "note": "Teshi column meaning: Y=length through hub; X=hub dia; thickness incl? not verified whether RF included. Not yet wired into the program.",
+ "data": {
+  "38": {
+   "od": 1125.0,
+   "bolt_circle": 1070.0,
+   "holes": 40,
+   "hole_dia": 28.6,
+   "rf_dia": 1022.3,
+   "thickness_min_wn": 52.5,
+   "Y": 122.0,
+   "X": 997.0
+  },
+  "40": {
+   "od": 1175.0,
+   "bolt_circle": 1120.8,
+   "holes": 44,
+   "hole_dia": 28.6,
+   "rf_dia": 1079.5,
+   "thickness_min_wn": 54.1,
+   "Y": 127.0,
+   "X": 1049.0
+  },
+  "42": {
+   "od": 1225.0,
+   "bolt_circle": 1171.6,
+   "holes": 48,
+   "hole_dia": 28.6,
+   "rf_dia": 1130.3,
+   "thickness_min_wn": 57.3,
+   "Y": 132.0,
+   "X": 1102.0
+  },
+  "44": {
+   "od": 1275.0,
+   "bolt_circle": 1222.4,
+   "holes": 52,
+   "hole_dia": 28.6,
+   "rf_dia": 1181.1,
+   "thickness_min_wn": 58.9,
+   "Y": 135.0,
+   "X": 1153.0
+  },
+  "46": {
+   "od": 1340.0,
+   "bolt_circle": 1284.3,
+   "holes": 40,
+   "hole_dia": 31.8,
+   "rf_dia": 1234.9,
+   "thickness_min_wn": 60.4,
+   "Y": 143.0,
+   "X": 1205.0
+  },
+  "48": {
+   "od": 1390.0,
+   "bolt_circle": 1335.1,
+   "holes": 44,
+   "hole_dia": 31.8,
+   "rf_dia": 1289.0,
+   "thickness_min_wn": 63.6,
+   "Y": 148.0,
+   "X": 1257.0
+  },
+  "50": {
+   "od": 1445.0,
+   "bolt_circle": 1385.9,
+   "holes": 48,
+   "hole_dia": 31.8,
+   "rf_dia": 1339.8,
+   "thickness_min_wn": 66.8,
+   "Y": 152.0,
+   "X": 1308.0
+  },
+  "52": {
+   "od": 1495.0,
+   "bolt_circle": 1436.7,
+   "holes": 52,
+   "hole_dia": 31.8,
+   "rf_dia": 1390.6,
+   "thickness_min_wn": 68.4,
+   "Y": 156.0,
+   "X": 1360.0
+  },
+  "54": {
+   "od": 1550.0,
+   "bolt_circle": 1492.2,
+   "holes": 56,
+   "hole_dia": 31.8,
+   "rf_dia": 1441.4,
+   "thickness_min_wn": 70.0,
+   "Y": 160.0,
+   "X": 1413.0
+  },
+  "56": {
+   "od": 1600.0,
+   "bolt_circle": 1543.0,
+   "holes": 60,
+   "hole_dia": 31.8,
+   "rf_dia": 1492.2,
+   "thickness_min_wn": 71.6,
+   "Y": 165.0,
+   "X": 1465.0
+  },
+  "58": {
+   "od": 1675.0,
+   "bolt_circle": 1611.3,
+   "holes": 48,
+   "hole_dia": 34.9,
+   "rf_dia": 1543.0,
+   "thickness_min_wn": 73.1,
+   "Y": 173.0,
+   "X": 1516.0
+  },
+  "60": {
+   "od": 1725.0,
+   "bolt_circle": 1662.1,
+   "holes": 52,
+   "hole_dia": 34.9,
+   "rf_dia": 1600.2,
+   "thickness_min_wn": 74.7,
+   "Y": 178.0,
+   "X": 1570.0
+  }
+ }
+}
