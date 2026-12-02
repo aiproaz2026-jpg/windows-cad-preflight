@@ -1,0 +1,96 @@
+{
+  "done": true,
+  "presets": [
+    "1",
+    "1 1/4",
+    "1 1/2",
+    "2",
+    "2 1/2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18",
+    "20",
+    "24",
+    "22",
+    "26",
+    "28",
+    "30",
+    "36"
+  ],
+  "geometry": [
+    {
+      "preset": "22",
+      "valid": true,
+      "volume": 179961553.8279541,
+      "ff": 1067.0,
+      "expected": 1067,
+      "note": true
+    },
+    {
+      "preset": "26",
+      "valid": true,
+      "volume": 274039634.6818266,
+      "ff": 1295.0,
+      "expected": 1295,
+      "note": true
+    },
+    {
+      "preset": "28",
+      "valid": true,
+      "volume": 325856601.53690386,
+      "ff": 1448.0,
+      "expected": 1448,
+      "note": true
+    },
+    {
+      "preset": "30",
+      "valid": true,
+      "volume": 374097381.40266395,
+      "ff": 1524.0,
+      "expected": 1524,
+      "note": true
+    },
+    {
+      "preset": "36",
+      "valid": true,
+      "volume": 665124046.2521397,
+      "ff": 1956.0,
+      "expected": 1956,
+      "note": true
+    }
+  ],
+  "regression": [
+    {
+      "preset": "2",
+      "valid": true,
+      "ff": 203.0,
+      "expected": 203
+    },
+    {
+      "preset": "12",
+      "valid": true,
+      "ff": 698.0,
+      "expected": 698
+    },
+    {
+      "preset": "24",
+      "valid": true,
+      "ff": 1295.0,
+      "expected": 1295
+    },
+    {
+      "preset": "20",
+      "valid": true,
+      "ff": 978.0,
+      "expected": 978
+    }
+  ],
+  "ok": true
+}
