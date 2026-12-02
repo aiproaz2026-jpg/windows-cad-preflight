@@ -1,0 +1,35 @@
+import os,sys,glob,json,traceback
+import FreeCAD as App
+OUT='C:/seed/xl199';os.makedirs(OUT,exist_ok=True)
+r={'done':False}
+try:
+    for p in glob.glob('C:/DeltaTest/Mod/*'):
+        if os.path.isdir(p):sys.path.append(p)
+    from DeltaEngineering import fittings_library as FL, fittings3d as F, equipment3d as E
+    A={'38':1448,'40':1524,'42':1600,'44':1676,'46':1753,'48':1829}
+    B={'38':600,'40':632,'42':660,'44':695,'46':727,'48':759}
+    r['elbow_presets_tail']=F.presets('elbow90lr')[-6:];r['sr_presets_last']=F.presets('elbow90sr')[-1]
+    d=App.newDocument('XL');r['geometry']=[]
+    for n in A:
+        for kind,exp in (('elbow90lr',A[n]),('elbow45',B[n])):
+            try:
+                o=F.create(d,kind,n);ev=F.expected_volume(o)
+                r['geometry'].append({'kind':kind,'preset':n,'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume':o.Shape.Volume,'rel_err':None if not ev else abs(o.Shape.Volume-ev)/ev,
+                  'cte':o.CenterToEnd.Value,'expected_cte':exp,'od':o.OuterDiameter.Value,'wall':o.Wall.Value})
+            except Exception:
+                r['geometry'].append({'kind':kind,'preset':n,'error':traceback.format_exc()[-300:]})
+        try:
+            o=E.create(d,'pipe',n)
+            r['geometry'].append({'kind':'pipe','preset':n,'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume':o.Shape.Volume,'wall':o.Wall.Value,'od':o.OuterDiameter.Value,'cte':None,'expected_cte':None,'rel_err':None})
+        except Exception:
+            r['geometry'].append({'kind':'pipe','preset':n,'error':traceback.format_exc()[-300:]})
+    reg=[]
+    for n,a in (('24',F.create(d,'elbow90lr','24').CenterToEnd.Value),('36',F.create(d,'elbow90lr','36').CenterToEnd.Value)):
+        reg.append({'preset':n,'cte':a})
+    r['regression']=reg
+    r['ok']=(all(x.get('valid') and x['solids']==1 and x['volume']>0 and abs(x['wall']-9.53)<1e-6 and abs(x['od']-round(float(x['preset'])*25.4,1))<1e-6
+                 and (x['expected_cte'] is None or x['cte']==x['expected_cte']) and (x['rel_err'] is None or x['rel_err']<0.02) for x in r['geometry'])
+             and len(r['geometry'])==18 and reg[0]['cte']==914 and reg[1]['cte']==1372)
+except Exception:r['error']=traceback.format_exc()
+r['done']=True
+open(OUT+'/result.json','w').write(json.dumps(r,indent=2,default=str))
