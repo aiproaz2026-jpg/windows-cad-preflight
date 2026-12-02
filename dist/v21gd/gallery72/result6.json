@@ -1,0 +1,9 @@
+{
+ "done": true,
+ "term_table": 73,
+ "netlist": 14,
+ "route": 15,
+ "devices": 10,
+ "wires": 14,
+ "pdf_bytes": 31556
+}
