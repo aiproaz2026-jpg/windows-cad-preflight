@@ -23,13 +23,20 @@ try:
             r['geometry'].append({'kind':'pipe','preset':n,'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume':o.Shape.Volume,'wall':o.Wall.Value,'od':o.OuterDiameter.Value,'cte':None,'expected_cte':None,'rel_err':None})
         except Exception:
             r['geometry'].append({'kind':'pipe','preset':n,'error':traceback.format_exc()[-300:]})
+    TEE={'38':(711,711),'40':(749,749),'42':(762,711),'44':(813,762),'46':(851,800),'48':(889,838)}
+    r['tees']=[]
+    for n,(c,m) in TEE.items():
+        try:
+            o=F.create(d,'tee_eq',n);r['tees'].append({'preset':n,'valid':o.Shape.isValid(),'solids':len(o.Shape.Solids),'volume':o.Shape.Volume,'c':o.RunCenterToEnd.Value if hasattr(o,'RunCenterToEnd') else None,'expected':[c,m]})
+        except Exception:
+            r['tees'].append({'preset':n,'error':traceback.format_exc()[-300:]})
     reg=[]
     for n,a in (('24',F.create(d,'elbow90lr','24').CenterToEnd.Value),('36',F.create(d,'elbow90lr','36').CenterToEnd.Value)):
         reg.append({'preset':n,'cte':a})
     r['regression']=reg
     r['ok']=(all(x.get('valid') and x['solids']==1 and x['volume']>0 and abs(x['wall']-9.53)<1e-6 and abs(x['od']-round(float(x['preset'])*25.4,1))<1e-6
                  and (x['expected_cte'] is None or x['cte']==x['expected_cte']) and (x['rel_err'] is None or x['rel_err']<0.02) for x in r['geometry'])
-             and len(r['geometry'])==18 and reg[0]['cte']==914 and reg[1]['cte']==1372)
+             and all(x.get('valid') and x['solids']==1 and x['volume']>0 for x in r['tees']) and len(r['tees'])==6 and len(r['geometry'])==18 and reg[0]['cte']==914 and reg[1]['cte']==1372)
 except Exception:r['error']=traceback.format_exc()
 r['done']=True
 open(OUT+'/result.json','w').write(json.dumps(r,indent=2,default=str))

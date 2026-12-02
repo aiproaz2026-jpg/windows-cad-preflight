@@ -193,15 +193,16 @@ NPS22_WN_SOURCES=['https://www.yaang.com/Pdf/ANSI_flanges_data_chart/ANSI_B16.47
 # ===== v199: NPS 38 to 48 (elbows 90 LR, 45 LR and straight pipe). Sources:
 # Elbow centre-to-end (B16.9): reynoldsbauhm.co.uk/pipe-elbow-dimensions, pipingengineer.org (butt-weld long radius metric) and teshigroup.com B16.9 elbow dimensions print identical values.
 # Pipe wall STD 9.53 and XS 12.70 mm: kaizenalloys.com/resources/pipe-schedules/ and lfpiping.com B36.10M wall thickness PDF agree for all six sizes.
-# OD = NPS x 25.4 as for NPS 26-36. Short radius elbows stop at NPS 24 (B16.9), tees, reducers and flanges above 36 are NOT added (no agreed sources yet).
+# OD = NPS x 25.4 as for NPS 26-36. Short radius elbows stop at NPS 24 (B16.9), equal tees C/M from piping-world.com/dimensions-of-equal-straight-tees and teshigroup.com B16.9 tee dimensions (identical). Reducers and flanges above 36 are NOT added (no agreed sources yet).
 NPS_XL = ['38', '40', '42', '44', '46', '48']
 NPS_LARGE = list(NPS_LARGE) + NPS_XL
 for _n in NPS_XL:
     WALLS_AGREED[_n] = {'STD': 9.53, 'XS': 12.7}
 ELBOW_90_LR_A.update({'38': 1448, '40': 1524, '42': 1600, '44': 1676, '46': 1753, '48': 1829})
 ELBOW_45_LR_B.update({'38': 600, '40': 632, '42': 660, '44': 695, '46': 727, '48': 759})
+TEE_EQ_CM.update({'38': (711, 711), '40': (749, 749), '42': (762, 711), '44': (813, 762), '46': (851, 800), '48': (889, 838)})  # piping-world.com and teshigroup.com agree; C (run) and M (outlet) differ from NPS 42
 RANGE_ELBOW = list(RANGE_ELBOW) + NPS_XL
 XL_SOURCES = ['https://reynoldsbauhm.co.uk/pipe-elbow-dimensions', 'https://www.pipingengineer.org/butt-weld-long-radius-elbow-metric-dimensions-as-per-asme-b16-9/',
               'https://teshigroup.com/dimensional-standards/asme-b16-9-elbow-dimensions/', 'https://kaizenalloys.com/resources/pipe-schedules/',
-              'https://www.lfpiping.com/wp-content/uploads/2023/07/Wall-Thickness-and-unit-weight-of-welded-and-seamless-wrought-steel-pipe-ASME-B36.10M.pdf']
+              'https://www.piping-world.com/dimensions-of-equal-straight-tees', 'https://teshigroup.com/dimensional-standards/asme-b16-9-tee-dimensions/', 'https://www.lfpiping.com/wp-content/uploads/2023/07/Wall-Thickness-and-unit-weight-of-welded-and-seamless-wrought-steel-pipe-ASME-B36.10M.pdf']
 LARGE_SOURCES = list(LARGE_SOURCES) + XL_SOURCES
