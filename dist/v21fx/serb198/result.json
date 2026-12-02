@@ -1,0 +1,119 @@
+{
+  "done": true,
+  "kinds": [
+    "pipe",
+    "weldneck150",
+    "weldneck150B",
+    "gate_valve",
+    "gate_valve_conduit",
+    "ball_valve",
+    "check_valve",
+    "pump"
+  ],
+  "presets": [
+    "26",
+    "28",
+    "30",
+    "32",
+    "34",
+    "36"
+  ],
+  "geometry": [
+    {
+      "preset": "26",
+      "valid": true,
+      "solids": 1,
+      "volume": 7498623.438173149,
+      "expected_volume": 7498623.438173145,
+      "rel_err": 4.9679655595154e-16,
+      "od": 785.9,
+      "od_expected": 785.9,
+      "holes": 36,
+      "holes_expected": 36,
+      "note_sources": 0
+    },
+    {
+      "preset": "28",
+      "valid": true,
+      "solids": 1,
+      "volume": 8607770.616140898,
+      "expected_volume": 8607770.616140937,
+      "rel_err": 4.5442135807501924e-15,
+      "od": 836.7,
+      "od_expected": 836.7,
+      "holes": 40,
+      "holes_expected": 40,
+      "note_sources": 0
+    },
+    {
+      "preset": "30",
+      "valid": true,
+      "solids": 1,
+      "volume": 9397703.221558519,
+      "expected_volume": 9397703.221558508,
+      "rel_err": 1.1892130057638003e-15,
+      "od": 887.5,
+      "od_expected": 887.5,
+      "holes": 44,
+      "holes_expected": 44,
+      "note_sources": 0
+    },
+    {
+      "preset": "32",
+      "valid": true,
+      "solids": 1,
+      "volume": 12837887.887697794,
+      "expected_volume": 12837887.887697749,
+      "rel_err": 3.4821525139179072e-15,
+      "od": 941.3,
+      "od_expected": 941.3,
+      "holes": 48,
+      "holes_expected": 48,
+      "note_sources": 0
+    },
+    {
+      "preset": "34",
+      "valid": true,
+      "solids": 1,
+      "volume": 15269227.952851973,
+      "expected_volume": 15269227.952851983,
+      "rel_err": 6.099342923500767e-16,
+      "od": 1004.8,
+      "od_expected": 1004.8,
+      "holes": 40,
+      "holes_expected": 40,
+      "note_sources": 0
+    },
+    {
+      "preset": "36",
+      "valid": true,
+      "solids": 1,
+      "volume": 17845335.56021426,
+      "expected_volume": 17845335.560214188,
+      "rel_err": 3.966331450139839e-15,
+      "od": 1057.1,
+      "od_expected": 1057.1,
+      "holes": 44,
+      "holes_expected": 44,
+      "note_sources": 0
+    }
+  ],
+  "regression": [
+    {
+      "preset": "24",
+      "valid": true,
+      "od": 812.8
+    },
+    {
+      "preset": "26",
+      "valid": true,
+      "od": 869.9
+    },
+    {
+      "preset": "36",
+      "valid": true,
+      "od": 1168.4
+    }
+  ],
+  "ok": true
+}
