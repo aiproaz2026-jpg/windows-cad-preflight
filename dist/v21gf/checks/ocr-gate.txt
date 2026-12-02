@@ -1,0 +1,1 @@
+arabic_chars=667 contains_barnamaj=True
