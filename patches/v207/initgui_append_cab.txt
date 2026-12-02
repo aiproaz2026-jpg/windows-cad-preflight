@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import cable_commands as _cc
+    _cc.register()
+except Exception as _e7:
+    import FreeCAD as _A7
+    _A7.Console.PrintError("cable command failed: " + str(_e7) + "\n")
