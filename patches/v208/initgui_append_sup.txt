@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import pipe_support_commands as _ps
+    _ps.register()
+except Exception as _e8:
+    import FreeCAD as _A8
+    _A8.Console.PrintError("pipe support command failed: " + str(_e8) + "\n")
