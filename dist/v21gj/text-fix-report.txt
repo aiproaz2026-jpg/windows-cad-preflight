@@ -1,0 +1,12 @@
+fixed arabic.py digits 23 phrases 0 double_spaces 0
+fixed ar_dict.py digits 0 phrases 1 double_spaces 0
+fixed ar_dict4.py digits 14 phrases 0 double_spaces 0
+fixed drafting_panel.py digits 1 phrases 0 double_spaces 0
+fixed equipment3d.py digits 6 phrases 0 double_spaces 0
+fixed eq_commands.py digits 4 phrases 0 double_spaces 0
+fixed fittings3d.py digits 9 phrases 0 double_spaces 0
+fixed gui.py digits 2 phrases 0 double_spaces 0
+fixed hybrid.py digits 1 phrases 0 double_spaces 0
+fixed net_commands.py digits 9 phrases 0 double_spaces 2
+fixed profile_panel.py digits 15 phrases 1 double_spaces 0
+TOTAL {'digits': 84, 'phrases': 2, 'double_spaces': 2, 'files': 11}
