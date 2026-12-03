@@ -43,4 +43,4 @@ try:
 except Exception:
     res['error'] = traceback.format_exc()[-500:]
 res['done'] = True
-json.dump(res, open(OUT + '/result.json', 'w'), ensure_ascii=False)
+json.dump(res, open(OUT + '/result.json', 'w', encoding='utf-8'), ensure_ascii=False)
