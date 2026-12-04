@@ -1,0 +1,17 @@
+zip bytes 13364016
+zip sha256 75c5ac4eaaf52038b592adc1cd81b719f0d0ad32436fadffa40030b004cccdbc
+extract ok
+copied dwg2dxf.exe
+copied libredwg-0.dll
+copied libpcre2-8-0.dll
+copied libpcre2-16-0.dll
+copied libiconv-2.dll
+copied README.txt
+target dir C:/delta/DeltaEngineering/package/Mod/DeltaEngineering/DeltaEngineering/dwg
+source sha256 7a0181d8350d2879be0b5cd95c3d0b63a0c1dab4e53e65cf8bba63882e1cfae2
+source copied
+COPYING bytes 35147
+dwg2dxf exit 0
+dwg2dxf output Reading DWG file patches/v227/foreign_v227.dwg | Writing DXF file C:/ldwg-smoke.dxf
+smoke dxf bytes 23954
+bundled files: COPYING=35147 ; dwg2dxf.exe=335468 ; libiconv-2.dll=1136529 ; libpcre2-16-0.dll=653924 ; libpcre2-8-0.dll=717955 ; libredwg-0.dll=35098484 ; NOTICES-libredwg.txt=2356 ; README.txt=10551 ; libredwg-0.15.9511.tar.xz=11573272

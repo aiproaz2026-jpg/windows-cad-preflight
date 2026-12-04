@@ -1,0 +1,10 @@
+total 37112
+-rw-r--r-- 1 runneradmin 197121    35147 Dec  4 19:02 COPYING
+-rw-r--r-- 1 runneradmin 197121     2356 Dec  4 19:01 NOTICES-libredwg.txt
+-rw-r--r-- 1 runneradmin 197121    10551 Dec  4 08:23 README.txt
+-rwxr-xr-x 1 runneradmin 197121   335468 Dec  4 08:32 dwg2dxf.exe
+-rwxr-xr-x 1 runneradmin 197121  1136529 Dec 17  2024 libiconv-2.dll
+-rwxr-xr-x 1 runneradmin 197121   653924 Oct 22  2025 libpcre2-16-0.dll
+-rwxr-xr-x 1 runneradmin 197121   717955 Oct 22  2025 libpcre2-8-0.dll
+-rwxr-xr-x 1 runneradmin 197121 35098484 Dec  4 08:36 libredwg-0.dll
+drwxr-xr-x 1 runneradmin 197121        0 Dec  4 19:02 source
