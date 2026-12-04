@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import dxf_commands as _dxc
+    _dxc.register()
+except Exception as _e10:
+    import FreeCAD as _A10
+    _A10.Console.PrintError("dxf export command failed: " + str(_e10) + "\n")
