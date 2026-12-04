@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import iso_commands as _ic
+    _ic.register()
+except Exception as _e7:
+    import FreeCAD as _A7
+    _A7.Console.PrintError("isometric command failed: " + str(_e7) + "\n")
