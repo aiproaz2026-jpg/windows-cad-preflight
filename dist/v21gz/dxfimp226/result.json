@@ -1,0 +1,98 @@
+{
+ "done": true,
+ "steps": {
+  "r12": {
+   "doc": "ForeignR12",
+   "objects": 9,
+   "types": {
+    "Part::Compound": 2,
+    "Part::Feature": 7
+   },
+   "bbox": [
+    0.0,
+    0.0,
+    120.0,
+    80.0
+   ],
+   "size": [
+    120.0,
+    80.0
+   ],
+   "text_props": [
+    "0",
+    "15.70200.5",
+    "BLOCK__Model_Space",
+    "BLOCK__Paper_Space",
+    "Defpoints",
+    "Layers",
+    "PIPES",
+    "Polyline",
+    "Shape",
+    "Shape001",
+    "Shape002",
+    "Shape003",
+    "Shape004",
+    "Shape005",
+    "TEXT",
+    "WALLS",
+    "_UnreferencedBlocks"
+   ],
+   "layers_found": [
+    "WALLS",
+    "PIPES",
+    "TEXT"
+   ],
+   "ok": true
+  },
+  "r2000": {
+   "doc": "ForeignR2000",
+   "objects": 8,
+   "types": {
+    "Part::Compound": 1,
+    "Part::Feature": 5,
+    "App::Link": 2
+   },
+   "bbox": [
+    -6.0,
+    -6.0,
+    200.0,
+    124.42
+   ],
+   "size": [
+    206.0,
+    130.42
+   ],
+   "text_props": [
+    "0",
+    "15.70200.5",
+    "BLOCK_VALVE",
+    "Defpoints",
+    "Disabled",
+    "EQUIP",
+    "Layers",
+    "NOTES",
+    "PIPING",
+    "Polyline",
+    "Shape",
+    "Shape001",
+    "Shape002",
+    "Shape003",
+    "VALVE",
+    "VALVE001",
+    "_BlockDefinitions"
+   ],
+   "layers_found": [
+    "EQUIP",
+    "PIPING",
+    "NOTES"
+   ],
+   "ok": true
+  },
+  "module": {
+   "ok": true,
+   "importDXF_file": "C:\\DeltaTest\\Mod\\Draft\\importDXF.py",
+   "has_insert": true
+  }
+ },
+ "ok": true
+}
