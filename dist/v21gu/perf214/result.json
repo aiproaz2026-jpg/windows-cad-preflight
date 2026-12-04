@@ -1,0 +1,32 @@
+{
+  "done": true,
+  "steps": {
+    "station_build": {
+      "mem_mb_now_peak": [
+        93,
+        97
+      ]
+    },
+    "station_3_pdfs": {
+      "secs": 4.91,
+      "mem_mb_now_peak": [
+        98,
+        101
+      ]
+    },
+    "control_panel_sheet": {
+      "secs": 19.08,
+      "mem_mb_now_peak": [
+        126,
+        188
+      ]
+    }
+  },
+  "ci_cpu_count": 4,
+  "start_mem_mb": [
+    39,
+    40
+  ],
+  "peak_mem_mb": 188,
+  "ok": true
+}

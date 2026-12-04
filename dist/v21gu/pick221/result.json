@@ -1,0 +1,111 @@
+{
+  "done": true,
+  "steps": {
+    "library": {
+      "ok": true,
+      "symbols": 46,
+      "sample": [
+        "Resistor (illustr.)",
+        "Variable resistor (illustr.)",
+        "Capacitor (illustr.)",
+        "Inductor (illustr.)",
+        "Diode (illustr.)"
+      ]
+    },
+    "parse": {
+      "ok": true,
+      "prims": [
+        [
+          "L",
+          [
+            [
+              -30.0,
+              0.0
+            ],
+            [
+              30.0,
+              0.0
+            ]
+          ]
+        ],
+        [
+          "C",
+          0.0,
+          0.0,
+          12.0
+        ],
+        [
+          "A",
+          0.0,
+          0.0,
+          20.0,
+          0.0,
+          180.0
+        ]
+      ],
+      "errors": [
+        "السطر 1: الخط يحتاج زوجين على الأقل من الإحداثيات",
+        "السطر 2: الدائرة تحتاج س، ص، نصف قطر موجب",
+        "السطر 3: القوس يحتاج س، ص، نصف قطر موجب، زاوية البداية، زاوية النهاية",
+        "السطر 4: قيمة غير رقمية"
+      ],
+      "text": "0, 0, 20, 0, 180",
+      "bbox": true
+    },
+    "font": {
+      "ok": true,
+      "family": "Segoe UI",
+      "tried": [
+        {
+          "want": "Segoe UI",
+          "family": "Segoe UI",
+          "arabic": true,
+          "latin": true
+        }
+      ],
+      "families": 1,
+      "app_font": "Segoe UI"
+    },
+    "dialog": {
+      "ok": true,
+      "grid_all": 46,
+      "grid_filtered": 4,
+      "picked": "Inductor (illustr.)",
+      "rows_after_add": 7,
+      "saved": {
+        "key": "UserPickTest",
+        "path": "C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD\\v1-1\\elec_symbols.json",
+        "count": 47
+      },
+      "on_disk": true,
+      "reload": true,
+      "png_open": 48828,
+      "png_edited": 49376,
+      "messages": [
+        "OK حُفظ الرمز UserPickTest في الملف:\nC:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD\\v1-1\\elec_symbols.json\nعدد رموز المكتبة الآن: 47"
+      ]
+    },
+    "json_import": {
+      "ok": true,
+      "result": {
+        "key": "UserJsonTest",
+        "path": "C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD\\v1-1\\elec_symbols.json",
+        "count": 48
+      },
+      "keys_on_disk": [
+        "UserPickTest",
+        "UserJsonTest"
+      ]
+    },
+    "wiring": {
+      "ok": true,
+      "added": [
+        "Delta_Elec_LibPick"
+      ],
+      "menu": "تحرير مكتبة الرموز الكهربائية",
+      "tooltip": "اختر رمزاً من معرض الرموز وعدّل اسمه وأطرافه وعناصر رسمه في جدول، بدل كتابة JSON. الرموز رسومات توضيحية أصلية تتبع اصطلاحات IEC 60617 و ANSI-IEEE 315، وليست معتمدة"
+    }
+  },
+  "ok": true,
+  "functional_ok": true
+}
