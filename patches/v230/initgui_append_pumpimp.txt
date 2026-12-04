@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import pump_import_commands as _pic
+    _pic.register()
+except Exception as _e14:
+    import FreeCAD as _A14
+    _A14.Console.PrintError("pump import command failed: " + str(_e14) + "\n")
