@@ -1,0 +1,125 @@
+{
+  "done": true,
+  "steps": {
+    "network_3d": {
+      "pipes": 5,
+      "fittings": {
+        "B": "elbow90lr",
+        "C": "tee_eq",
+        "F": "elbow90lr"
+      },
+      "joint_gap_mm": 4.551351711307746e-13,
+      "bad": []
+    },
+    "projection": {
+      "x": [
+        0.8660254037844387,
+        0.49999999999999994
+      ],
+      "y": [
+        -0.8660254037844387,
+        0.49999999999999994
+      ],
+      "z": [
+        0.0,
+        1.0
+      ],
+      "ok": true
+    },
+    "spools_max6000": {
+      "ok": true,
+      "spools": 3,
+      "cut_mm": [
+        5091.0,
+        4591.0,
+        2395.0
+      ],
+      "shop": 5,
+      "field": 2,
+      "exceeding": [],
+      "pdf_bytes": 20461,
+      "png_bytes": 132263,
+      "csv_bytes": 991,
+      "fittings_per_spool": [
+        {
+          "elbow90lr": 1,
+          "tee_eq": 1
+        },
+        {
+          "elbow90lr": 1
+        },
+        {}
+      ]
+    },
+    "spools_max4000": {
+      "ok": true,
+      "spools": 4,
+      "cut_mm": [
+        2848.0,
+        3986.0,
+        2395.0,
+        2848.0
+      ],
+      "shop": 4,
+      "field": 3,
+      "exceeding": [],
+      "pdf_bytes": 20787,
+      "png_bytes": 143691,
+      "csv_bytes": 1118,
+      "fittings_per_spool": [
+        {
+          "elbow90lr": 1
+        },
+        {
+          "tee_eq": 1,
+          "elbow90lr": 1
+        },
+        {},
+        {}
+      ]
+    },
+    "spools_max1000": {
+      "ok": true,
+      "spools": 5,
+      "cut_mm": [
+        2848.0,
+        2243.0,
+        1743.0,
+        2395.0,
+        2848.0
+      ],
+      "shop": 3,
+      "field": 4,
+      "exceeding": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "pdf_bytes": 21140,
+      "png_bytes": 158482,
+      "csv_bytes": 1245,
+      "fittings_per_spool": [
+        {
+          "elbow90lr": 1
+        },
+        {
+          "tee_eq": 1
+        },
+        {
+          "elbow90lr": 1
+        },
+        {},
+        {}
+      ]
+    },
+    "command": {
+      "message": "عدد الوحدات: 4\nلحام الموقع: 3\nC:/seed/iso217/cmd217_iso_A3.pdf\nC:/seed/iso217/cmd217_iso_A3.png\nC:/seed/iso217/cmd217_spools.csv\n\nرسم توضيحي عام وليس تصميماً، ويجب أن يراجعه مهندس أو مصنّع مؤهل.",
+      "pdf": true,
+      "csv": true,
+      "ok": true
+    }
+  },
+  "ok": true
+}
