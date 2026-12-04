@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import dwg_export_commands as _dwe
+    _dwe.register()
+except Exception as _e13:
+    import FreeCAD as _A13
+    _A13.Console.PrintError("dwg export command failed: " + str(_e13) + "\n")
