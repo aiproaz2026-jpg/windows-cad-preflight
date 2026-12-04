@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import elec_libpick as _lp
+    _lp.register()
+except Exception as _e9:
+    import FreeCAD as _A9
+    _A9.Console.PrintError("symbol picker failed: " + str(_e9) + "\n")
