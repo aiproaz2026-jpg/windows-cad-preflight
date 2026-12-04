@@ -1,0 +1,57 @@
+{
+  "done": true,
+  "steps": {
+    "library": {
+      "ok": true,
+      "symbols": 46,
+      "sample": [
+        "Resistor (illustr.)",
+        "Variable resistor (illustr.)",
+        "Capacitor (illustr.)",
+        "Inductor (illustr.)",
+        "Diode (illustr.)"
+      ]
+    },
+    "parse": {
+      "ok": true,
+      "prims": [
+        [
+          "L",
+          [
+            [
+              -30.0,
+              0.0
+            ],
+            [
+              30.0,
+              0.0
+            ]
+          ]
+        ],
+        [
+          "C",
+          0.0,
+          0.0,
+          12.0
+        ],
+        [
+          "A",
+          0.0,
+          0.0,
+          20.0,
+          0.0,
+          180.0
+        ]
+      ],
+      "errors": [
+        "السطر 1: الخط يحتاج زوجين على الأقل من الإحداثيات",
+        "السطر 2: الدائرة تحتاج س، ص، نصف قطر موجب",
+        "السطر 3: القوس يحتاج س، ص، نصف قطر موجب، زاوية البداية، زاوية النهاية",
+        "السطر 4: قيمة غير رقمية"
+      ],
+      "text": "0, 0, 20, 0, 180",
+      "bbox": true
+    }
+  },
+  "error": "Traceback (most recent call last):\n  File \"<string>\", line 47, in <module>\nAttributeError: module 'PySide.QtCore' has no attribute 'QChar'\n"
+}

@@ -1,0 +1,4 @@
+﻿pump,q_op_lps,h_op_m,q_bep_lps,bep_frac,eta,p_shaft_kw,motor_kw,nq,ok,reasons
+توضيحية A,35.44,31.747,35.00,1.013,0.718,15.339,18.50,20.4,0,npsh_margin
+توضيحية B,33.90,30.323,50.00,0.678,0.677,14.875,15.00,20.7,0,outside_por
+توضيحية C,32.30,28.913,20.00,1.615,,,,,0,outside_por;outside_curve
