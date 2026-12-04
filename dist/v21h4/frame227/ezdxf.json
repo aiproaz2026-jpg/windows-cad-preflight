@@ -1,0 +1,83 @@
+{
+ "reader": "ezdxf",
+ "version": "1.4.5",
+ "folder": "C:/seed/frame227/three",
+ "files": [
+  {
+   "file": "frame-front.dxf",
+   "bytes": 3721,
+   "version": "AC1015",
+   "entities": 7,
+   "kinds": {
+    "LINE": 6,
+    "LWPOLYLINE": 1
+   },
+   "layers": [
+    "0",
+    "Defpoints",
+    "sheet_layer"
+   ],
+   "bbox": [
+    -100.0,
+    0.0,
+    0.0,
+    120.0
+   ],
+   "audit_errors": 0,
+   "audit_fixes": 0,
+   "audit_messages": [],
+   "ok": true
+  },
+  {
+   "file": "frame-right.dxf",
+   "bytes": 4211,
+   "version": "AC1015",
+   "entities": 8,
+   "kinds": {
+    "LINE": 6,
+    "LWPOLYLINE": 2
+   },
+   "layers": [
+    "0",
+    "Defpoints",
+    "sheet_layer"
+   ],
+   "bbox": [
+    0.0,
+    -80.0,
+    100.0,
+    0.0
+   ],
+   "audit_errors": 0,
+   "audit_fixes": 0,
+   "audit_messages": [],
+   "ok": true
+  },
+  {
+   "file": "frame-top.dxf",
+   "bytes": 3115,
+   "version": "AC1015",
+   "entities": 5,
+   "kinds": {
+    "LINE": 4,
+    "CIRCLE": 1
+   },
+   "layers": [
+    "0",
+    "Defpoints",
+    "sheet_layer"
+   ],
+   "bbox": [
+    0.0,
+    0.0,
+    120.0,
+    80.0
+   ],
+   "audit_errors": 0,
+   "audit_fixes": 0,
+   "audit_messages": [],
+   "ok": true
+  }
+ ],
+ "ok": true
+}

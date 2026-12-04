@@ -1,0 +1,98 @@
+{
+ "done": true,
+ "steps": {
+  "converter": {
+   "ok": true,
+   "path": "C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\dwg\\dwg2dxf.exe",
+   "available": true,
+   "dlls": [
+    "libiconv-2.dll",
+    "libpcre2-16-0.dll",
+    "libpcre2-8-0.dll",
+    "libredwg-0.dll"
+   ]
+  },
+  "foreign": {
+   "file": "foreign_v227.dwg",
+   "doc": "DWG_foreign_v227",
+   "objects": 8,
+   "types": {
+    "Part::Compound": 1,
+    "Part::Feature": 5,
+    "App::Link": 2
+   },
+   "bbox": [
+    -6.0,
+    -6.0,
+    200.0,
+    124.29
+   ],
+   "size": [
+    206.0,
+    130.29
+   ],
+   "layers": [
+    "BLOCK_VALVE",
+    "Polyline",
+    "Shape",
+    "Shape001",
+    "Shape002",
+    "Shape003",
+    "VALVE",
+    "VALVE001"
+   ],
+   "message": "الملف: foreign_v227.dwg\n\nعدد العناصر: 8\nحجم الرسم بالمليمتر: 206.00 في 130.29\nالطبقات: 0, BLOCK_VALVE, Defpoints, EQUIP, Layers, NOTES, PIPING, Polyline, Shape, Shape001, Shape002, Shape003, VALVE, VALVE001, _BlockDefinitions\n\nالتحويل تم بأداة LibreDWG المرفقة مع البرنامج، وهي حرة الترخيص ومصدرها مرفق داخل مجلد البرنامج.\nراجع الرسم بعد الفتح: التحويل لا يضمن تطابق كل التفاصيل مع البرنامج الذي كتب ",
+   "message_kind": "OK",
+   "ok": true
+  },
+  "heavy": {
+   "file": "heavy_v227.dwg",
+   "doc": "DWG_heavy_v227",
+   "objects": 10,
+   "types": {
+    "Part::Compound": 4,
+    "Part::Feature": 3,
+    "App::Link": 3
+   },
+   "bbox": [
+    -8.0,
+    -8.0,
+    258.0,
+    58.0
+   ],
+   "size": [
+    266.0,
+    66.0
+   ],
+   "layers": [
+    "BLOCK_VALVE_TAG",
+    "BLOCK__ARCHTICK",
+    "BLOCK__CLOSEDBLANK",
+    "BLOCK__CLOSEDFILLED",
+    "Shape",
+    "Shape001",
+    "Shape002",
+    "VALVE_TAG",
+    "VALVE_TAG001",
+    "VALVE_TAG002"
+   ],
+   "message": "الملف: heavy_v227.dwg\n\nعدد العناصر: 10\nحجم الرسم بالمليمتر: 266.00 في 66.00\nالطبقات: 0, BLOCK_VALVE_TAG, BLOCK__ARCHTICK, BLOCK__CLOSEDBLANK, BLOCK__CLOSEDFILLED, Defpoints, Layers, Shape, Shape001, Shape002, VALVE_TAG, VALVE_TAG001, VALVE_TAG002, _BlockDefinitions, _UnreferencedBlocks\n\nالتحويل تم بأداة LibreDWG المرفقة مع البرنامج، وهي حرة الترخيص ومصدرها مرفق داخل مجلد البرنامج.\nراجع الرسم بعد ا",
+   "message_kind": "OK",
+   "ok": true
+  },
+  "broken": {
+   "file": "broken.dwg",
+   "doc": null,
+   "objects": 0,
+   "types": {},
+   "bbox": null,
+   "size": null,
+   "layers": [],
+   "message": "تعذر تحويل ملف DWG. تأكد أن الملف غير تالف وغير محمي بكلمة سر.",
+   "message_kind": "WARN",
+   "ok": true
+  }
+ },
+ "menu": "فتح ملف DWG",
+ "ok": true
+}
