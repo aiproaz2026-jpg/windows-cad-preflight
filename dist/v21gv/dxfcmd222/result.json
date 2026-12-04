@@ -1,0 +1,58 @@
+{
+  "done": true,
+  "steps": {
+    "solids": {
+      "ok": true,
+      "count": 2,
+      "names": [
+        "Base",
+        "Boss"
+      ]
+    },
+    "frame": {
+      "ok": true,
+      "entities": 2,
+      "head": "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n0.0\n2",
+      "tail": "\n2.0\n0\nENDSEC\n0\nEOF\n"
+    },
+    "command_three": {
+      "ok": false,
+      "files": [],
+      "message": "[Errno 2] No such file or directory: 'C:/seed/dxfcmd222/three\\\\station-front.dxf'",
+      "menu": "تصدير رسومات DXF",
+      "tooltip": "يُسقط المجسمات المرسومة في المستند (أمامي أو علوي أو جانبي أو الثلاثة) ويكتب ملف DXF لكل مسقط في مجلد تختاره. صيغة DWG غير مدعومة."
+    },
+    "roundtrip": {
+      "ok": true,
+      "views": []
+    },
+    "command_single": {
+      "ok": false,
+      "files": [],
+      "message": "[Errno 2] No such file or directory: 'C:/seed/dxfcmd222/top\\\\top_only-top.dxf'"
+    },
+    "command_empty": {
+      "ok": true,
+      "message": "لا توجد مجسمات في المستند لتصديرها"
+    },
+    "wiring": {
+      "ok": true,
+      "added": [
+        "Delta_Dxf_Export",
+        "Delta_Dxf_Export"
+      ]
+    },
+    "arabic": {
+      "ok": false,
+      "labels": [
+        "تصدير رسومات DXF",
+        "يُسقط المجسمات المرسومة في المستند (أمامي أو علوي أو جانبي أو الثلاثة) ويكتب ملف DXF لكل مسقط في مجلد تختاره. صيغة DWG غير مدعومة.",
+        "تعذر التصدير",
+        "تعذر التصدير",
+        "تصدير رسومات DXF",
+        "[Errno 2] No such file or directory: 'C:"
+      ]
+    }
+  },
+  "ok": false
+}

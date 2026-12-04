@@ -1,0 +1,153 @@
+{
+  "done": true,
+  "properties": {
+    "DimensionRevision": "MSS SP-44 class 150 NPS22 | hub X=24.00 in, Y=5.88 in including raised face, converted to mm; flange plate dimensions as previously recorded; bore = pipe inside diameter; verify governing edition | Pipe OD and default wall (SCH 40) from ASME B36.10 as printed by two sources. Wall is an editable default and is not part of the fitting tables.",
+    "DimensionSource": "https://www.yaang.com/Pdf/ANSI_flanges_data_chart/ANSI_B16.47_FLANGE_series_A_mss_sp44.pdf | https://teshigroup.com/dimensional-standards/mss-sp-44-class-150-flange-dimensions/ | https://www.skfitting.com/en/standard-hub/asme-b36-10-pipe-dimensions/ | https://pipedata.org/pipes/ | https://remaxforge.com/tech-info/pipe-dimensions/",
+    "HubDiameter": "609.6 mm",
+    "LengthThroughHub": "149.4 mm",
+    "Thickness": "44.4 mm"
+  },
+  "valid": true,
+  "volume": 12787141.265403584,
+  "solids": 1,
+  "hub_diameter_mm": 609.6,
+  "length_including_rf_mm": 149.4,
+  "views": {
+    "Front": {
+      "view": "Front",
+      "projection_direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "scale_denominator": 5.0,
+      "projected_model_mm": [
+        749.3,
+        149.4000000000005
+      ],
+      "paper_geometry_mm": [
+        149.85999999999999,
+        29.8800000000001
+      ],
+      "paper_calibration_mm": 100,
+      "paper_size_mm": [
+        420,
+        297
+      ],
+      "items": 1,
+      "distinct_items": 1,
+      "font": "Tahoma",
+      "sheet_version": "v185",
+      "balloons": {
+        "count": 1,
+        "overlap_pairs": 0,
+        "minimum_edge_gap_mm": null,
+        "leader_crossings": 0,
+        "positions_paper_mm": [
+          [
+            204.0,
+            101.55999999999995
+          ]
+        ],
+        "anchors_paper_mm": [
+          [
+            204.0,
+            116.55999999999995
+          ]
+        ]
+      },
+      "materials": []
+    },
+    "Top": {
+      "view": "Top",
+      "projection_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale_denominator": 5.0,
+      "projected_model_mm": [
+        749.3,
+        749.3
+      ],
+      "paper_geometry_mm": [
+        149.85999999999999,
+        149.85999999999999
+      ],
+      "paper_calibration_mm": 100,
+      "paper_size_mm": [
+        420,
+        297
+      ],
+      "items": 1,
+      "distinct_items": 1,
+      "font": "Tahoma",
+      "sheet_version": "v185",
+      "balloons": {
+        "count": 1,
+        "overlap_pairs": 0,
+        "minimum_edge_gap_mm": null,
+        "leader_crossings": 0,
+        "positions_paper_mm": [
+          [
+            204.0,
+            41.57000000000001
+          ]
+        ],
+        "anchors_paper_mm": [
+          [
+            204.0,
+            56.57000000000001
+          ]
+        ]
+      },
+      "materials": []
+    },
+    "Right": {
+      "view": "Right",
+      "projection_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scale_denominator": 5.0,
+      "projected_model_mm": [
+        749.3000000000001,
+        149.4000000000005
+      ],
+      "paper_geometry_mm": [
+        149.86,
+        29.8800000000001
+      ],
+      "paper_calibration_mm": 100,
+      "paper_size_mm": [
+        420,
+        297
+      ],
+      "items": 1,
+      "distinct_items": 1,
+      "font": "Tahoma",
+      "sheet_version": "v185",
+      "balloons": {
+        "count": 1,
+        "overlap_pairs": 0,
+        "minimum_edge_gap_mm": null,
+        "leader_crossings": 0,
+        "positions_paper_mm": [
+          [
+            204.0,
+            101.55999999999995
+          ]
+        ],
+        "anchors_paper_mm": [
+          [
+            204.0,
+            116.55999999999995
+          ]
+        ]
+      },
+      "materials": []
+    }
+  },
+  "ok": true
+}
