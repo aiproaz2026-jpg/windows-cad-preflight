@@ -1,0 +1,39 @@
+LibreDWG (dwg2dxf) - bundled with this program
+==============================================
+
+What is bundled
+  dwg/dwg2dxf.exe          LibreDWG's DWG to DXF converter, used only by the "open DWG" command
+  dwg/libredwg-0.dll       the LibreDWG library
+  dwg/libpcre2-8-0.dll     regular expression library LibreDWG links against
+  dwg/libpcre2-16-0.dll    regular expression library LibreDWG links against
+  dwg/libiconv-2.dll       character set conversion library LibreDWG links against
+  dwg/README.txt           the README shipped inside the upstream archive
+  dwg/COPYING              the full text of the GNU General Public License version 3
+  dwg/source/libredwg-0.15.9511.tar.xz   the complete corresponding source of the version bundled here
+  dwg/NOTICES-libredwg.txt this file
+
+Version and origin
+  LibreDWG 0.15.9511, official Windows 64-bit archive published by the LibreDWG project:
+  https://github.com/LibreDWG/libredwg/releases/tag/0.15.9511
+  archive: libredwg-0.15.9511-win64.zip
+  SHA256 of that archive: 75c5ac4eaaf52038b592adc1cd81b719f0d0ad32436fadffa40030b004cccdbc
+  source archive: libredwg-0.15.9511.tar.xz from the same release page
+
+Licence
+  LibreDWG is free software under the GNU General Public License, version 3 or later.
+  Copyright (C) 2009-2024 Free Software Foundation, Inc. and the LibreDWG contributors.
+  This program (Delta Engineering) is also GPL-3.0-or-later, so the two are compatible.
+  The full licence text is in dwg/COPYING. The complete corresponding source of the bundled
+  version is included in dwg/source/ in this same installation, as the licence requires.
+  If you received this program without that source archive, write to the address in the program's
+  notice file and it will be supplied.
+
+What the program does with it
+  The "open DWG" command runs dwg2dxf.exe on the file the user chose, writing a temporary DXF in
+  the user's temporary folder, and then opens that DXF with FreeCAD's own DXF reader. Nothing is
+  uploaded, no network access is made, and the user's original DWG file is never modified.
+
+No warranty
+  LibreDWG is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+  even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  GNU General Public License for more details.
