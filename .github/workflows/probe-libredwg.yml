@@ -1,0 +1,69 @@
+name: Probe LibreDWG bundle step
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe every stage and write the log into the repo
+        shell: pwsh
+        run: |
+          $script:log = New-Object System.Collections.ArrayList
+          function Say($m) { [void]$script:log.Add([string]$m); Write-Host $m }
+          $base = 'https://github.com/LibreDWG/libredwg/releases/download/0.15.9511'
+          try {
+            Invoke-WebRequest "$base/libredwg-0.15.9511-win64.zip" -OutFile C:/ldwg.zip -UseBasicParsing
+            Say ("zip downloaded bytes " + (Get-Item C:/ldwg.zip).Length)
+          } catch { Say ("zip download FAILED: " + $_.Exception.Message) }
+          if (Test-Path C:/ldwg.zip) {
+            $got = (Get-FileHash C:/ldwg.zip -Algorithm SHA256).Hash.ToLower()
+            Say ("zip sha256 " + $got)
+            Say ("zip sha256 expected 75c5ac4eaaf52038b592adc1cd81b719f0d0ad32436fadffa40030b004cccdbc")
+            try { Expand-Archive C:/ldwg.zip -DestinationPath C:/ldwg -Force; Say "expand ok" }
+            catch { Say ("expand FAILED: " + $_.Exception.Message) }
+            if (Test-Path C:/ldwg) {
+              Say ("root files: " + ((Get-ChildItem C:/ldwg -File | ForEach-Object { $_.Name + '=' + $_.Length }) -join ' ; '))
+              Say ("root dirs: " + ((Get-ChildItem C:/ldwg -Directory | ForEach-Object { $_.Name }) -join ' ; '))
+            }
+          }
+          try {
+            Invoke-WebRequest "$base/libredwg-0.15.9511.tar.xz" -OutFile C:/ldwg-src.tar.xz -UseBasicParsing
+            Say ("source bytes " + (Get-Item C:/ldwg-src.tar.xz).Length)
+            Say ("source sha256 " + (Get-FileHash C:/ldwg-src.tar.xz -Algorithm SHA256).Hash.ToLower())
+          } catch { Say ("source download FAILED: " + $_.Exception.Message) }
+          try {
+            Invoke-WebRequest "$base/dist.sha256" -OutFile C:/ldwg-dist.sha256 -UseBasicParsing
+            Say ("dist.sha256 content: " + ((Get-Content C:/ldwg-dist.sha256) -join ' | '))
+          } catch { Say ("dist.sha256 FAILED: " + $_.Exception.Message) }
+          try {
+            Invoke-WebRequest 'https://raw.githubusercontent.com/LibreDWG/libredwg/0.15.9511/COPYING' -OutFile C:/ldwg-COPYING -UseBasicParsing
+            Say ("COPYING bytes " + (Get-Item C:/ldwg-COPYING).Length)
+          } catch { Say ("COPYING FAILED: " + $_.Exception.Message) }
+          New-Item -ItemType Directory C:/probe-dst -Force | Out-Null
+          foreach ($f in 'dwg2dxf.exe','libredwg-0.dll','libpcre2-8-0.dll','libpcre2-16-0.dll','libiconv-2.dll','README.txt') {
+            $src = 'C:/ldwg/' + $f
+            if (Test-Path $src) { Copy-Item $src C:/probe-dst -Force; Say ("copied " + $f) } else { Say ("MISSING " + $f) }
+          }
+          try {
+            $out = & C:/probe-dst/dwg2dxf.exe patches/v227/foreign_v227.dwg -y -o C:/ldwg-smoke.dxf -v2000 2>&1
+            Say ("dwg2dxf exit " + $LASTEXITCODE)
+            Say ("dwg2dxf output: " + (($out | Select-Object -First 6) -join ' | '))
+            if (Test-Path C:/ldwg-smoke.dxf) { Say ("smoke dxf bytes " + (Get-Item C:/ldwg-smoke.dxf).Length) } else { Say "smoke dxf MISSING" }
+          } catch { Say ("dwg2dxf run FAILED: " + $_.Exception.Message) }
+          Say ("pwsh " + $PSVersionTable.PSVersion.ToString())
+          New-Item -ItemType Directory dist/probe -Force | Out-Null
+          $script:log | Set-Content dist/probe/libredwg.txt -Encoding utf8
+          Get-Content dist/probe/libredwg.txt
+      - name: Commit the probe log
+        if: always()
+        shell: bash
+        run: |
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git pull --rebase || true
+          git add dist/probe || true
+          git commit -m "probe: LibreDWG bundle diagnostics" || true
+          for i in 1 2 3 4 5; do git push && break; git pull --rebase; sleep 5; done
