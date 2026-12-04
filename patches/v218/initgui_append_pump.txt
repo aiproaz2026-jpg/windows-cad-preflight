@@ -1,0 +1,7 @@
+
+try:
+    from DeltaEngineering import pump_commands as _pc
+    _pc.register()
+except Exception as _e8:
+    import FreeCAD as _A8
+    _A8.Console.PrintError("pump command failed: " + str(_e8) + "\n")
