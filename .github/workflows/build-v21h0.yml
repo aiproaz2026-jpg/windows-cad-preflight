@@ -173,31 +173,56 @@ jobs:
       - name: Bundle LibreDWG converter and its source (GPL-3.0-or-later)
         shell: pwsh
         run: |
+          $script:log = New-Object System.Collections.ArrayList
+          $script:bad = New-Object System.Collections.ArrayList
+          function Say($m) { [void]$script:log.Add([string]$m); Write-Host $m }
+          New-Item -ItemType Directory C:/seed/libredwg -Force | Out-Null
           $base = 'https://github.com/LibreDWG/libredwg/releases/download/0.15.9511'
-          Invoke-WebRequest "$base/libredwg-0.15.9511-win64.zip" -OutFile C:/ldwg.zip -UseBasicParsing
-          $want = '75c5ac4eaaf52038b592adc1cd81b719f0d0ad32436fadffa40030b004cccdbc'
-          $got = (Get-FileHash C:/ldwg.zip -Algorithm SHA256).Hash.ToLower()
-          if ($got -ne $want) { throw "LibreDWG win64 zip SHA256 mismatch: $got" }
-          "LibreDWG win64 zip SHA256 verified: $got"
-          Expand-Archive C:/ldwg.zip -DestinationPath C:/ldwg -Force
           $dst = 'C:/delta/DeltaEngineering/package/Mod/DeltaEngineering/DeltaEngineering/dwg'
-          New-Item -ItemType Directory $dst -Force | Out-Null
-          New-Item -ItemType Directory "$dst/source" -Force | Out-Null
-          Copy-Item C:/ldwg/dwg2dxf.exe C:/ldwg/libredwg-0.dll C:/ldwg/libpcre2-8-0.dll C:/ldwg/libpcre2-16-0.dll C:/ldwg/libiconv-2.dll C:/ldwg/README.txt $dst -Force
-          Invoke-WebRequest "$base/libredwg-0.15.9511.tar.xz" -OutFile C:/ldwg-src.tar.xz -UseBasicParsing
-          Invoke-WebRequest "$base/dist.sha256" -OutFile C:/ldwg-dist.sha256 -UseBasicParsing
-          $line = (Get-Content C:/ldwg-dist.sha256 | Select-String 'libredwg-0.15.9511.tar.xz').ToString()
-          $srcWant = ($line -split '\s+')[0].ToLower()
-          $srcGot = (Get-FileHash C:/ldwg-src.tar.xz -Algorithm SHA256).Hash.ToLower()
-          if ($srcWant -and $srcGot -ne $srcWant) { throw "LibreDWG source tarball SHA256 mismatch: $srcGot vs $srcWant" }
-          "LibreDWG source tarball SHA256: $srcGot (upstream list: $srcWant)"
-          Copy-Item C:/ldwg-src.tar.xz "$dst/source/libredwg-0.15.9511.tar.xz" -Force
-          Invoke-WebRequest 'https://raw.githubusercontent.com/LibreDWG/libredwg/0.15.9511/COPYING' -OutFile "$dst/COPYING" -UseBasicParsing
+          try {
+            Invoke-WebRequest "$base/libredwg-0.15.9511-win64.zip" -OutFile C:/ldwg.zip -UseBasicParsing
+            Say ("zip bytes " + (Get-Item C:/ldwg.zip).Length)
+            $got = (Get-FileHash C:/ldwg.zip -Algorithm SHA256).Hash.ToLower()
+            Say ("zip sha256 " + $got)
+            if ($got -ne '75c5ac4eaaf52038b592adc1cd81b719f0d0ad32436fadffa40030b004cccdbc') { [void]$script:bad.Add('zip sha256 mismatch') }
+            Expand-Archive C:/ldwg.zip -DestinationPath C:/ldwg -Force
+            Say "extract ok"
+          } catch { Say ("zip stage FAILED: " + $_.Exception.Message); [void]$script:bad.Add('zip stage') }
+          try {
+            New-Item -ItemType Directory $dst -Force | Out-Null
+            New-Item -ItemType Directory "$dst/source" -Force | Out-Null
+            foreach ($f in 'dwg2dxf.exe','libredwg-0.dll','libpcre2-8-0.dll','libpcre2-16-0.dll','libiconv-2.dll','README.txt') {
+              $src = 'C:/ldwg/' + $f
+              if (Test-Path $src) { Copy-Item $src $dst -Force; Say ("copied " + $f) } else { Say ("MISSING " + $f); [void]$script:bad.Add('missing ' + $f) }
+            }
+            Say ("target dir " + $dst)
+          } catch { Say ("copy stage FAILED: " + $_.Exception.Message); [void]$script:bad.Add('copy stage') }
+          try {
+            Invoke-WebRequest "$base/libredwg-0.15.9511.tar.xz" -OutFile C:/ldwg-src.tar.xz -UseBasicParsing
+            $srcGot = (Get-FileHash C:/ldwg-src.tar.xz -Algorithm SHA256).Hash.ToLower()
+            Say ("source sha256 " + $srcGot)
+            if ($srcGot -ne '7a0181d8350d2879be0b5cd95c3d0b63a0c1dab4e53e65cf8bba63882e1cfae2') { [void]$script:bad.Add('source sha256 mismatch') }
+            Copy-Item C:/ldwg-src.tar.xz "$dst/source/libredwg-0.15.9511.tar.xz" -Force
+            Say "source copied"
+          } catch { Say ("source stage FAILED: " + $_.Exception.Message); [void]$script:bad.Add('source stage') }
+          try {
+            Invoke-WebRequest 'https://raw.githubusercontent.com/LibreDWG/libredwg/0.15.9511/COPYING' -OutFile "$dst/COPYING" -UseBasicParsing
+            Say ("COPYING bytes " + (Get-Item "$dst/COPYING").Length)
+          } catch { Say ("COPYING FAILED: " + $_.Exception.Message); [void]$script:bad.Add('COPYING') }
           Copy-Item patches/v227/NOTICES-libredwg.txt "$dst/NOTICES-libredwg.txt" -Force
-          & "$dst/dwg2dxf.exe" patches/v227/foreign_v227.dwg -y -o C:/ldwg-smoke.dxf -v2000 2>&1 | Select-Object -First 4
-          if (-not (Test-Path C:/ldwg-smoke.dxf) -or (Get-Item C:/ldwg-smoke.dxf).Length -lt 1000) { throw 'bundled dwg2dxf did not convert a test file (missing DLL or broken archive)' }
-          "bundled dwg2dxf smoke conversion ok: $((Get-Item C:/ldwg-smoke.dxf).Length) bytes"
-          Get-ChildItem $dst -Recurse -File | Select-Object Name, Length
+          try {
+            $out = & "$dst/dwg2dxf.exe" patches/v227/foreign_v227.dwg -y -o C:/ldwg-smoke.dxf -v2000 2>&1
+            Say ("dwg2dxf exit " + $LASTEXITCODE)
+            Say ("dwg2dxf output " + (($out | Select-Object -First 6) -join ' | '))
+            if (Test-Path C:/ldwg-smoke.dxf) {
+              $n = (Get-Item C:/ldwg-smoke.dxf).Length
+              Say ("smoke dxf bytes " + $n)
+              if ($n -lt 1000) { [void]$script:bad.Add('smoke dxf too small') }
+            } else { Say "smoke dxf MISSING"; [void]$script:bad.Add('smoke dxf missing') }
+          } catch { Say ("dwg2dxf run FAILED: " + $_.Exception.Message); [void]$script:bad.Add('dwg2dxf run') }
+          Say ("bundled files: " + ((Get-ChildItem $dst -Recurse -File | ForEach-Object { $_.Name + '=' + $_.Length }) -join ' ; '))
+          $script:log | Set-Content C:/seed/libredwg/bundle.txt -Encoding utf8
+          if ($script:bad.Count -gt 0) { throw ('LibreDWG bundle failed: ' + ($script:bad -join ', ')) }
       - name: Stage official FreeCAD 1.1.4 plus Delta addon (offline bundle)
         shell: pwsh
         run: |
@@ -1220,7 +1245,7 @@ jobs:
           mkdir -p dist/v21h0/dwgimp227; cp /c/seed/dwgimp227/* dist/v21h0/dwgimp227/ || true
           mkdir -p dist/v21h0/dxfcmd227/three; cp /c/seed/dxfcmd227/* dist/v21h0/dxfcmd227/ 2>/dev/null || true; cp /c/seed/dxfcmd227/three/*.dxf dist/v21h0/dxfcmd227/three/ 2>/dev/null || true
           mkdir -p dist/v21h0/frame227/three; cp /c/seed/frame227/*.json /c/seed/frame227/*.txt dist/v21h0/frame227/ 2>/dev/null || true; cp /c/seed/frame227/three/*.dxf dist/v21h0/frame227/three/ 2>/dev/null || true
-          mkdir -p dist/v21h0/libredwg; cp /c/ldwg-dist.sha256 dist/v21h0/libredwg/ 2>/dev/null || true; ls -l /c/delta/DeltaEngineering/package/Mod/DeltaEngineering/DeltaEngineering/dwg > dist/v21h0/libredwg/bundled-files.txt 2>/dev/null || true
+          mkdir -p dist/v21h0/libredwg; cp /c/seed/libredwg/* dist/v21h0/libredwg/ 2>/dev/null || true; cp /c/ldwg-dist.sha256 dist/v21h0/libredwg/ 2>/dev/null || true; ls -l /c/delta/DeltaEngineering/package/Mod/DeltaEngineering/DeltaEngineering/dwg > dist/v21h0/libredwg/bundled-files.txt 2>/dev/null || true
           mkdir -p dist/v21h0/qt216; cp /c/qt216/* dist/v21h0/qt216/ || true
           mkdir -p dist/v21h0/perf214; cp /c/seed/perf214/* dist/v21h0/perf214/ || true
           mkdir -p dist/v21h0/dxf216; cp /c/seed/dxf216/* dist/v21h0/dxf216/ || true
