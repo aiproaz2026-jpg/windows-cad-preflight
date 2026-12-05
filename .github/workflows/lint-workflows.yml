@@ -1,0 +1,28 @@
+# Machine pre-dispatch check: YAML parses, bash -n on bash steps, PowerShell parser on pwsh steps.
+# Runs on every push that touches a workflow or the lint script, for the workflow files changed in that push.
+# Future build workflows add a `lint` job from patches/v237/lint_job_snippet.yml and make the build `needs: lint`.
+name: Lint workflows (syntax of every run step)
+on:
+  push:
+    paths:
+      - '.github/workflows/**'
+      - 'patches/v237/lint_workflows.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Lint the changed workflow files
+        shell: bash
+        run: |
+          python -m pip install --quiet --disable-pip-version-check pyyaml
+          files=$(git diff --name-only HEAD~1 HEAD -- '.github/workflows/*.yml' | grep -v 'lint-workflows.yml' || true)
+          if [ -z "$files" ]; then files=.github/workflows/lint-workflows.yml; fi
+          echo "linting: $files"
+          python patches/v237/lint_workflows.py $files

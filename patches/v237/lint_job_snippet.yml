@@ -1,0 +1,11 @@
+# Paste under `jobs:` of a new build workflow, then add `needs: lint` to the build job.
+  lint:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax of every run step in this workflow
+        shell: bash
+        run: |
+          python -m pip install --quiet --disable-pip-version-check pyyaml
+          python patches/v237/lint_workflows.py .github/workflows/THIS-FILE.yml
