@@ -17,16 +17,16 @@
       "detail": "[]"
     },
     "dxf_uses_the_three_layers:probe-top.dxf": {
-      "ok": false,
-      "detail": "{'sheet_layer': 9}"
+      "ok": true,
+      "detail": "{'Box': 4, 'Cylinder': 1, 'Plate': 4}"
     },
     "dxf_declares_every_used_layer:probe-right.dxf": {
       "ok": true,
       "detail": "[]"
     },
     "dxf_uses_the_three_layers:probe-right.dxf": {
-      "ok": false,
-      "detail": "{'sheet_layer': 16}"
+      "ok": true,
+      "detail": "{'Box': 4, 'Cylinder': 6, 'Plate': 4}"
     },
     "dwg_written": {
       "ok": true,
@@ -76,10 +76,14 @@
     "probe-top.dxf": {
       "declared": [
         "0",
-        "sheet_layer"
+        "Box",
+        "Cylinder",
+        "Plate"
       ],
       "entities_per_layer": {
-        "sheet_layer": 9
+        "Box": 4,
+        "Cylinder": 1,
+        "Plate": 4
       },
       "entities": 9,
       "undeclared": []
@@ -87,12 +91,16 @@
     "probe-right.dxf": {
       "declared": [
         "0",
-        "sheet_layer"
+        "Box",
+        "Cylinder",
+        "Plate"
       ],
       "entities_per_layer": {
-        "sheet_layer": 16
+        "Box": 4,
+        "Cylinder": 6,
+        "Plate": 4
       },
-      "entities": 16,
+      "entities": 14,
       "undeclared": []
     },
     "dwg_read_back(front)": {

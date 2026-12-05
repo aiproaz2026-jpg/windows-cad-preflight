@@ -67,7 +67,7 @@
         "view": "top",
         "label": "\u0627\u0644\u0639\u0644\u0648\u064a",
         "path": "C:/seed/layerprobe3\\out\\probe-top.dxf",
-        "bytes": 3476,
+        "bytes": 3604,
         "entities": 9,
         "kinds": {
           "SECTION": 5,
@@ -85,9 +85,9 @@
           "LTYPE": 3,
           "3": 3,
           "40": 5,
-          "LAYER": 2,
+          "LAYER": 4,
           "70": 1,
-          "62": 2,
+          "62": 4,
           "STYLE": 1,
           "42": 1,
           "APPID": 1,
@@ -109,10 +109,14 @@
         "layers": {
           "declared": [
             "0",
-            "sheet_layer"
+            "Box",
+            "Cylinder",
+            "Plate"
           ],
           "entities_per_layer": {
-            "sheet_layer": 9
+            "Box": 4,
+            "Cylinder": 1,
+            "Plate": 4
           },
           "entities": 9,
           "undeclared": []
@@ -122,8 +126,8 @@
         "view": "right",
         "label": "\u0627\u0644\u062c\u0627\u0646\u0628\u064a",
         "path": "C:/seed/layerprobe3\\out\\probe-right.dxf",
-        "bytes": 5616,
-        "entities": 16,
+        "bytes": 5551,
+        "entities": 14,
         "kinds": {
           "SECTION": 5,
           "9": 1,
@@ -135,14 +139,14 @@
           "76": 1,
           "77": 1,
           "78": 1,
-          "0": 17,
+          "0": 15,
           "ENDTAB": 9,
           "LTYPE": 3,
           "3": 3,
           "40": 4,
-          "LAYER": 2,
+          "LAYER": 4,
           "70": 1,
-          "62": 2,
+          "62": 4,
           "STYLE": 1,
           "42": 1,
           "APPID": 1,
@@ -151,12 +155,12 @@
           "BLOCK": 2,
           "100": 5,
           "ENDBLK": 2,
-          "LINE": 12,
-          "20": 9,
-          "11": 12,
+          "LINE": 10,
+          "20": 8,
           "30": 3,
+          "11": 10,
           "31": 1,
-          "21": 3,
+          "21": 2,
           "LWPOLYLINE": 4,
           "DICTIONARY": 2,
           "EOF": 1
@@ -164,12 +168,16 @@
         "layers": {
           "declared": [
             "0",
-            "sheet_layer"
+            "Box",
+            "Cylinder",
+            "Plate"
           ],
           "entities_per_layer": {
-            "sheet_layer": 16
+            "Box": 4,
+            "Cylinder": 6,
+            "Plate": 4
           },
-          "entities": 16,
+          "entities": 14,
           "undeclared": []
         }
       }
