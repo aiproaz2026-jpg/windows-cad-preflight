@@ -86,6 +86,9 @@ jobs:
           }
           function TryOpen($exe, $file, $tag) {
             if (-not (Test-Path $exe)) { return @{ ok = $false; why = 'checker unavailable: ' + (Split-Path $exe -Leaf) + ' missing' } }
+            Get-Process -Name qcad -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            Start-Sleep 8
+            "qcad processes before ${tag}: $((Get-Process -Name qcad -ErrorAction SilentlyContinue | Measure-Object).Count)"
             $pr = Start-Process $exe -ArgumentList ('"' + $file + '"') -PassThru
             $leaf = Split-Path $file -Leaf
             $titles = @()
@@ -117,7 +120,10 @@ jobs:
             return $out
           }
           $res.dwg = TryOpen "$dir\qcad.exe" 'C:/qrun/ours.dwg' 'qcad-dwg'
+          Start-Sleep 10
           $res.dxf = TryOpen "$dir\qcad.exe" 'C:/qrun/ours.dxf' 'qcad-dxf'
+          $qlog = Get-ChildItem (Join-Path $env:APPDATA 'QCAD') -Recurse -Include *.log -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if ($qlog) { $res.qcad_log = $qlog.FullName; Copy-Item $qlog.FullName dist/v21h6/interop/qcad.log -Force -ErrorAction SilentlyContinue } else { $res.qcad_log = 'none found' }
           $res | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 dist/v21h6/interop/qcad_open.json
           Copy-Item C:/qrun/qcad-dwg.png dist/v21h6/interop/qcad-dwg.png -Force -ErrorAction SilentlyContinue
           Copy-Item C:/qrun/qcad-dxf.png dist/v21h6/interop/qcad-dxf.png -Force -ErrorAction SilentlyContinue
