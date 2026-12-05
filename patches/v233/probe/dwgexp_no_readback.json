@@ -1,0 +1,46 @@
+{
+ "done": true,
+ "ok": true,
+ "steps": {
+  "v2004": {
+   "files": [
+    {
+     "view": "front",
+     "bytes": 9120,
+     "entities_back": 5
+    },
+    {
+     "view": "top",
+     "bytes": 8240,
+     "entities_back": 5
+    },
+    {
+     "view": "right",
+     "bytes": 7310,
+     "entities_back": 5
+    }
+   ],
+   "checks": {
+    "read_back": false,
+    "dxf_source_kept": true,
+    "message_experimental": true
+   }
+  },
+  "v2000": {
+   "files": [
+    {
+     "view": "front"
+    },
+    {
+     "view": "top"
+    },
+    {
+     "view": "right"
+    }
+   ]
+  },
+  "v2007": {
+   "files": []
+  }
+ }
+}

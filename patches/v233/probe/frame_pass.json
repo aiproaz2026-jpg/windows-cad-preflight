@@ -1,0 +1,18 @@
+{
+ "done": true,
+ "ok": true,
+ "steps": {
+  "structure": {
+   "files": [
+    {
+     "file": "front.dxf",
+     "complete": true
+    },
+    {
+     "file": "top.dxf",
+     "complete": true
+    }
+   ]
+  }
+ }
+}

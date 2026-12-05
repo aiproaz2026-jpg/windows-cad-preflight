@@ -31,6 +31,10 @@ if (-not (Test-Path $ResultFile)) {
     if (-not $r.steps.v2004.checks.message_experimental) { Fail 'the result message does not say experimental' }
     $n0 = @($r.steps.v2000.files).Count
     if ($n0 -ne 3) { Fail ('v2000 files ' + [string]$n0 + ', expected 3') }
+    $n7 = @($r.steps.v2007.files).Count
+    if ($n7 -ne 3) { Fail ('v2007 files ' + [string]$n7 + ', expected 3') }
+    if (-not $r.steps.missing_tool.ok) { Fail 'the no converter case did not warn and write nothing' }
+    if (-not $r.steps.bundle_fallback.ok) { Fail 'the bundled converter was not found when the override folder is empty' }
   }
 
   if ($Gate -eq 'dwgimp') {

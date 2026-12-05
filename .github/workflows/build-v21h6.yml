@@ -105,9 +105,9 @@ jobs:
           cat patches/v230/initgui_append_pumpimp.txt >> C:/delta/DeltaEngineering/package/Mod/DeltaEngineering/InitGui.py
           python -m py_compile $M/pump_import.py $M/pump_import_commands.py && echo v230 pump import module compile ok
           grep -c 'Delta_Pump_Curve' $M/pump_commands.py && echo 'v218 pump curve module intact'
-          cp patches/v229/dwg_export.py patches/v229/dwg_export_commands.py $M/
+          cp patches/v233/dwg_export.py patches/v233/dwg_export_commands.py $M/
           cat patches/v229/initgui_append_dwgexp.txt >> C:/delta/DeltaEngineering/package/Mod/DeltaEngineering/InitGui.py
-          python -m py_compile $M/dwg_export.py $M/dwg_export_commands.py && echo v229 patches compile ok
+          python -m py_compile $M/dwg_export.py $M/dwg_export_commands.py && echo v233 dwg export patches compile ok
           tail -6 C:/delta/DeltaEngineering/package/Mod/DeltaEngineering/InitGui.py
           cp patches/v215/hydraulics.py patches/v215/hyd_commands.py $M/
           python -m py_compile $M/hydraulics.py $M/hyd_commands.py
@@ -1230,17 +1230,17 @@ jobs:
           & pwsh -NoProfile -File patches/v233/gate_checks.ps1 -Gate pump -ResultFile C:/seed/pumpimp228/result.json
           if (-not (Test-Path C:/seed/pumpimp228/confirm_screen.png)) { throw 'pump import gate: no confirmation screenshot' }
           "PUMP IMPORT GATE PASS: 4 fixtures read, 6 points each, confirmation table 6 rows, saved csv $($r.steps.command.csv_lines) lines, dialog font $($r.steps.dialog.font)"
-      - name: DWG export gate v229 (installed app, headless FreeCADCmd, bundled LibreDWG writer, experimental)
+      - name: DWG export gate v233 (installed app, headless FreeCADCmd, bundled LibreDWG writer, experimental)
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force C:/seed/dwgexp229 | Out-Null
+          New-Item -ItemType Directory -Force C:/seed/dwgexp233 | Out-Null
           $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
-          Copy-Item patches/v229/dwg_export_test.py C:/dwg_export_test.py -Force
-          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/dwg_export_test.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/dwgexp229/out.txt -RedirectStandardError C:/seed/dwgexp229/err.txt
+          Copy-Item patches/v233/dwg_export_test.py C:/dwg_export_test.py -Force
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/dwg_export_test.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/dwgexp233/out.txt -RedirectStandardError C:/seed/dwgexp233/err.txt
           if (-not $pr.WaitForExit(600000)) { $pr.Kill(); throw 'dwg export gate timeout' }
-          $r = Get-Content C:/seed/dwgexp229/result.json -Raw -Encoding utf8 | ConvertFrom-Json
+          $r = Get-Content C:/seed/dwgexp233/result.json -Raw -Encoding utf8 | ConvertFrom-Json
           if (-not $r.done -or -not $r.ok -or $r.error) { throw 'dwg export gate failed' }
-          & pwsh -NoProfile -File patches/v233/gate_checks.ps1 -Gate dwgexp -ResultFile C:/seed/dwgexp229/result.json
+          & pwsh -NoProfile -File patches/v233/gate_checks.ps1 -Gate dwgexp -ResultFile C:/seed/dwgexp233/result.json
           "DWG EXPORT GATE PASS: r2004 $($r.steps.v2004.files.Count) files, entities back $(($r.steps.v2004.files | ForEach-Object { $_.entities_back }) -join ','); r2000 $(($r.steps.v2000.files | ForEach-Object { $_.entities_back }) -join ','); r2007 $(($r.steps.v2007.files | ForEach-Object { $_.entities_back }) -join ',')"
       - name: Retain installer as private workflow artifact
         if: always()
@@ -1277,7 +1277,7 @@ jobs:
           mkdir -p dist/v21h6/dxfcmd227/three; cp /c/seed/dxfcmd227/* dist/v21h6/dxfcmd227/ 2>/dev/null || true; cp /c/seed/dxfcmd227/three/*.dxf dist/v21h6/dxfcmd227/three/ 2>/dev/null || true
           mkdir -p dist/v21h6/frame227/three; cp /c/seed/frame227/*.json /c/seed/frame227/*.txt dist/v21h6/frame227/ 2>/dev/null || true; cp /c/seed/frame227/three/*.dxf dist/v21h6/frame227/three/ 2>/dev/null || true
           mkdir -p dist/v21h6/libredwg; cp /c/seed/libredwg/* dist/v21h6/libredwg/ 2>/dev/null || true; cp /c/ldwg-dist.sha256 dist/v21h6/libredwg/ 2>/dev/null || true; ls -l /c/delta/DeltaEngineering/package/Mod/DeltaEngineering/DeltaEngineering/dwg > dist/v21h6/libredwg/bundled-files.txt 2>/dev/null || true
-          mkdir -p dist/v21h6/dwgexp229; cp /c/seed/dwgexp229/*.json /c/seed/dwgexp229/*.txt dist/v21h6/dwgexp229/ 2>/dev/null || true; find /c/seed/dwgexp229 -name '*.dwg' -exec cp {} dist/v21h6/dwgexp229/ \; 2>/dev/null || true
+          mkdir -p dist/v21h6/dwgexp233; cp /c/seed/dwgexp233/*.json /c/seed/dwgexp233/*.txt dist/v21h6/dwgexp233/ 2>/dev/null || true; find /c/seed/dwgexp233 -name '*.dwg' -exec cp {} dist/v21h6/dwgexp233/ \; 2>/dev/null || true
           mkdir -p dist/v21h6/pumpimp228/fixtures; cp /c/seed/pumpimp228/*.json /c/seed/pumpimp228/*.txt dist/v21h6/pumpimp228/ 2>/dev/null || true; for f in /c/seed/pumpimp228/*.png; do [ -f "$f" ] && cp "$f" dist/v21h6/pumpimp228/ && base64 -w0 "$f" > dist/v21h6/pumpimp228/$(basename $f).b64; done
           cp /c/seed/pumpimp228/fixtures/* dist/v21h6/pumpimp228/fixtures/ 2>/dev/null || true
           mkdir -p dist/v21h6/qt216; cp /c/qt216/* dist/v21h6/qt216/ || true

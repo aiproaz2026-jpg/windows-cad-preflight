@@ -1,0 +1,33 @@
+{
+ "done": true,
+ "ok": true,
+ "steps": {
+  "converter": {
+   "ok": true,
+   "path": "C:/DeltaTest/Mod/DeltaEngineering/DeltaEngineering/dwg/dwg2dxf.exe"
+  },
+  "foreign": {
+   "objects": 2,
+   "size": [
+    120.0,
+    80.0
+   ],
+   "layers": [
+    "WALLS",
+    "PIPES",
+    "TEXT"
+   ]
+  },
+  "heavy": {
+   "objects": 8,
+   "size": [
+    206.0,
+    130.42
+   ]
+  },
+  "broken": {
+   "message_kind": "WARN",
+   "objects": 0
+  }
+ }
+}

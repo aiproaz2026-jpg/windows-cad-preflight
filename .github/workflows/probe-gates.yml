@@ -62,13 +62,21 @@ jobs:
               v2004 = @{ files = @(@{view='front';bytes=9000;entities_back=5}, @{view='top';bytes=8000;entities_back=5}, @{view='right';bytes=7000;entities_back=5});
                          checks = @{ read_back = $true; dxf_source_kept = $true; message_experimental = $true } }
               v2000 = @{ files = @(@{view='front'}, @{view='top'}, @{view='right'}) }
-              v2007 = @{ files = @() } } }
+              v2007 = @{ files = @(@{view='front';bytes=17280}, @{view='top';bytes=17024}, @{view='right';bytes=17280}) }
+              missing_tool = @{ ok = $true; shown = 1 }
+              bundle_fallback = @{ ok = $true; found = 'C:/DeltaTest/Mod/DeltaEngineering/DeltaEngineering/dwg/dxf2dwg.exe' } } }
           Write-Json $exp C:/probe/results/dwgexp_pass.json
           $exp.steps.v2004.checks.read_back = $false
           Write-Json $exp C:/probe/results/dwgexp_no_readback.json
           $exp.steps.v2004.checks.read_back = $true
           $exp.steps.v2004.files = @(@{view='front'}, @{view='top'})
           Write-Json $exp C:/probe/results/dwgexp_two_files.json
+          $exp.steps.v2004.files = @(@{view='front'}, @{view='top'}, @{view='right'})
+          $exp.steps.missing_tool.ok = $false
+          Write-Json $exp C:/probe/results/dwgexp_no_missing_tool.json
+          $exp.steps.missing_tool.ok = $true
+          $exp.steps.v2007.files = @()
+          Write-Json $exp C:/probe/results/dwgexp_no_v2007.json
 
           # dwg open
           $imp = @{ done = $true; ok = $true; steps = @{
@@ -104,6 +112,8 @@ jobs:
           Expect-Pass dwgexp C:/probe/results/dwgexp_pass.json
           Expect-Fail dwgexp C:/probe/results/dwgexp_no_readback.json
           Expect-Fail dwgexp C:/probe/results/dwgexp_two_files.json
+          Expect-Fail dwgexp C:/probe/results/dwgexp_no_missing_tool.json
+          Expect-Fail dwgexp C:/probe/results/dwgexp_no_v2007.json
           Expect-Pass dwgimp C:/probe/results/dwgimp_pass.json
           Expect-Fail dwgimp C:/probe/results/dwgimp_short.json
           Expect-Fail dwgimp C:/probe/results/dwgimp_no_warning.json
@@ -118,6 +128,6 @@ jobs:
           Expect-Fail dxfcmd C:/probe/results/not_ok.json
 
           if ($script:bad.Count -gt 0) { throw ("probe failed: " + ($script:bad -join '; ')) }
-          "GATE CHECK PROBE PASS: 18 checks, 5 gates, pass cases and fail cases"
+          "GATE CHECK PROBE PASS: 20 checks, 5 gates, pass cases and fail cases"
           # an expected failure above leaves a non-zero LASTEXITCODE behind; the step's own verdict is the list above
           exit 0

@@ -1,0 +1,22 @@
+{
+ "done": true,
+ "ok": true,
+ "steps": {
+  "command_three": {
+   "files": [
+    {
+     "view": "front"
+    },
+    {
+     "view": "top"
+    },
+    {
+     "view": "right"
+    }
+   ]
+  },
+  "frame": {
+   "ok": false
+  }
+ }
+}
