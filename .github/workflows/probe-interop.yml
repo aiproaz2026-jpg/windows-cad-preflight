@@ -126,21 +126,7 @@ jobs:
         shell: pwsh
         run: |
           python -m pip install --quiet --disable-pip-version-check ezdxf==1.4.5
-          @'
-import json, ezdxf
-from ezdxf import bbox
-out = {"ezdxf": ezdxf.__version__}
-d = ezdxf.readfile("dist/v21h6/dxf216/station-Front.dxf")
-msp = d.modelspace()
-out["dxf_entities"] = len(list(msp))
-out["dxf_layers"] = [l.dxf.name for l in d.layers]
-out["dxf_audit_errors"] = len(d.audit().errors)
-ext = bbox.extents(msp)
-out["dxf_extents_mm"] = [round(v, 2) for v in (ext.extmin.x, ext.extmin.y, ext.extmax.x, ext.extmax.y)] if ext.has_data else None
-open("dist/v21h6/interop/ezdxf.json", "w", encoding="utf-8").write(json.dumps(out, indent=2))
-print(json.dumps(out, indent=2))
-'@ | Set-Content -Encoding utf8 C:/qrun/count.py
-          python C:/qrun/count.py
+          python -c "import json,ezdxf;from ezdxf import bbox;d=ezdxf.readfile('dist/v21h6/dxf216/station-Front.dxf');m=d.modelspace();e=bbox.extents(m);out={'ezdxf':ezdxf.__version__,'dxf_entities':len(list(m)),'dxf_layers':[l.dxf.name for l in d.layers],'dxf_audit_errors':len(d.audit().errors),'dxf_extents_mm':[round(v,2) for v in (e.extmin.x,e.extmin.y,e.extmax.x,e.extmax.y)] if e.has_data else None};open('dist/v21h6/interop/ezdxf.json','w',encoding='utf-8').write(json.dumps(out,indent=2));print(json.dumps(out,indent=2))"
           exit 0
       - name: Commit the probe evidence
         shell: pwsh
