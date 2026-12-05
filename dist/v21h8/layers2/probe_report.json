@@ -213,6 +213,239 @@
     ]
   },
   "dwg_back_dxf": "C:/seed/layerprobe3\\back\\probe-front_back.dxf",
+  "diag": {
+    "front": {
+      "Box": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "0",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Box"
+        ]
+      },
+      "Cylinder": {
+        "lines": 325,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "52",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Cylinder"
+        ]
+      },
+      "Plate": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "-20",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Plate"
+        ]
+      }
+    },
+    "top": {
+      "Box": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "0",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Box"
+        ]
+      },
+      "Cylinder": {
+        "lines": 17,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "CIRCLE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbCircle",
+          "10",
+          "60",
+          "20",
+          "10",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 1,
+        "layers_after": [
+          "L_Cylinder"
+        ]
+      },
+      "Plate": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "-20",
+          "20",
+          "40",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Plate"
+        ]
+      }
+    },
+    "right": {
+      "Box": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "0",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Box"
+        ]
+      },
+      "Cylinder": {
+        "lines": 609,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "-18",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 6,
+        "layers_after": [
+          "L_Cylinder"
+        ]
+      },
+      "Plate": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "-40",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Plate"
+        ]
+      }
+    }
+  },
   "stripped_layer": "Cylinder",
   "guard_on_real_export": "raised",
   "guard_message": "layers used by entities but not declared in the LAYER table: Cylinder",
