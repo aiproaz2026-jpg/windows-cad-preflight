@@ -1,0 +1,83 @@
+# Cheap probe for the layer fix: official FreeCAD, our DXF and DWG writers only, no installer build.
+name: Probe layer declaration and DXF/DWG round trip (v237)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Runner hardware
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/v21h8/layers | Out-Null
+          $c = Get-CimInstance Win32_Processor | Select-Object -First 1
+          $h = [ordered]@{ cpu = $c.Name.Trim(); cores = $c.NumberOfCores; threads = $c.NumberOfLogicalProcessors }
+          $h | ConvertTo-Json | Set-Content -Encoding ascii dist/v21h8/layers/hardware.json
+          Get-Content dist/v21h8/layers/hardware.json
+      - name: Stage official FreeCAD 1.1.4
+        shell: pwsh
+        run: |
+          $base = 'https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4'
+          $name = 'FreeCAD_1.1.4-Windows-x86_64-py311-installer.exe'
+          Invoke-WebRequest "$base/$name" -OutFile C:/fc.exe -UseBasicParsing
+          $want = (([string](Invoke-RestMethod "$base/$name-SHA256.txt")) -split '\s+')[0]
+          $got = (Get-FileHash C:/fc.exe -Algorithm SHA256).Hash
+          if ($got -ine $want) { throw "SHA256 mismatch" }
+          $p = Start-Process C:/fc.exe -ArgumentList '/S','/D=C:\fcinst' -Wait -PassThru
+          "installer exit $($p.ExitCode)"
+          $cmd = Get-ChildItem C:/fcinst -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          if (-not $cmd) { throw 'FreeCADCmd.exe not found' }
+          $cmd.FullName
+      - name: LibreDWG converter and the v237 writers in a package folder
+        shell: pwsh
+        run: |
+          $base = 'https://github.com/LibreDWG/libredwg/releases/download/0.15.9511'
+          Invoke-WebRequest "$base/libredwg-0.15.9511-win64.zip" -OutFile C:/ldwg.zip -UseBasicParsing
+          $got = (Get-FileHash C:/ldwg.zip -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne '75c5ac4eaaf52038b592adc1cd81b719f0d0ad32436fadffa40030b004cccdbc') { throw 'libredwg sha256 mismatch' }
+          Expand-Archive C:/ldwg.zip -DestinationPath C:/ldwg -Force
+          $pkg = 'C:/probepkg/DeltaEngineering'
+          New-Item -ItemType Directory "$pkg/dwg" -Force | Out-Null
+          Set-Content "$pkg/__init__.py" '' -Encoding ascii
+          Copy-Item patches/v237/dxf_export.py $pkg -Force
+          Copy-Item patches/v233/dwg_export.py $pkg -Force
+          foreach ($f in 'dwg2dxf.exe','dxf2dwg.exe','libredwg-0.dll','libpcre2-8-0.dll','libpcre2-16-0.dll','libiconv-2.dll') { Copy-Item "C:/ldwg/$f" "$pkg/dwg" -Force }
+          Get-ChildItem "$pkg/dwg" | ForEach-Object { $_.Name }
+      - name: Export, convert, read back (inside FreeCADCmd)
+        shell: pwsh
+        run: |
+          $cmd = Get-ChildItem C:/fcinst -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          New-Item -ItemType Directory -Force C:/seed/layerprobe2 | Out-Null
+          Copy-Item patches/v237/layer_probe.py C:/layer_probe.py -Force
+          $env:LAYER_WORK = 'C:/seed/layerprobe2'
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/layer_probe.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/layerprobe2/out.txt -RedirectStandardError C:/seed/layerprobe2/err.txt
+          if (-not $pr.WaitForExit(600000)) { $pr.Kill(); throw 'probe timeout' }
+          "exit $($pr.ExitCode)"
+          Get-Content C:/seed/layerprobe2/out.txt | Select-Object -Last 10
+          "--- stderr"
+          Get-Content C:/seed/layerprobe2/err.txt | Select-Object -Last 10
+          if (-not (Test-Path C:/seed/layerprobe2/probe_report.json)) { throw 'no probe_report.json' }
+      - name: Layer assertions (fails the run on any failed check)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/v21h8/layers | Out-Null
+          Copy-Item C:/seed/layerprobe2/probe_report.json dist/v21h8/layers/ -ErrorAction SilentlyContinue
+          Copy-Item C:/seed/layerprobe2/out/*.dxf dist/v21h8/layers/ -ErrorAction SilentlyContinue
+          Copy-Item C:/seed/layerprobe2/out/*.dwg dist/v21h8/layers/ -ErrorAction SilentlyContinue
+          python patches/v237/layer_roundtrip.py C:/seed/layerprobe2 dist/v21h8/layers/roundtrip.json
+          exit $LASTEXITCODE
+      - name: Commit the probe evidence
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name instinct-ci
+          git config user.email ci@local
+          git add dist/v21h8/layers
+          git commit -m "layer probe evidence (v237)" 2>&1 | Select-Object -Last 3
+          git pull --rebase --autostash origin main 2>&1 | Select-Object -Last 2
+          git push origin HEAD:main 2>&1 | Select-Object -Last 2
+          exit 0
