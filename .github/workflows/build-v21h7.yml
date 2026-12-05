@@ -1250,6 +1250,28 @@ jobs:
           if (-not (Test-Path dist/v21h7/perf/timing.json)) { throw 'perf: no timing.json written' }
           Get-Content dist/v21h7/perf/timing.json -Raw -Encoding utf8
           exit 0
+      - name: Layer lists for one drawing, exported through the app's own DXF and DWG writers
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $cmd = Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCADCmd.exe | Select-Object -First 1
+          New-Item -ItemType Directory -Force C:/seed/layerprobe | Out-Null
+          Copy-Item patches/v236/layer_export.py C:/layer_export.py -Force
+          $env:LAYER_SRC = (Resolve-Path 'dist/v21h6/dxf216/station-Front.dxf').Path
+          $env:LAYER_WORK = 'C:/seed/layerprobe'
+          $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('C:/layer_export.py',encoding='utf-8').read())" -PassThru -RedirectStandardOutput C:/seed/layerprobe/out.txt -RedirectStandardError C:/seed/layerprobe/err.txt
+          if (-not $pr.WaitForExit(600000)) { $pr.Kill(); throw 'layer export timeout' }
+          Get-Content C:/seed/layerprobe/out.txt -ErrorAction SilentlyContinue | Select-Object -Last 40
+          "--- stderr"
+          Get-Content C:/seed/layerprobe/err.txt -ErrorAction SilentlyContinue | Select-Object -Last 15
+          exit 0
+      - name: Layer comparison, source drawing against our DXF export and our DWG export
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          python -m pip install --quiet --disable-pip-version-check ezdxf==1.4.5
+          python patches/v236/layer_compare.py C:/seed/layerprobe dist/v21h7/layers/layer_lists.json
+          exit 0
       - name: Retain installer as private workflow artifact
         if: always()
         uses: actions/upload-artifact@v4
