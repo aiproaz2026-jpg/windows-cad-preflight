@@ -444,11 +444,11 @@ def export(doc, folder, stem, views=('front', 'top', 'right'), units=4, layers='
         else:
             body = TechDraw.projectToDXF(shape, App.Vector(d[0], d[1], d[2]))
         text = frame(body, units=units)
-        layers = check_layers(text)
+        audit = check_layers(text)
         path = os.path.join(folder, stem + '-' + key + '.dxf')
         with open(path, 'w', encoding='utf-8', newline='') as f:
             f.write(text)
         kinds, ent = count_entities(text)
         made.append({'view': key, 'label': label, 'path': path, 'bytes': len(text.encode('utf-8')),
-                     'entities': ent, 'kinds': kinds, 'layers': layers})
+                     'entities': ent, 'kinds': kinds, 'layers': audit})
     return {'files': made, 'objects': len(objs), 'solids': len(shape.Solids)}
