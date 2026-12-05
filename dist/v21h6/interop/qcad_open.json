@@ -3,15 +3,17 @@
   "input_dwg_bytes": 4265,
   "input_dxf_bytes": 64238,
   "dwg": {
-    "exit": null,
+    "titles_seen": "QCAD Professional Trial First Start | ours.dwg - QCAD Professional Trial",
     "ok": true,
     "exited": false,
-    "title": "QCAD Professional Trial First Start"
+    "title": "ours.dwg - QCAD Professional Trial",
+    "expected": "ours.dwg"
   },
   "dxf": {
-    "exit": null,
-    "ok": true,
+    "titles_seen": "QCAD Professional Trial",
+    "ok": false,
     "exited": false,
-    "title": "QCAD Professional Trial First Start"
+    "title": "QCAD Professional Trial",
+    "expected": "ours.dxf"
   }
 }

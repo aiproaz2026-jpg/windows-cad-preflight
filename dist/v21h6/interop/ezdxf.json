@@ -1,0 +1,16 @@
+{
+  "ezdxf": "1.4.5",
+  "file": "dist/v21h6/dxf216/station-Front.dxf",
+  "dxf_entities": 177,
+  "dxf_layers": [
+    "0",
+    "Defpoints"
+  ],
+  "dxf_audit_errors": 0,
+  "dxf_extents_mm": [
+    -1332.88,
+    -2040.03,
+    106.67,
+    871.22
+  ]
+}
