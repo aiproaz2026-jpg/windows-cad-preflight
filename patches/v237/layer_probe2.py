@@ -39,6 +39,19 @@ try:
     rep['dwg_convert'] = D.convert(front, dwg)
     rep['dwg_read_back'] = D.read_back(dwg, os.path.join(WORK, 'back'))
     rep['dwg_back_dxf'] = rep['dwg_read_back'].get('path')
+    # diagnostics: what the projector hands back for each object and view, before and after relayering
+    import TechDraw
+    rep['diag'] = {}
+    for key, vec in (('front', (0, -1, 0)), ('top', (0, 0, 1)), ('right', (1, 0, 0))):
+        rep['diag'][key] = {}
+        for o in doc.Objects:
+            b = TechDraw.projectToDXF(o.Shape, App.Vector(*vec))
+            ls = b.replace('\r\n', '\n').replace('\r', '\n').split('\n')
+            r = X._relayer(b, 'L_' + o.Label)
+            rl = r.split('\n')
+            rep['diag'][key][o.Label] = {'lines': len(ls), 'ends_blank': ls[-1] == '', 'crlf': '\r' in b,
+                                         'head': ls[:14], 'codes8_in_body': sum(1 for i in range(0, len(ls) - 1, 2) if ls[i].strip() == '8'),
+                                         'layers_after': sorted(set(rl[i + 1] for i in range(0, len(rl) - 1, 2) if rl[i].strip() == '8'))}
     # guard against our own writer's output: strip one LAYER record, then export for real
     real_frame = X.frame
 
