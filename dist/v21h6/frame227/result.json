@@ -1,0 +1,156 @@
+{
+ "done": true,
+ "steps": {
+  "solids": {
+   "ok": true,
+   "count": 2
+  },
+  "structure": {
+   "ok": true,
+   "files": [
+    {
+     "sections": [
+      "HEADER",
+      "TABLES",
+      "BLOCKS",
+      "ENTITIES",
+      "OBJECTS"
+     ],
+     "entities": 7,
+     "acadver": true,
+     "insunits": true,
+     "layers_used": [
+      "sheet_layer"
+     ],
+     "layers_defined": [
+      "0",
+      "sheet_layer"
+     ],
+     "blocks_missing": [],
+     "block_records": [
+      "*Model_Space",
+      "*Paper_Space"
+     ],
+     "handles": 32,
+     "handles_unique": true,
+     "handseed": "14F",
+     "handseed_above_max": true,
+     "spline_degrees_left": [],
+     "sections_ok": true,
+     "ok": true,
+     "view": "front",
+     "bytes": 3721
+    },
+    {
+     "sections": [
+      "HEADER",
+      "TABLES",
+      "BLOCKS",
+      "ENTITIES",
+      "OBJECTS"
+     ],
+     "entities": 5,
+     "acadver": true,
+     "insunits": true,
+     "layers_used": [
+      "sheet_layer"
+     ],
+     "layers_defined": [
+      "0",
+      "sheet_layer"
+     ],
+     "blocks_missing": [],
+     "block_records": [
+      "*Model_Space",
+      "*Paper_Space"
+     ],
+     "handles": 30,
+     "handles_unique": true,
+     "handseed": "14D",
+     "handseed_above_max": true,
+     "spline_degrees_left": [],
+     "sections_ok": true,
+     "ok": true,
+     "view": "top",
+     "bytes": 3115
+    },
+    {
+     "sections": [
+      "HEADER",
+      "TABLES",
+      "BLOCKS",
+      "ENTITIES",
+      "OBJECTS"
+     ],
+     "entities": 8,
+     "acadver": true,
+     "insunits": true,
+     "layers_used": [
+      "sheet_layer"
+     ],
+     "layers_defined": [
+      "0",
+      "sheet_layer"
+     ],
+     "blocks_missing": [],
+     "block_records": [
+      "*Model_Space",
+      "*Paper_Space"
+     ],
+     "handles": 33,
+     "handles_unique": true,
+     "handseed": "150",
+     "handseed_above_max": true,
+     "spline_degrees_left": [],
+     "sections_ok": true,
+     "ok": true,
+     "view": "right",
+     "bytes": 4211
+    }
+   ],
+   "menu": "تصدير رسومات DXF"
+  },
+  "roundtrip": {
+   "ok": true,
+   "views": [
+    {
+     "view": "front",
+     "objects": 7,
+     "reimport_bbox_mm": [
+      100.0,
+      120.0
+     ],
+     "projected_bbox_mm": [
+      100.0,
+      120.0
+     ]
+    },
+    {
+     "view": "top",
+     "objects": 5,
+     "reimport_bbox_mm": [
+      120.0,
+      80.0
+     ],
+     "projected_bbox_mm": [
+      120.0,
+      80.0
+     ]
+    },
+    {
+     "view": "right",
+     "objects": 8,
+     "reimport_bbox_mm": [
+      100.0,
+      80.0
+     ],
+     "projected_bbox_mm": [
+      100.0,
+      80.0
+     ]
+    }
+   ]
+  }
+ },
+ "ok": true
+}

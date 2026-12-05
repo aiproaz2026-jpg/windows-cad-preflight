@@ -1,0 +1,194 @@
+{
+  "done": true,
+  "steps": {
+    "parse": {
+      "ok": true,
+      "files": {
+        "ar.csv": {
+          "points": 6,
+          "q_min_l_s": 0.0,
+          "q_max_l_s": 50.0,
+          "h_max_m": 42.0,
+          "h_at_qmax_m": 17.5,
+          "bep": {
+            "q_l_s": 30.0,
+            "h_m": 32.5,
+            "eta_pct": 74.0
+          },
+          "npshr_range": [
+            1.8,
+            5.1
+          ],
+          "flow_unit": "l/s",
+          "head_unit": "m",
+          "warnings": 0
+        },
+        "en.csv": {
+          "points": 6,
+          "q_min_l_s": 0.0,
+          "q_max_l_s": 50.0,
+          "h_max_m": 42.0,
+          "h_at_qmax_m": 17.5,
+          "bep": {
+            "q_l_s": 30.0,
+            "h_m": 32.49,
+            "eta_pct": 74.0
+          },
+          "npshr_range": [
+            1.8,
+            5.1
+          ],
+          "flow_unit": "m3/h",
+          "head_unit": "ft",
+          "warnings": 0
+        },
+        "ar.xlsx": {
+          "points": 6,
+          "q_min_l_s": 0.0,
+          "q_max_l_s": 50.0,
+          "h_max_m": 42.0,
+          "h_at_qmax_m": 17.5,
+          "bep": {
+            "q_l_s": 30.0,
+            "h_m": 32.5,
+            "eta_pct": 74.0
+          },
+          "npshr_range": [
+            1.8,
+            5.1
+          ],
+          "flow_unit": "l/s",
+          "head_unit": "m",
+          "warnings": 0
+        },
+        "text.pdf": {
+          "points": 6,
+          "q_min_l_s": 0.0,
+          "q_max_l_s": 50.0,
+          "h_max_m": 42.0,
+          "h_at_qmax_m": 17.5,
+          "bep": {
+            "q_l_s": 30.0,
+            "h_m": 32.5,
+            "eta_pct": 74.0
+          },
+          "npshr_range": [
+            1.8,
+            5.1
+          ],
+          "flow_unit": "l/s",
+          "head_unit": "m",
+          "warnings": 2
+        }
+      }
+    },
+    "refuse": {
+      "ok": true,
+      "scanned": {
+        "raised": true,
+        "kind": "ScannedPdf",
+        "arabic": true,
+        "message": "الملف ممسوح ضوئياً ولا يحتوي على نص يمكن قراءته. صوّر الجدول أو اكتبه في ملف CSV أو Excel ثم استورده، أو أدخل نقاط المنح"
+      },
+      "unknown_extension": {
+        "raised": true,
+        "kind": "ValueError",
+        "arabic": true
+      }
+    },
+    "dialog": {
+      "ok": true,
+      "rows": 6,
+      "first_row": [
+        "0.00",
+        "42.00",
+        "0.0",
+        "1.80"
+      ],
+      "last_row": [
+        "50.00",
+        "17.50",
+        "58.0",
+        "5.10"
+      ],
+      "summary": {
+        "points": 6,
+        "q_min_l_s": 0.0,
+        "q_max_l_s": 50.0,
+        "h_max_m": 42.0,
+        "h_at_qmax_m": 17.5,
+        "flow_unit": "l/s",
+        "head_unit": "m",
+        "warnings": [],
+        "bep": {
+          "q_l_s": 30.0,
+          "h_m": 32.5,
+          "eta_pct": 74.0
+        }
+      },
+      "labels": [
+        "عدد النقاط",
+        "أقل تدفق، لتر في الثانية",
+        "أعلى تدفق، لتر في الثانية",
+        "أقصى رفع، متر",
+        "الرفع عند أقصى تدفق، متر",
+        "أفضل نقطة، التدفق باللتر في الثانية",
+        "أفضل نقطة، الرفع بالمتر",
+        "أفضل نقطة، الكفاءة بالمئة"
+      ],
+      "png_bytes": 36415,
+      "font": "Segoe UI"
+    },
+    "command": {
+      "ok": true,
+      "saved": [
+        "منحنى تجريبي.csv",
+        "منحنى تجريبي.json"
+      ],
+      "points_in_json": 6,
+      "csv_lines": 7,
+      "message": "تم حفظ المنحنى\n\nاسم المنحنى\nمنحنى تجريبي\n\nملف البيانات\nC:/seed/pumpimp228/saved\\منحنى تجريبي.json\n\nملف النقاط\nC:/seed/pumpimp228/saved\\منحنى تجريبي.csv",
+      "screens": [
+        {
+          "file": "ar.csv",
+          "rows": 6,
+          "png": "command_screen_0.png"
+        }
+      ],
+      "menu": "استيراد منحنى مضخة من ملف"
+    },
+    "command_scanned": {
+      "ok": true,
+      "message": "الملف ممسوح ضوئياً ولا يحتوي على نص يمكن قراءته. صوّر الجدول أو اكتبه في ملف CSV أو Excel ثم استورده، أو أدخل نقاط المنحنى يدوياً."
+    },
+    "command_cancel": {
+      "ok": true,
+      "messages": 0
+    },
+    "command_no_file": {
+      "ok": true
+    },
+    "v218_kept": {
+      "ok": true,
+      "info": {
+        "module": "DeltaEngineering.pump_commands",
+        "menu": "منحنى المضخة واختيارها",
+        "has_select": true,
+        "import_module": "DeltaEngineering.pump_import_commands"
+      }
+    },
+    "wiring": {
+      "ok": true,
+      "added": [
+        "Delta_Pump_Import",
+        "Delta_Pump_Import"
+      ]
+    },
+    "arabic": {
+      "ok": true,
+      "menu": "استيراد منحنى مضخة من ملف"
+    }
+  },
+  "parse_files": 4,
+  "ok": true
+}
