@@ -95,6 +95,33 @@ function Time-ColdStart {
   $report.workloads['cold_start_gui'] = $s
 }
 
+function Time-OurDxf([string]$label, [string]$dxfPath, [string]$stageDir) {
+  if (-not $cmd) { $report.workloads[$label] = @{ error = 'FreeCADCmd missing' }; return }
+  if (-not (Test-Path $dxfPath)) { $report.workloads[$label] = @{ error = "input missing: $dxfPath" }; return }
+  New-Item -ItemType Directory -Force $stageDir | Out-Null
+  $copy = Join-Path $stageDir 'perf_dxf_open.py'
+  Copy-Item 'patches/v236/perf_dxf_open.py' $copy -Force
+  $times = @(); $objects = @()
+  for ($i = 1; $i -le $Runs; $i++) {
+    Clear-State "before $label run $i"
+    $env:PERF_DXF = (Resolve-Path $dxfPath).Path
+    $env:PERF_OUT = (Join-Path $stageDir "dxf-open-$i.json")
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    $pr = Start-Process $cmd.FullName -ArgumentList "-c","exec(open('$($copy -replace '\\','/')',encoding='utf-8').read())" -PassThru -RedirectStandardOutput "$stageDir/perf-out-$i.txt" -RedirectStandardError "$stageDir/perf-err-$i.txt"
+    if (-not $pr.WaitForExit(600000)) { $pr.Kill() }
+    $ms = [int]$sw.ElapsedMilliseconds
+    $times += $ms
+    $j = if (Test-Path $env:PERF_OUT) { Get-Content $env:PERF_OUT -Raw -Encoding utf8 | ConvertFrom-Json } else { $null }
+    if ($j) { $objects += "$($j.objects) objects in $($j.ms) ms" } else { $objects += 'no json' }
+    "  $label run $i : wall $ms ms ; $($objects[-1])"
+  }
+  $s2 = Stats $times
+  $s2.in_process = $objects
+  $s2.input = $dxfPath
+  $report.workloads[$label] = $s2
+}
+
+Time-OurDxf 'dxf_open_our_64kb_station_front' 'dist/v21h6/dxf216/station-Front.dxf' 'C:/seed/perf/ourdXf'
 Time-ColdStart
 Time-Script 'dxf_open_our_64kb' 'patches/v226/dxf_import_test.py' 'C:/seed/perf/dxf'
 Time-Script 'dwg_open_our_4kb_and_heavy' 'patches/v230/dwg_import_test.py' 'C:/seed/perf/dwg'
