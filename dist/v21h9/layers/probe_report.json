@@ -1,0 +1,461 @@
+{
+  "done": true,
+  "pkg": "C:/DeltaTest/Mod/DeltaEngineering",
+  "dxf_export_file": "C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\dxf_export.py",
+  "dxf_export": {
+    "files": [
+      {
+        "view": "front",
+        "label": "\u0627\u0644\u0623\u0645\u0627\u0645\u064a",
+        "path": "C:/seed/layerprobe3\\out\\probe-front.dxf",
+        "bytes": 4631,
+        "entities": 12,
+        "kinds": {
+          "SECTION": 5,
+          "9": 1,
+          "ENDSEC": 5,
+          "TABLE": 9,
+          "VPORT": 1,
+          "10": 5,
+          "72": 1,
+          "76": 1,
+          "77": 1,
+          "78": 1,
+          "0": 15,
+          "ENDTAB": 9,
+          "LTYPE": 3,
+          "3": 3,
+          "40": 4,
+          "LAYER": 4,
+          "70": 1,
+          "62": 4,
+          "STYLE": 1,
+          "42": 1,
+          "APPID": 1,
+          "DIMSTYLE": 1,
+          "BLOCK_RECORD": 2,
+          "BLOCK": 2,
+          "100": 5,
+          "ENDBLK": 2,
+          "LINE": 10,
+          "20": 8,
+          "30": 3,
+          "11": 10,
+          "31": 1,
+          "21": 2,
+          "LWPOLYLINE": 2,
+          "DICTIONARY": 2,
+          "EOF": 1
+        },
+        "layers": {
+          "declared": [
+            "0",
+            "Box",
+            "Cylinder",
+            "Plate"
+          ],
+          "entities_per_layer": {
+            "Box": 4,
+            "Cylinder": 4,
+            "Plate": 4
+          },
+          "entities": 12,
+          "undeclared": []
+        }
+      },
+      {
+        "view": "top",
+        "label": "\u0627\u0644\u0639\u0644\u0648\u064a",
+        "path": "C:/seed/layerprobe3\\out\\probe-top.dxf",
+        "bytes": 3604,
+        "entities": 9,
+        "kinds": {
+          "SECTION": 5,
+          "9": 1,
+          "ENDSEC": 5,
+          "TABLE": 9,
+          "VPORT": 1,
+          "10": 3,
+          "72": 1,
+          "76": 1,
+          "77": 1,
+          "78": 1,
+          "0": 13,
+          "ENDTAB": 9,
+          "LTYPE": 3,
+          "3": 3,
+          "40": 5,
+          "LAYER": 4,
+          "70": 1,
+          "62": 4,
+          "STYLE": 1,
+          "42": 1,
+          "APPID": 1,
+          "DIMSTYLE": 1,
+          "BLOCK_RECORD": 2,
+          "BLOCK": 2,
+          "100": 5,
+          "ENDBLK": 2,
+          "LINE": 8,
+          "20": 3,
+          "30": 3,
+          "11": 8,
+          "21": 1,
+          "31": 1,
+          "CIRCLE": 1,
+          "DICTIONARY": 2,
+          "EOF": 1
+        },
+        "layers": {
+          "declared": [
+            "0",
+            "Box",
+            "Cylinder",
+            "Plate"
+          ],
+          "entities_per_layer": {
+            "Box": 4,
+            "Cylinder": 1,
+            "Plate": 4
+          },
+          "entities": 9,
+          "undeclared": []
+        }
+      },
+      {
+        "view": "right",
+        "label": "\u0627\u0644\u062c\u0627\u0646\u0628\u064a",
+        "path": "C:/seed/layerprobe3\\out\\probe-right.dxf",
+        "bytes": 5551,
+        "entities": 14,
+        "kinds": {
+          "SECTION": 5,
+          "9": 1,
+          "ENDSEC": 5,
+          "TABLE": 9,
+          "VPORT": 1,
+          "10": 7,
+          "72": 1,
+          "76": 1,
+          "77": 1,
+          "78": 1,
+          "0": 15,
+          "ENDTAB": 9,
+          "LTYPE": 3,
+          "3": 3,
+          "40": 4,
+          "LAYER": 4,
+          "70": 1,
+          "62": 4,
+          "STYLE": 1,
+          "42": 1,
+          "APPID": 1,
+          "DIMSTYLE": 1,
+          "BLOCK_RECORD": 2,
+          "BLOCK": 2,
+          "100": 5,
+          "ENDBLK": 2,
+          "LINE": 10,
+          "20": 8,
+          "30": 3,
+          "11": 10,
+          "31": 1,
+          "21": 2,
+          "LWPOLYLINE": 4,
+          "DICTIONARY": 2,
+          "EOF": 1
+        },
+        "layers": {
+          "declared": [
+            "0",
+            "Box",
+            "Cylinder",
+            "Plate"
+          ],
+          "entities_per_layer": {
+            "Box": 4,
+            "Cylinder": 6,
+            "Plate": 4
+          },
+          "entities": 14,
+          "undeclared": []
+        }
+      }
+    ],
+    "objects": 3,
+    "solids": 3
+  },
+  "dxf_paths": [
+    "C:/seed/layerprobe3\\out\\probe-front.dxf",
+    "C:/seed/layerprobe3\\out\\probe-top.dxf",
+    "C:/seed/layerprobe3\\out\\probe-right.dxf"
+  ],
+  "expected_layers": [
+    "Box",
+    "Cylinder",
+    "Plate"
+  ],
+  "front_dxf": "C:/seed/layerprobe3\\out\\probe-front.dxf",
+  "dwg_available": true,
+  "dwg_convert": {
+    "path": "C:/seed/layerprobe3\\out\\probe-front.dwg",
+    "bytes": 4393,
+    "version": "r2004",
+    "warnings": [],
+    "lines": [
+      "Reading DXF file C:/seed/layerprobe3\\out\\probe-front.dxf",
+      "Writing DWG file C:/seed/layerprobe3\\out\\probe-front.dwg as r2004"
+    ],
+    "exit": 0
+  },
+  "dwg_read_back": {
+    "ok": true,
+    "entities": 12,
+    "path": "C:/seed/layerprobe3\\back\\probe-front_back.dxf",
+    "bytes": 13246,
+    "exit": 0,
+    "lines": [
+      "Reading DWG file C:/seed/layerprobe3\\out\\probe-front.dwg",
+      "Writing DXF file C:/seed/layerprobe3\\back\\probe-front_back.dxf",
+      "ERROR: Invalid max class number 499"
+    ]
+  },
+  "dwg_back_dxf": "C:/seed/layerprobe3\\back\\probe-front_back.dxf",
+  "diag": {
+    "front": {
+      "Box": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "0",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Box"
+        ]
+      },
+      "Cylinder": {
+        "lines": 325,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "52",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Cylinder"
+        ]
+      },
+      "Plate": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "-20",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Plate"
+        ]
+      }
+    },
+    "top": {
+      "Box": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "0",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Box"
+        ]
+      },
+      "Cylinder": {
+        "lines": 17,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "CIRCLE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbCircle",
+          "10",
+          "60",
+          "20",
+          "10",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 1,
+        "layers_after": [
+          "L_Cylinder"
+        ]
+      },
+      "Plate": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "-20",
+          "20",
+          "40",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Plate"
+        ]
+      }
+    },
+    "right": {
+      "Box": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "0",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Box"
+        ]
+      },
+      "Cylinder": {
+        "lines": 609,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "-18",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 6,
+        "layers_after": [
+          "L_Cylinder"
+        ]
+      },
+      "Plate": {
+        "lines": 81,
+        "ends_blank": true,
+        "crlf": false,
+        "head": [
+          "0",
+          "LINE",
+          "8",
+          "sheet_layer",
+          "100",
+          "AcDbEntity",
+          "100",
+          "AcDbLine",
+          "10",
+          "0",
+          "20",
+          "-40",
+          "30",
+          "0"
+        ],
+        "codes8_in_body": 4,
+        "layers_after": [
+          "L_Plate"
+        ]
+      }
+    }
+  },
+  "stripped_layer": "Cylinder",
+  "guard_on_real_export": "raised",
+  "guard_message": "layers used by entities but not declared in the LAYER table: Cylinder",
+  "stripped_files_written": []
+}

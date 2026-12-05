@@ -1,0 +1,109 @@
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									
+--- DXF DRAFT POST-PROCESSING ---
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									--- Draft post-processing finished. ---
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									
+--- DXF import summary ---
+Import of file: 'C:\Users\RUNNER~1\AppData\Local\Temp\dwg_import__120htkb\converted.dxf'
+
+DXF version: AC1015
+File encoding: cp1252
+File units: Millimeters (from $INSUNITS)
+Manual scaling factor: 1.000000
+Final scaling: 1 DXF unit = 1.0000 mm
+
+Performance:
+  - C++ import time: 0.2524 seconds
+  - Total import time: 0.2583 seconds
+
+Import settings:
+  - Import hidden blocks: No
+  - Import layout objects: No
+  - Import points: Yes
+  - Import texts and dimensions: No
+  - Join geometry: No
+  - Manual scaling factor: 1.000000
+  - Use colors from the DXF file: Yes
+  - Use layers: Yes
+
+Entity counts:
+  - BLOCK: 1
+  - CIRCLE: 1
+  - INSERT: 2
+  - LINE: 2
+  - LWPOLYLINE: 1
+  - MTEXT: 1
+  - SPLINE: 1
+----------------------------
+  Total entities read: 9
+FreeCAD objects created: 8
+
+System Blocks:
+  - Other System Blocks: 2
+
+Unsupported features:
+  (none)
+--- End of summary ---
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									
+--- DXF DRAFT POST-PROCESSING ---
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									--- Draft post-processing finished. ---
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									
+--- DXF import summary ---
+Import of file: 'C:\Users\RUNNER~1\AppData\Local\Temp\dwg_import_ejvzl0kd\converted.dxf'
+
+DXF version: AC1015
+File encoding: cp1252
+File units: Millimeters (from $INSUNITS)
+Manual scaling factor: 1.000000
+Final scaling: 1 DXF unit = 1.0000 mm
+
+Performance:
+  - C++ import time: 0.1972 seconds
+  - Total import time: 0.1992 seconds
+
+Import settings:
+  - Import hidden blocks: No
+  - Import layout objects: No
+  - Import points: Yes
+  - Import texts and dimensions: No
+  - Join geometry: No
+  - Manual scaling factor: 1.000000
+  - Use colors from the DXF file: Yes
+  - Use layers: Yes
+
+Entity counts:
+  - ATTDEF: 2 (*)
+  - ATTRIB: 6 (*)
+  - BLOCK: 4
+  - CIRCLE: 1
+  - ENTITIES_IN_PAPERSPACE: 1
+  - INSERT: 3
+  - LWPOLYLINE: 2
+  - SEQEND: 3 (*)
+  - SOLID: 1 (*)
+  - VIEWPORT: 1 (*)
+----------------------------
+  Total entities read: 24
+FreeCAD objects created: 10
+
+System Blocks:
+  - Other System Blocks: 2
+
+(*) Entity type not supported by importer.
+
+Unsupported features:
+  - Entity type 'ATTDEF': 2 time(s) at line 4626 (handle 8E), line 4666 (handle 8F)
+  - Entity type 'ATTRIB': 6 time(s). Examples: line 4746 (handle 92), line 4782 (handle 93), line 4850 (handle 96), line 4886 (handle 97), line 4954 (handle 9A), ...
+  - Entity type 'SEQEND': 3 time(s) at line 4818 (handle 91), line 4922 (handle 95), line 5026 (handle 99)
+  - Entity type 'SOLID': 1 time(s) at li{"done": true, "ok": true, "error": ""}
+ne 4462 (handle 7B)
+  - Entity type 'VIEWPORT': 1 time(s) at line 5036 (handle 9C)
+--- End of summary ---
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									

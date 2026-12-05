@@ -1,0 +1,49 @@
+{
+  "started": "2026-12-05T22:27:39",
+  "runs_per_workload": 3,
+  "cleared": [
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-222739-0 (before dxf_open_our_64kb_station_front run 1)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-222739-1 (before dxf_open_our_64kb_station_front run 2)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-222739-2 (before dxf_open_our_64kb_station_front run 3)"
+  ],
+  "workloads": {
+    "dxf_open_our_64kb_station_front": {
+      "ms": [
+        1520,
+        1420,
+        1417
+      ],
+      "min_ms": 1417,
+      "median_ms": 1420,
+      "max_ms": 1520,
+      "spread_ms": 103,
+      "in_process": [
+        "173 objects in 742 ms",
+        "173 objects in 686 ms",
+        "173 objects in 683 ms"
+      ],
+      "input": "dist/v21h6/dxf216/station-Front.dxf"
+    },
+    "cold_start_gui": {
+      "status": "unavailable",
+      "reason": "the only signal tried was the first non-empty main window title, which cannot be told from a splash window; no other readiness signal was tested; no number is claimed"
+    },
+    "gate_script_timings": {
+      "status": "not taken",
+      "reason": "completion of each run was not verified"
+    }
+  },
+  "hardware": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cores": 2,
+    "threads": 4,
+    "ram_gb": 16.0,
+    "os": "Microsoft Windows Server 2022 Datacenter 10.0.20348",
+    "gpu": "Microsoft Hyper-V Video",
+    "gpu_driver": "10.0.20348.1",
+    "note": "Windows Server 2022 CI runner with Mesa llvmpipe software OpenGL, not real hardware"
+  },
+  "freecadcmd": "C:\\DeltaTest\\bin\\freecadcmd.exe",
+  "freecad_gui": "C:\\DeltaTest\\bin\\freecad.exe",
+  "finished": "2026-12-05T22:27:51"
+}
