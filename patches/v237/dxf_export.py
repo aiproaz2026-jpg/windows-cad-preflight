@@ -330,6 +330,24 @@ def count_entities(text):
     return kinds, sum(v for k, v in kinds.items() if k in ENTITY_KINDS)
 
 
+def _layer_name(label, index):
+    """A DXF-safe layer name from an object label: letters, digits and underscore only."""
+    keep = ''.join(ch if (ch.isalnum() and ord(ch) < 128) or ch == '_' else '_' for ch in str(label))
+    keep = keep.strip('_') or ('PART_%d' % (index + 1))
+    return keep[:60]
+
+
+def _relayer(body, layer):
+    """Put every entity record of a projector body on one named layer (code 8)."""
+    lines = body.replace('\r\n', '\n').replace('\r', '\n').split('\n')
+    if lines and lines[-1] == '':
+        lines.pop()
+    for i in range(0, len(lines) - 1, 2):
+        if lines[i].strip() == '8':
+            lines[i + 1] = layer
+    return '\n'.join(lines) + '\n'
+
+
 def layer_audit(text):
     """Read a DXF text with no outside library: which layers the LAYER table declares, how many
     entities sit on each layer, and which layers entities use without declaring them."""
@@ -392,8 +410,12 @@ def check_layers(text):
     return a
 
 
-def export(doc, folder, stem, views=('front', 'top', 'right'), units=4):
-    """Write one DXF per requested view into folder. Returns what was written."""
+def export(doc, folder, stem, views=('front', 'top', 'right'), units=4, layers='single'):
+    """Write one DXF per requested view into folder. Returns what was written.
+
+    layers: 'single' keeps the projector's one layer; 'by_object' projects each solid on its own
+    and puts it on a layer named after the object.
+    """
     import FreeCAD as App
     import Part
     import TechDraw
@@ -409,7 +431,18 @@ def export(doc, folder, stem, views=('front', 'top', 'right'), units=4):
     for key, label, d in VIEWS:
         if key not in views:
             continue
-        body = TechDraw.projectToDXF(shape, App.Vector(d[0], d[1], d[2]))
+        if layers == 'by_object':
+            parts = []
+            used = set()
+            for n, o in enumerate(objs):
+                name = _layer_name(getattr(o, 'Label', None) or getattr(o, 'Name', ''), n)
+                while name in used:
+                    name += '_%d' % (n + 1)
+                used.add(name)
+                parts.append(_relayer(TechDraw.projectToDXF(o.Shape, App.Vector(d[0], d[1], d[2])), name))
+            body = ''.join(parts)
+        else:
+            body = TechDraw.projectToDXF(shape, App.Vector(d[0], d[1], d[2]))
         text = frame(body, units=units)
         layers = check_layers(text)
         path = os.path.join(folder, stem + '-' + key + '.dxf')
