@@ -1,0 +1,17 @@
+{
+  "exe_found": "qcad.exe",
+  "input_dwg_bytes": 4265,
+  "input_dxf_bytes": 64238,
+  "dwg": {
+    "exit": null,
+    "ok": true,
+    "exited": false,
+    "title": "QCAD Professional Trial First Start"
+  },
+  "dxf": {
+    "exit": null,
+    "ok": true,
+    "exited": false,
+    "title": "QCAD Professional Trial First Start"
+  }
+}
