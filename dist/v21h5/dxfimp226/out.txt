@@ -1,0 +1,99 @@
+{"ok": true, "steps": ["r12", "r2000", "module"]}
+Recompute......
+						(6 %)							(12 %)							(18 %)							(25 %)							(31 %)							(37 %)							(43 %)							(50 %)							(56 %)							(62 %)							(68 %)							(75 %)							(81 %)							(87 %)							(93 %)							(100 %)									
+--- DXF DRAFT POST-PROCESSING ---
+Recompute......
+						(6 %)							(12 %)							(18 %)							(25 %)							(31 %)							(37 %)							(43 %)							(50 %)							(56 %)							(62 %)							(68 %)							(75 %)							(81 %)							(87 %)							(93 %)							(100 %)									--- Draft post-processing finished. ---
+Recompute......
+						(6 %)							(12 %)							(18 %)							(25 %)							(31 %)							(37 %)							(43 %)							(50 %)							(56 %)							(62 %)							(68 %)							(75 %)							(81 %)							(87 %)							(93 %)							(100 %)									
+--- DXF import summary ---
+Import of file: 'C:/seed/dxfimp226/foreign_r12.dxf'
+
+DXF version: AC1009
+File encoding: cp1252
+File units: Unspecified (Defaulting to 1:1)
+Manual scaling factor: 1.000000
+Final scaling: 1 DXF unit = 1.0000 mm
+
+Performance:
+  - C++ import time: 0.1859 seconds
+  - Total import time: 0.1904 seconds
+
+Import settings:
+  - Import hidden blocks: No
+  - Import layout objects: No
+  - Import points: Yes
+  - Import texts and dimensions: No
+  - Join geometry: No
+  - Manual scaling factor: 1.000000
+  - Use colors from the DXF file: Yes
+  - Use layers: Yes
+
+Entity counts:
+  - ARC: 1
+  - BLOCK: 2
+  - CIRCLE: 1
+  - LINE: 4
+  - POLYLINE: 1
+  - TEXT: 1
+----------------------------
+  Total entities read: 10
+FreeCAD objects created: 9
+
+System Blocks:
+  (None found or imported)
+
+Unsupported features:
+  (none)
+--- End of summary ---
+Recompute......
+						(6 %)							(12 %)							(18 %)							(25 %)							(31 %)							(37 %)							(43 %)							(50 %)							(56 %)							(62 %)							(68 %)							(75 %)							(81 %)							(87 %)							(93 %)							(100 %)									Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									
+--- DXF DRAFT POST-PROCESSING ---
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									--- Draft post-processing finished. ---
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									
+--- DXF import summary ---
+Import of file: 'C:/seed/dxfimp226/foreign_r2000.dxf'
+
+DXF version: AC1015
+File encoding: cp1252
+File units: Millimeters (from $INSUNITS)
+Manual scaling factor: 1.000000
+Final scaling: 1 DXF unit = 1.0000 mm
+
+Performance:
+  - C++ import time: 0.0741 seconds
+  - Total import time: 0.0756 seconds
+
+Import settings:
+  - Import hidden blocks: No
+  - Import layout objects: No
+  - Import points: Yes
+  - Import texts and dimensions: No
+  - Join geometry: No
+  - Manual scaling factor: 1.000000
+  - Use colors from the DXF file: Yes
+  - Use layers: Yes
+
+Entity counts:
+  - BLOCK: 1
+  - CIRCLE: 1
+  - INSERT: 2
+  - LINE: 2
+  - LWPOLYLINE: 1
+  - MTEXT: 1
+  - SPLINE: 1
+----------------------------
+  Total entities read: 9
+FreeCAD objects created: 8
+
+System Blocks:
+  - Other System Blocks: 2
+
+Unsupported features:
+  (none)
+--- End of summary ---
+Recompute......
+						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									
