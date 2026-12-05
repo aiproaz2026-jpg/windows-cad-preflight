@@ -18,26 +18,44 @@ jobs:
           $o = Get-CimInstance Win32_OperatingSystem
           "OS: $($o.Caption) $($o.Version)"
           exit 0
-      - name: Install ODA File Converter and convert our DXF both ways
+      - name: Install ODA File Converter (winget first, then the direct msi)
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force C:/oda,C:/interop/in,C:/interop/out,C:/interop/out2 | Out-Null
-          $msi = 'C:/oda/ODAFileConverter.msi'
-          $url = 'https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_vc16_amd64dll_27.10.msi'
+          New-Item -ItemType Directory -Force C:/oda | Out-Null
+          $installed = $false
+          "--- trying winget"
           try {
-            Invoke-WebRequest -Uri $url -OutFile $msi -MaximumRedirection 10 -TimeoutSec 240 -UserAgent 'Mozilla/5.0'
-          } catch {
-            "download failed: $($_.Exception.Message)"
-          }
-          if (-not (Test-Path $msi)) { throw 'ODA: no installer downloaded' }
-          $len = (Get-Item $msi).Length
-          "ODA installer bytes: $len"
-          if ($len -lt 20000000) { throw "ODA: installer too small ($len bytes), the guest link probably returned a page" }
-          $p = Start-Process msiexec.exe -ArgumentList '/i',"`"$msi`"",'/qn','/norestart' -Wait -PassThru
-          "msiexec exit: $($p.ExitCode)"
+            & winget install --id ODA.ODAFileConverter -e --silent --accept-package-agreements --accept-source-agreements --disable-interactivity 2>&1 | Select-Object -Last 15
+            "winget exit: $LASTEXITCODE"
+          } catch { "winget threw: $($_.Exception.Message)" }
           $exe = Get-ChildItem 'C:/Program Files/ODA' -Recurse -Filter ODAFileConverter.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $exe) { throw 'ODA: ODAFileConverter.exe not found after install' }
-          "ODA converter: $($exe.FullName)  version $($exe.VersionInfo.FileVersion)  bytes $($exe.Length)"
+          if ($exe) { $installed = $true; "ODA installed by winget: $($exe.FullName)" }
+          if (-not $installed) {
+            "--- trying the direct msi"
+            $msi = 'C:/oda/ODAFileConverter.msi'
+            $url = 'https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_vc16_amd64dll_27.10.msi'
+            & curl.exe -L --max-time 300 -A 'Mozilla/5.0' -o $msi $url
+            "curl exit: $LASTEXITCODE"
+            if (Test-Path $msi) {
+              $len = (Get-Item $msi).Length
+              $head = -join ([System.IO.File]::ReadAllBytes($msi)[0..7] | ForEach-Object { $_.ToString('X2') })
+              "msi bytes: $len  header: $head  (a real msi starts D0CF11E0A1B11AE1)"
+              if ($head -ne 'D0CF11E0A1B11AE1') { throw 'ODA: the download is not an msi package' }
+              $p = Start-Process msiexec.exe -ArgumentList '/i',"`"$msi`"",'/qn','/norestart' -Wait -PassThru
+              "msiexec exit: $($p.ExitCode)"
+              $exe = Get-ChildItem 'C:/Program Files/ODA' -Recurse -Filter ODAFileConverter.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+              if ($exe) { $installed = $true; "ODA installed by msi: $($exe.FullName)" }
+            }
+          }
+          if (-not $installed) { throw 'ODA: could not be installed either way' }
+          "ODA version: $($exe.VersionInfo.FileVersion)  bytes: $($exe.Length)"
+          exit 0
+      - name: Convert our DXF to DWG and back with ODA
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/interop/in,C:/interop/out,C:/interop/out2 | Out-Null
+          $exe = Get-ChildItem 'C:/Program Files/ODA' -Recurse -Filter ODAFileConverter.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'ODA: converter missing' }
           Copy-Item patches/v226/foreign_r2000.dxf C:/interop/in/sample.dxf -Force
           & $exe.FullName 'C:\interop\in' 'C:\interop\out' 'ACAD2018' 'DWG' '0' '1' '*.dxf'
           "ODA dxf to dwg exit: $LASTEXITCODE"
