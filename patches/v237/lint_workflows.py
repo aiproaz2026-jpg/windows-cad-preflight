@@ -34,13 +34,10 @@ for path in args:
             label = '%s [%s step %d] %s' % (path, jname, i, st.get('name', ''))
             body = st['run']
             if shell == 'bash':
-                with tempfile.NamedTemporaryFile('w', suffix='.sh', delete=False, encoding='utf-8', newline='\n') as f:
-                    f.write(body)
-                r = subprocess.run(['bash', '-n', f.name], capture_output=True, text=True)
-                os.unlink(f.name)
+                r = subprocess.run(['bash', '-n'], input=body.replace('\r\n', '\n'), capture_output=True, text=True)
                 checked += 1
                 if r.returncode:
-                    bad.append(label + ' bash: ' + r.stderr.strip()[:300])
+                    bad.append(label + ' bash (exit %d): ' % r.returncode + (r.stderr + r.stdout).strip()[:300])
             elif shell in ('pwsh', 'powershell'):
                 if not have_pwsh:
                     unchecked.append(label)
