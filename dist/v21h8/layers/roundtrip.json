@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "probe_ran_to_completion": {
+      "ok": true,
+      "detail": ""
+    },
+    "guard_fires_on_undeclared_layer": {
+      "ok": true,
+      "detail": ""
+    },
+    "dxf_layers_declared:probe-front.dxf": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "dxf_layers_declared:probe-top.dxf": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "dxf_layers_declared:probe-right.dxf": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "dwg_written": {
+      "ok": true,
+      "detail": ""
+    },
+    "dwg_layers_declared": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "dwg_entity_count_equals_dxf": {
+      "ok": true,
+      "detail": "8 vs 8"
+    },
+    "dwg_per_layer_counts_equal_dxf": {
+      "ok": true,
+      "detail": "{'sheet_layer': 8} vs {'sheet_layer': 8}"
+    }
+  },
+  "files": {
+    "probe-front.dxf": {
+      "declared": [
+        "0",
+        "sheet_layer"
+      ],
+      "entities_per_layer": {
+        "sheet_layer": 8
+      },
+      "entities": 8,
+      "undeclared": []
+    },
+    "probe-top.dxf": {
+      "declared": [
+        "0",
+        "sheet_layer"
+      ],
+      "entities_per_layer": {
+        "sheet_layer": 5
+      },
+      "entities": 5,
+      "undeclared": []
+    },
+    "probe-right.dxf": {
+      "declared": [
+        "0",
+        "sheet_layer"
+      ],
+      "entities_per_layer": {
+        "sheet_layer": 12
+      },
+      "entities": 12,
+      "undeclared": []
+    },
+    "dwg_read_back": {
+      "declared": [
+        "0",
+        "sheet_layer"
+      ],
+      "entities_per_layer": {
+        "sheet_layer": 8
+      },
+      "entities": 8,
+      "undeclared": []
+    }
+  }
+}

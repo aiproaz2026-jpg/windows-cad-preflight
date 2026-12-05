@@ -1,0 +1,5 @@
+{
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cores": 2,
+  "threads": 4
+}

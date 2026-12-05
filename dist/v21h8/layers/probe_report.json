@@ -1,0 +1,205 @@
+{
+  "done": true,
+  "dxf_export": {
+    "files": [
+      {
+        "view": "front",
+        "label": "\u0627\u0644\u0623\u0645\u0627\u0645\u064a",
+        "path": "C:/seed/layerprobe2\\out\\probe-front.dxf",
+        "bytes": 4144,
+        "entities": 8,
+        "kinds": {
+          "SECTION": 5,
+          "9": 1,
+          "ENDSEC": 5,
+          "TABLE": 9,
+          "VPORT": 1,
+          "10": 5,
+          "72": 1,
+          "76": 1,
+          "77": 1,
+          "78": 1,
+          "0": 11,
+          "ENDTAB": 9,
+          "LTYPE": 3,
+          "3": 3,
+          "40": 4,
+          "LAYER": 2,
+          "70": 1,
+          "62": 2,
+          "STYLE": 1,
+          "42": 1,
+          "APPID": 1,
+          "DIMSTYLE": 1,
+          "BLOCK_RECORD": 2,
+          "BLOCK": 2,
+          "100": 5,
+          "ENDBLK": 2,
+          "LINE": 6,
+          "20": 5,
+          "11": 6,
+          "30": 3,
+          "31": 1,
+          "21": 1,
+          "LWPOLYLINE": 2,
+          "DICTIONARY": 2,
+          "EOF": 1
+        },
+        "layers": {
+          "declared": [
+            "0",
+            "sheet_layer"
+          ],
+          "entities_per_layer": {
+            "sheet_layer": 8
+          },
+          "entities": 8,
+          "undeclared": []
+        }
+      },
+      {
+        "view": "top",
+        "label": "\u0627\u0644\u0639\u0644\u0648\u064a",
+        "path": "C:/seed/layerprobe2\\out\\probe-top.dxf",
+        "bytes": 3109,
+        "entities": 5,
+        "kinds": {
+          "SECTION": 5,
+          "9": 1,
+          "ENDSEC": 5,
+          "TABLE": 9,
+          "VPORT": 1,
+          "10": 3,
+          "72": 1,
+          "76": 1,
+          "77": 1,
+          "78": 1,
+          "0": 9,
+          "ENDTAB": 9,
+          "LTYPE": 3,
+          "3": 3,
+          "40": 5,
+          "LAYER": 2,
+          "70": 1,
+          "62": 2,
+          "STYLE": 1,
+          "42": 1,
+          "APPID": 1,
+          "DIMSTYLE": 1,
+          "BLOCK_RECORD": 2,
+          "BLOCK": 2,
+          "100": 5,
+          "ENDBLK": 2,
+          "LINE": 4,
+          "20": 3,
+          "30": 3,
+          "11": 4,
+          "21": 1,
+          "31": 1,
+          "CIRCLE": 1,
+          "DICTIONARY": 2,
+          "EOF": 1
+        },
+        "layers": {
+          "declared": [
+            "0",
+            "sheet_layer"
+          ],
+          "entities_per_layer": {
+            "sheet_layer": 5
+          },
+          "entities": 5,
+          "undeclared": []
+        }
+      },
+      {
+        "view": "right",
+        "label": "\u0627\u0644\u062c\u0627\u0646\u0628\u064a",
+        "path": "C:/seed/layerprobe2\\out\\probe-right.dxf",
+        "bytes": 5256,
+        "entities": 12,
+        "kinds": {
+          "SECTION": 5,
+          "9": 1,
+          "ENDSEC": 5,
+          "TABLE": 9,
+          "VPORT": 1,
+          "10": 7,
+          "72": 1,
+          "76": 1,
+          "77": 1,
+          "78": 1,
+          "0": 13,
+          "ENDTAB": 9,
+          "LTYPE": 3,
+          "3": 3,
+          "40": 4,
+          "LAYER": 2,
+          "70": 1,
+          "62": 2,
+          "STYLE": 1,
+          "42": 1,
+          "APPID": 1,
+          "DIMSTYLE": 1,
+          "BLOCK_RECORD": 2,
+          "BLOCK": 2,
+          "100": 5,
+          "ENDBLK": 2,
+          "LINE": 8,
+          "20": 6,
+          "11": 8,
+          "30": 3,
+          "31": 1,
+          "21": 2,
+          "LWPOLYLINE": 4,
+          "DICTIONARY": 2,
+          "EOF": 1
+        },
+        "layers": {
+          "declared": [
+            "0",
+            "sheet_layer"
+          ],
+          "entities_per_layer": {
+            "sheet_layer": 12
+          },
+          "entities": 12,
+          "undeclared": []
+        }
+      }
+    ],
+    "objects": 2,
+    "solids": 2
+  },
+  "dxf_paths": [
+    "C:/seed/layerprobe2\\out\\probe-front.dxf",
+    "C:/seed/layerprobe2\\out\\probe-top.dxf",
+    "C:/seed/layerprobe2\\out\\probe-right.dxf"
+  ],
+  "dwg_available": true,
+  "dwg_convert": {
+    "path": "C:/seed/layerprobe2\\out\\probe-front.dwg",
+    "bytes": 4265,
+    "version": "r2004",
+    "warnings": [],
+    "lines": [
+      "Reading DXF file C:/seed/layerprobe2\\out\\probe-front.dxf",
+      "Writing DWG file C:/seed/layerprobe2\\out\\probe-front.dwg as r2004"
+    ],
+    "exit": 0
+  },
+  "dwg_read_back": {
+    "ok": true,
+    "entities": 8,
+    "path": "C:/seed/layerprobe2\\back\\probe-front_back.dxf",
+    "bytes": 12409,
+    "exit": 0,
+    "lines": [
+      "Reading DWG file C:/seed/layerprobe2\\out\\probe-front.dwg",
+      "Writing DXF file C:/seed/layerprobe2\\back\\probe-front_back.dxf",
+      "ERROR: Invalid max class number 499"
+    ]
+  },
+  "dwg_back_dxf": "C:/seed/layerprobe2\\back\\probe-front_back.dxf",
+  "guard_fires": true
+}
