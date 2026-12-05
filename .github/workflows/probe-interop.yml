@@ -99,7 +99,9 @@ jobs:
               if ($pr.HasExited) { break }
               $t = $pr.MainWindowTitle
               if ($t) { $titles += $t }
-              if ($t -and $t -match 'First Start') {
+              # any dialog in the way, not only the first start one: the trial notice
+              # comes up on later launches and swallows the drawing that was passed in.
+              if ($t -and -not $t.Contains($leaf)) {
                 [Microsoft.VisualBasic.Interaction]::AppActivate($pr.Id) | Out-Null
                 Start-Sleep 1
                 [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
