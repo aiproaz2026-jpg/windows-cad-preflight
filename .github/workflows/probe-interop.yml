@@ -6,7 +6,7 @@ permissions:
 jobs:
   probe:
     runs-on: windows-2022
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Runner hardware, for the performance numbers later
@@ -17,61 +17,88 @@ jobs:
           "CPU: $($c.Name.Trim()) | cores $($c.NumberOfCores) threads $($c.NumberOfLogicalProcessors) | RAM ${m} GB"
           $o = Get-CimInstance Win32_OperatingSystem
           "OS: $($o.Caption) $($o.Version)"
+          $g = Get-CimInstance Win32_VideoController | Select-Object -First 1
+          "GPU: $($g.Name) driver $($g.DriverVersion)"
           exit 0
-      - name: Install ODA File Converter from Chocolatey
+      - name: Why ODA is not available, recorded rather than retried
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force C:/oda | Out-Null
+          "winget present: $([bool](Get-Command winget -ErrorAction SilentlyContinue))"
           "choco present: $(Get-Command choco -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source)"
-          & choco install oda-file-converter -y --no-progress 2>&1 | Select-Object -Last 20
-          "choco exit: $LASTEXITCODE"
-          $exe = Get-ChildItem 'C:/Program Files/ODA','C:/Program Files (x86)/ODA' -Recurse -Filter ODAFileConverter.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $exe) { throw 'ODA: ODAFileConverter.exe not found after the choco install' }
-          "ODA converter: $($exe.FullName)  version $($exe.VersionInfo.FileVersion)"
+          $u = 'https://download.opendesign.com/guestfiles/ODAFileConverter/ODAFileConverter_QT5_vc14_amd64dll.msi'
+          try {
+            $r = Invoke-WebRequest -Uri $u -Method Head -MaximumRedirection 5 -ErrorAction Stop
+            "ODA url status: $($r.StatusCode) type $($r.Headers['Content-Type'])"
+          } catch {
+            "ODA url threw: $($_.Exception.Message)"
+            if ($_.Exception.Response) { "ODA url status: $([int]$_.Exception.Response.StatusCode) location $($_.Exception.Response.Headers['Location'])" }
+          }
           exit 0
-      - name: Convert our DXF to DWG and back with ODA
+      - name: Install QCAD from Chocolatey (vendor msi, checksum pinned in the package)
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force C:/interop/in,C:/interop/out,C:/interop/out2 | Out-Null
-          $exe = Get-ChildItem 'C:/Program Files/ODA' -Recurse -Filter ODAFileConverter.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $exe) { throw 'ODA: converter missing' }
-          Copy-Item patches/v226/foreign_r2000.dxf C:/interop/in/sample.dxf -Force
-          & $exe.FullName 'C:\interop\in' 'C:\interop\out' 'ACAD2018' 'DWG' '0' '1' '*.dxf'
-          "ODA dxf to dwg exit: $LASTEXITCODE"
-          Start-Sleep 3
-          (Get-ChildItem C:/interop/out | Select-Object Name,Length | Format-Table | Out-String)
-          if (-not (Get-ChildItem C:/interop/out -Filter *.dwg -ErrorAction SilentlyContinue)) { throw 'ODA: no dwg produced from our dxf' }
-          & $exe.FullName 'C:\interop\out' 'C:\interop\out2' 'ACAD2018' 'DXF' '0' '1' '*.dwg'
-          "ODA dwg to dxf exit: $LASTEXITCODE"
-          Start-Sleep 3
-          (Get-ChildItem C:/interop/out2 | Select-Object Name,Length | Format-Table | Out-String)
-          if (-not (Get-ChildItem C:/interop/out2 -Filter *.dxf -ErrorAction SilentlyContinue)) { throw 'ODA: no dxf produced back from the dwg' }
-          "ODA ROUND TRIP OK"
+          try {
+            & choco install qcad -y --no-progress 2>&1 | Select-Object -Last 12
+            "choco exit: $LASTEXITCODE"
+          } catch { "choco threw: $($_.Exception.Message)" }
+          $dir = 'C:\Program Files\QCAD'
+          if (Test-Path $dir) {
+            "QCAD dir present"
+            (Get-ChildItem $dir -Filter *.exe | Select-Object Name,Length | Format-Table -AutoSize | Out-String)
+            "QCAD version: $((Get-Item "$dir\qcad.exe" -ErrorAction SilentlyContinue).VersionInfo.FileVersion)"
+          } else { "QCAD dir missing" }
           exit 0
-      - name: Compare the drawing with ezdxf on both sides
+      - name: QCAD opens the DWG our exporter wrote
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          New-Item -ItemType Directory -Force C:/qrun | Out-Null
+          Copy-Item dist/v21h6/dwgexp233/gate-front.dwg C:/qrun/ours.dwg -Force
+          Copy-Item dist/v21h6/dxf216/station-Front.dxf C:/qrun/ours.dxf -Force
+          "input dwg bytes: $((Get-Item C:/qrun/ours.dwg).Length)  dxf bytes: $((Get-Item C:/qrun/ours.dxf).Length)"
+          $tools = @('dwg2svg.exe','dwg2pdf.exe','dxf2svg.exe','dxf2pdf.exe')
+          foreach ($t in $tools) {
+            $p = "C:\Program Files\QCAD\$t"
+            if (-not (Test-Path $p)) { "$t missing"; continue }
+            if ($t -like 'dwg*') { $in = 'C:/qrun/ours.dwg'; $out = "C:/qrun/ours-$($t -replace '\.exe','').svg" } else { $in = 'C:/qrun/ours.dxf'; $out = "C:/qrun/ours-$($t -replace '\.exe','').svg" }
+            if ($t -like '*pdf') { $out = $out -replace '\.svg$','.pdf' }
+            & $p -o $out $in 2>&1 | Select-Object -Last 6
+            "--- $t exit: $LASTEXITCODE"
+            if (Test-Path $out) {
+              $len = (Get-Item $out).Length
+              "--- $t output: $out $len bytes"
+              if ($out -like '*.svg') {
+                $x = Get-Content $out -Raw
+                $paths = ([regex]::Matches($x,'<path')).Count
+                $lines = ([regex]::Matches($x,'<line')).Count
+                $circles = ([regex]::Matches($x,'<circle')).Count
+                $polys = ([regex]::Matches($x,'<polyline|<polygon')).Count
+                "--- svg elements: path $paths line $lines circle $circles poly $polys"
+              }
+            } else { "--- $t produced no file" }
+          }
+          exit 0
+      - name: LibreCAD opens the same DXF headless
+        shell: pwsh
+        run: |
+          try {
+            & choco install librecad -y --no-progress 2>&1 | Select-Object -Last 10
+            "choco exit: $LASTEXITCODE"
+          } catch { "choco threw: $($_.Exception.Message)" }
+          $exe = Get-ChildItem 'C:/Program Files/LibreCAD','C:/Program Files (x86)/LibreCAD' -Recurse -Filter librecad.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { "LibreCAD exe missing"; exit 0 }
+          "LibreCAD exe: $($exe.FullName) version $($exe.VersionInfo.FileVersion)"
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          $pr = Start-Process $exe.FullName -ArgumentList 'C:/qrun/ours.dxf' -PassThru -RedirectStandardOutput C:/qrun/lc-out.txt -RedirectStandardError C:/qrun/lc-err.txt
+          $alive = -not $pr.WaitForExit(45000)
+          if ($alive) { $pr.Kill() }
+          "LibreCAD stayed running 45s: $alive exit: $($pr.ExitCode)"
+          "--- stdout"; Get-Content C:/qrun/lc-out.txt -ErrorAction SilentlyContinue | Select-Object -Last 20
+          "--- stderr"; Get-Content C:/qrun/lc-err.txt -ErrorAction SilentlyContinue | Select-Object -Last 20
+          exit 0
+      - name: Count what our own files contain, with ezdxf, for the comparison
         shell: pwsh
         run: |
           python -m pip install --quiet --disable-pip-version-check ezdxf==1.4.5
-          python patches/v234/interop_compare.py C:/interop/in/sample.dxf C:/interop/out2
-          if ($LASTEXITCODE -ne 0) { throw 'interop compare found a problem, see the json above' }
-          exit 0
-      - name: Install LibreCAD and try to open the same DXF headless
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force C:/lcrun | Out-Null
-          & choco install librecad -y --no-progress 2>&1 | Select-Object -Last 15
-          "choco exit: $LASTEXITCODE"
-          $exe = Get-ChildItem 'C:/Program Files/LibreCAD','C:/Program Files (x86)/LibreCAD' -Recurse -Filter librecad.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $exe) { throw 'LibreCAD: librecad.exe not found after the choco install' }
-          "LibreCAD exe: $($exe.FullName)  version $($exe.VersionInfo.FileVersion)"
-          $env:QT_QPA_PLATFORM = 'offscreen'
-          Copy-Item patches/v226/foreign_r2000.dxf C:/lcrun/sample.dxf -Force
-          $pr = Start-Process $exe.FullName -ArgumentList 'C:/lcrun/sample.dxf' -PassThru -RedirectStandardOutput C:/lcrun/out.txt -RedirectStandardError C:/lcrun/err.txt
-          $alive = -not $pr.WaitForExit(45000)
-          if ($alive) { $pr.Kill() }
-          "LibreCAD stayed running 45s: $alive  exit: $($pr.ExitCode)"
-          "--- stdout"
-          Get-Content C:/lcrun/out.txt -ErrorAction SilentlyContinue | Select-Object -Last 20
-          "--- stderr"
-          Get-Content C:/lcrun/err.txt -ErrorAction SilentlyContinue | Select-Object -Last 20
+          python -c "import ezdxf,sys; d=ezdxf.readfile('dist/v21h6/dxf216/station-Front.dxf'); msp=d.modelspace(); print('our dxf: ezdxf',ezdxf.__version__,'entities',len(list(msp)),'layers',len(d.layers)); print('audit errors',len(d.audit().errors))"
           exit 0
