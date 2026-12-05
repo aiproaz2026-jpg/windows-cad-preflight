@@ -12,8 +12,12 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]
 allow_unchecked = '--allow-unchecked' in sys.argv
 bad, unchecked, checked = [], [], 0
 have_pwsh = subprocess.run('pwsh -NoProfile -Command 1', shell=True, capture_output=True).returncode == 0
-PS_PARSE = ("$e=$null;$t=$null;[void][System.Management.Automation.Language.Parser]::ParseFile($args[0],[ref]$t,[ref]$e);"
-            "if($e.Count){$e|ForEach-Object{'{0}:{1} {2}' -f $_.Extent.StartLineNumber,$_.Extent.StartColumnNumber,$_.Message};exit 1}")
+PS_PARSE = ("param([string]$Target)\n$e=$null;$t=$null\n"
+            "[void][System.Management.Automation.Language.Parser]::ParseFile($Target,[ref]$t,[ref]$e)\n"
+            "if($e.Count){$e|ForEach-Object{'{0}:{1} {2}' -f $_.Extent.StartLineNumber,$_.Extent.StartColumnNumber,$_.Message};exit 1}\n")
+_pf = tempfile.NamedTemporaryFile('w', suffix='.ps1', delete=False, encoding='utf-8')
+_pf.write(PS_PARSE)
+_pf.close()
 for path in args:
     try:
         with open(path, encoding='utf-8') as fh:
@@ -43,7 +47,7 @@ for path in args:
                     continue
                 with tempfile.NamedTemporaryFile('w', suffix='.ps1', delete=False, encoding='utf-8') as f:
                     f.write(body)
-                r = subprocess.run(['pwsh', '-NoProfile', '-Command', PS_PARSE, f.name], capture_output=True, text=True)
+                r = subprocess.run(['pwsh', '-NoProfile', '-File', _pf.name, f.name], capture_output=True, text=True)
                 os.unlink(f.name)
                 checked += 1
                 if r.returncode:
