@@ -1,0 +1,115 @@
+{
+  "checks": {
+    "probe_ran_to_completion": {
+      "ok": true,
+      "detail": ""
+    },
+    "dxf_declares_every_used_layer:probe-front.dxf": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "dxf_uses_the_three_layers:probe-front.dxf": {
+      "ok": true,
+      "detail": "{'Box': 4, 'Cylinder': 4, 'Plate': 4}"
+    },
+    "dxf_declares_every_used_layer:probe-top.dxf": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "dxf_uses_the_three_layers:probe-top.dxf": {
+      "ok": false,
+      "detail": "{'sheet_layer': 9}"
+    },
+    "dxf_declares_every_used_layer:probe-right.dxf": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "dxf_uses_the_three_layers:probe-right.dxf": {
+      "ok": false,
+      "detail": "{'sheet_layer': 16}"
+    },
+    "dwg_written": {
+      "ok": true,
+      "detail": ""
+    },
+    "dwg_declares_every_used_layer": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "dwg_total_entities_equal_front_dxf": {
+      "ok": true,
+      "detail": "12 vs 12"
+    },
+    "dwg_per_layer_counts_equal_front_dxf": {
+      "ok": true,
+      "detail": "{'Box': 4, 'Cylinder': 4, 'Plate': 4} vs {'Box': 4, 'Cylinder': 4, 'Plate': 4}"
+    },
+    "dwg_app_reader_agrees": {
+      "ok": true,
+      "detail": "12 vs 12"
+    },
+    "guard_raises_on_real_export_with_stripped_layer": {
+      "ok": true,
+      "detail": "raised Cylinder layers used by entities but not declared in the LAYER table: Cylinder"
+    },
+    "stripped_export_wrote_no_file": {
+      "ok": true,
+      "detail": "[]"
+    }
+  },
+  "files": {
+    "probe-front.dxf": {
+      "declared": [
+        "0",
+        "Box",
+        "Cylinder",
+        "Plate"
+      ],
+      "entities_per_layer": {
+        "Box": 4,
+        "Cylinder": 4,
+        "Plate": 4
+      },
+      "entities": 12,
+      "undeclared": []
+    },
+    "probe-top.dxf": {
+      "declared": [
+        "0",
+        "sheet_layer"
+      ],
+      "entities_per_layer": {
+        "sheet_layer": 9
+      },
+      "entities": 9,
+      "undeclared": []
+    },
+    "probe-right.dxf": {
+      "declared": [
+        "0",
+        "sheet_layer"
+      ],
+      "entities_per_layer": {
+        "sheet_layer": 16
+      },
+      "entities": 16,
+      "undeclared": []
+    },
+    "dwg_read_back(front)": {
+      "declared": [
+        "0",
+        "Box",
+        "Cylinder",
+        "Plate"
+      ],
+      "entities_per_layer": {
+        "Box": 4,
+        "Cylinder": 4,
+        "Plate": 4
+      },
+      "entities": 12,
+      "undeclared": []
+    }
+  },
+  "module": "D:\\a\\windows-cad-preflight\\windows-cad-preflight\\patches\\v237\\dxf_export.py"
+}
