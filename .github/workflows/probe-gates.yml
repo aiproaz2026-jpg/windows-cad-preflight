@@ -1,0 +1,120 @@
+name: Probe gate checks before a full build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile every patch script that the build copies into the app
+        shell: pwsh
+        run: |
+          $bad = @()
+          foreach ($f in @('patches/v228/pump_import.py','patches/v229/dwg_export.py','patches/v229/dwg_export_commands.py',
+                           'patches/v230/pump_import_commands.py','patches/v232/pump_import_test.py','patches/v230/dwg_import_test.py',
+                           'patches/v229/dwg_export_test.py','patches/v233/probe_pump_parse.py')) {
+            python -m py_compile $f
+            if ($LASTEXITCODE -ne 0) { $bad += $f }
+          }
+          if ($bad.Count -gt 0) { throw ("compile failed: " + ($bad -join ', ')) }
+          "COMPILE PASS: 8 patch scripts"
+      - name: The pump parser against its fixtures, without FreeCAD or Qt
+        shell: pwsh
+        env:
+          PROBE_OUT: C:/probe
+        run: |
+          New-Item -ItemType Directory -Force C:/probe | Out-Null
+          python patches/v233/probe_pump_parse.py
+          if ($LASTEXITCODE -ne 0) { throw 'the pump parser probe failed; see the problems list above' }
+          $p = Get-Content C:/probe/pump_parse.json -Raw -Encoding utf8 | ConvertFrom-Json
+          "PARSER PASS: $($p.fixtures.'ar.csv'.points) points, top flow $($p.fixtures.'ar.csv'.q_max) l/s, best efficiency $($p.fixtures.'ar.csv'.bep_eta) percent"
+      - name: The gate result checks, on synthetic results, pass cases and fail cases
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/probe/results | Out-Null
+          $bad = @()
+          function Write-Json($obj, $path) { $obj | ConvertTo-Json -Depth 12 | Set-Content -Path $path -Encoding utf8 }
+          function Expect-Pass($gate, $file) {
+            & pwsh -NoProfile -File patches/v233/gate_checks.ps1 -Gate $gate -ResultFile $file
+            if ($LASTEXITCODE -ne 0) { $script:bad += "expected a pass: $gate on $file" }
+          }
+          function Expect-Fail($gate, $file) {
+            & pwsh -NoProfile -File patches/v233/gate_checks.ps1 -Gate $gate -ResultFile $file
+            if ($LASTEXITCODE -eq 0) { $script:bad += "expected a failure: $gate on $file" }
+          }
+
+          # pump: the real result from the last full run, with the fixture count the new gate writes
+          $pump = Get-Content dist/v21h4/pumpimp228/result.json -Raw -Encoding utf8 | ConvertFrom-Json
+          $pump | Add-Member -NotePropertyName parse_files -NotePropertyValue 4 -Force
+          Write-Json $pump C:/probe/results/pump_pass.json
+          $pump | Add-Member -NotePropertyName parse_files -NotePropertyValue 3 -Force
+          Write-Json $pump C:/probe/results/pump_wrong_count.json
+          $pump | Add-Member -NotePropertyName parse_files -NotePropertyValue 4 -Force
+          $pump.steps.v218_kept.ok = $false
+          Write-Json $pump C:/probe/results/pump_no_v218.json
+
+          # dwg export
+          $exp = @{ done = $true; ok = $true; steps = @{
+              v2004 = @{ files = @(@{view='front';bytes=9000;entities_back=5}, @{view='top';bytes=8000;entities_back=5}, @{view='right';bytes=7000;entities_back=5});
+                         checks = @{ read_back = $true; dxf_source_kept = $true; message_experimental = $true } }
+              v2000 = @{ files = @(@{view='front'}, @{view='top'}, @{view='right'}) }
+              v2007 = @{ files = @() } } }
+          Write-Json $exp C:/probe/results/dwgexp_pass.json
+          $exp.steps.v2004.checks.read_back = $false
+          Write-Json $exp C:/probe/results/dwgexp_no_readback.json
+          $exp.steps.v2004.checks.read_back = $true
+          $exp.steps.v2004.files = @(@{view='front'}, @{view='top'})
+          Write-Json $exp C:/probe/results/dwgexp_two_files.json
+
+          # dwg open
+          $imp = @{ done = $true; ok = $true; steps = @{
+              converter = @{ ok = $true; path = 'C:/DeltaTest/Mod/DeltaEngineering/DeltaEngineering/dwg/dwg2dxf.exe' }
+              foreign = @{ objects = 9; size = @(120.0, 80.0); layers = @('WALLS','PIPES','TEXT') }
+              heavy = @{ objects = 8; size = @(206.0, 130.42) }
+              broken = @{ message_kind = 'WARN'; objects = 0 } } }
+          Write-Json $imp C:/probe/results/dwgimp_pass.json
+          $imp.steps.foreign.objects = 2
+          Write-Json $imp C:/probe/results/dwgimp_short.json
+          $imp.steps.foreign.objects = 9
+          $imp.steps.broken.message_kind = 'OK'
+          Write-Json $imp C:/probe/results/dwgimp_no_warning.json
+
+          # dxf frame and dxf command
+          $frm = @{ done = $true; ok = $true; steps = @{ structure = @{ files = @(@{file='a.dxf';complete=$true}, @{file='b.dxf';complete=$true}) } } }
+          Write-Json $frm C:/probe/results/frame_pass.json
+          $frm.steps.structure.files = @()
+          Write-Json $frm C:/probe/results/frame_empty.json
+
+          $cmd = @{ done = $true; ok = $true; steps = @{ command_three = @{ files = @(@{view='front'}, @{view='top'}, @{view='right'}) }; frame = @{ ok = $true } } }
+          Write-Json $cmd C:/probe/results/dxfcmd_pass.json
+          $cmd.steps.frame.ok = $false
+          Write-Json $cmd C:/probe/results/dxfcmd_not_complete.json
+
+          # every gate must also refuse a result that reports ok false or carries an error
+          $broken = @{ done = $true; ok = $false; steps = @{} }
+          Write-Json $broken C:/probe/results/not_ok.json
+
+          Expect-Pass pump C:/probe/results/pump_pass.json
+          Expect-Fail pump C:/probe/results/pump_wrong_count.json
+          Expect-Fail pump C:/probe/results/pump_no_v218.json
+          Expect-Pass dwgexp C:/probe/results/dwgexp_pass.json
+          Expect-Fail dwgexp C:/probe/results/dwgexp_no_readback.json
+          Expect-Fail dwgexp C:/probe/results/dwgexp_two_files.json
+          Expect-Pass dwgimp C:/probe/results/dwgimp_pass.json
+          Expect-Fail dwgimp C:/probe/results/dwgimp_short.json
+          Expect-Fail dwgimp C:/probe/results/dwgimp_no_warning.json
+          Expect-Pass frame C:/probe/results/frame_pass.json
+          Expect-Fail frame C:/probe/results/frame_empty.json
+          Expect-Pass dxfcmd C:/probe/results/dxfcmd_pass.json
+          Expect-Fail dxfcmd C:/probe/results/dxfcmd_not_complete.json
+          Expect-Fail pump C:/probe/results/not_ok.json
+          Expect-Fail dwgexp C:/probe/results/not_ok.json
+          Expect-Fail dwgimp C:/probe/results/not_ok.json
+          Expect-Fail frame C:/probe/results/not_ok.json
+          Expect-Fail dxfcmd C:/probe/results/not_ok.json
+
+          if ($script:bad.Count -gt 0) { throw ("probe failed: " + ($script:bad -join '; ')) }
+          "GATE CHECK PROBE PASS: 18 checks, 5 gates, pass cases and fail cases"
