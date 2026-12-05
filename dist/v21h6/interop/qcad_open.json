@@ -2,18 +2,25 @@
   "exe_found": "qcad.exe",
   "input_dwg_bytes": 4265,
   "input_dxf_bytes": 64238,
-  "dwg": {
-    "titles_seen": "QCAD Professional Trial First Start | ours.dwg - QCAD Professional Trial",
-    "ok": true,
-    "exited": false,
-    "title": "ours.dwg - QCAD Professional Trial",
-    "expected": "ours.dwg"
-  },
-  "dxf": {
-    "titles_seen": "QCAD Professional Trial",
-    "ok": false,
-    "exited": false,
-    "title": "QCAD Professional Trial",
-    "expected": "ours.dxf"
-  }
+  "dwg": [
+    "qcad processes before qcad-dwg: 0",
+    {
+      "exited": false,
+      "expected": "ours.dwg",
+      "ok": true,
+      "titles_seen": "QCAD Professional Trial First Start | ours.dwg - QCAD Professional Trial",
+      "title": "ours.dwg - QCAD Professional Trial"
+    }
+  ],
+  "dxf": [
+    "qcad processes before qcad-dxf: 0",
+    {
+      "exited": false,
+      "expected": "ours.dxf",
+      "ok": false,
+      "titles_seen": "QCAD Professional Trial",
+      "title": "QCAD Professional Trial"
+    }
+  ],
+  "qcad_log": "none found"
 }
