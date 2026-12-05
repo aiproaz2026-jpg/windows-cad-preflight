@@ -1,0 +1,129 @@
+{
+  "done": true,
+  "steps": {
+    "solids": {
+      "ok": true,
+      "count": 2,
+      "names": [
+        "Base",
+        "Boss"
+      ]
+    },
+    "frame": {
+      "ok": true,
+      "entities": 2,
+      "head": "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9",
+      "tail": "81\n1\n0\nENDSEC\n0\nEOF\n"
+    },
+    "command_three": {
+      "ok": true,
+      "checks": {
+        "active": true,
+        "three_files": true,
+        "framed": true,
+        "entities": true,
+        "size_per_entity": true,
+        "dialog_ok": true,
+        "labels": true,
+        "dwg_note": true
+      },
+      "files": [
+        {
+          "view": "front",
+          "path": "C:/seed/dxfcmd227/three/station-front.dxf",
+          "bytes": 3721,
+          "entities": 7,
+          "framed": true
+        },
+        {
+          "view": "top",
+          "path": "C:/seed/dxfcmd227/three/station-top.dxf",
+          "bytes": 3115,
+          "entities": 5,
+          "framed": true
+        },
+        {
+          "view": "right",
+          "path": "C:/seed/dxfcmd227/three/station-right.dxf",
+          "bytes": 4211,
+          "entities": 8,
+          "framed": true
+        }
+      ],
+      "message": "عدد المجسمات: 2\n\nالأمامي: station-front.dxf\nعدد العناصر: 7\nالعلوي: station-top.dxf\nعدد العناصر: 5\nالجانبي: station-right.dxf\nعدد العناصر: 8\n\nصيغة DWG للتصدير غير مدعومة بعد. لفتح ملف DWG استخدم أمر فتح ملف DWG.",
+      "menu": "تصدير رسومات DXF",
+      "tooltip": "يُسقط المجسمات المرسومة في المستند (أمامي أو علوي أو جانبي أو الثلاثة) ويكتب ملف DXF لكل مسقط في مجلد تختاره. صيغة DWG للتصدير غير مدعومة بعد."
+    },
+    "roundtrip": {
+      "ok": true,
+      "views": [
+        {
+          "view": "front",
+          "objects": 7,
+          "reimport_bbox_mm": [
+            100.0,
+            120.0
+          ],
+          "projected_bbox_mm": [
+            100.0,
+            120.0
+          ]
+        },
+        {
+          "view": "top",
+          "objects": 5,
+          "reimport_bbox_mm": [
+            120.0,
+            80.0
+          ],
+          "projected_bbox_mm": [
+            120.0,
+            80.0
+          ]
+        },
+        {
+          "view": "right",
+          "objects": 8,
+          "reimport_bbox_mm": [
+            100.0,
+            80.0
+          ],
+          "projected_bbox_mm": [
+            100.0,
+            80.0
+          ]
+        }
+      ]
+    },
+    "command_single": {
+      "ok": true,
+      "files": [
+        "top_only-top.dxf"
+      ],
+      "message": "عدد المجسمات: 2\n\nالعلوي: top_only-top.dxf\nعدد العناصر: 5\n\nصيغة DWG للتصدير غير مدعومة بعد. لفتح ملف DWG استخدم أمر فتح ملف DWG."
+    },
+    "command_empty": {
+      "ok": true,
+      "message": "لا توجد مجسمات في المستند لتصديرها"
+    },
+    "wiring": {
+      "ok": true,
+      "added": [
+        "Delta_Dxf_Export",
+        "Delta_Dxf_Export"
+      ]
+    },
+    "arabic": {
+      "ok": true,
+      "labels": [
+        "تصدير رسومات DXF",
+        "يُسقط المجسمات المرسومة في المستند (أمامي أو علوي أو جانبي أو الثلاثة) ويكتب ملف DXF لكل مسقط في مجلد تختاره. صيغة DWG للتصدير غير مدعومة بعد.",
+        "تم",
+        "تم",
+        "تصدير رسومات DXF",
+        "عدد المجسمات: 2\n\nالأمامي: station-front."
+      ]
+    }
+  },
+  "ok": true
+}

@@ -1,0 +1,130 @@
+{
+  "done": true,
+  "steps": {
+    "tools": {
+      "ok": true,
+      "paths": {
+        "converter": "C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\dwg\\dxf2dwg.exe",
+        "reader": "C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\dwg\\dwg2dxf.exe",
+        "available": true
+      },
+      "converter_bytes": 334272
+    },
+    "solids": {
+      "ok": true,
+      "count": 2
+    },
+    "v2004": {
+      "ok": true,
+      "checks": {
+        "three_files": true,
+        "sizes": true,
+        "read_back": true,
+        "dxf_source_kept": true,
+        "message_ok": true,
+        "message_experimental": true,
+        "message_counts": true
+      },
+      "files": [
+        {
+          "view": "front",
+          "bytes": 4265,
+          "entities_back": 7,
+          "back_ok": true
+        },
+        {
+          "view": "top",
+          "bytes": 4105,
+          "entities_back": 5,
+          "back_ok": true
+        },
+        {
+          "view": "right",
+          "bytes": 4361,
+          "entities_back": 8,
+          "back_ok": true
+        }
+      ],
+      "dxf_source": [
+        "gate-front.dxf",
+        "gate-right.dxf",
+        "gate-top.dxf"
+      ],
+      "message": "عدد المجسمات\n2\n\ngate-front.dwg\nالإصدار\nr2004\nحجم الملف بالبايت\n4265\nعدد العناصر عند إعادة القراءة\n7\nلا ملاحظات من الكاتب\n\ngate-top.dwg\nالإصدار\nr2004\nحجم الملف بالبايت\n4105\nعدد العناصر عند إعادة القراءة\n5\nلا ملاحظات من الكاتب\n\ngate-right.dwg\nالإصدار\nr2004\nحجم الملف بالبايت\n4361\nعدد العناصر عند إعادة القراءة\n8\nلا ملاحظات من الكاتب\n\nهذا التصدير تجريبي. الملف يكتبه LibreDWG، وهو برنامج حر لكن كاتبه غي",
+      "title": "تم، وهذا التصدير تجريبي"
+    },
+    "v2000": {
+      "ok": true,
+      "files": [
+        {
+          "view": "front",
+          "bytes": 2746,
+          "entities_back": 7
+        },
+        {
+          "view": "top",
+          "bytes": 2548,
+          "entities_back": 5
+        },
+        {
+          "view": "right",
+          "bytes": 2899,
+          "entities_back": 8
+        }
+      ]
+    },
+    "v2007": {
+      "ok": true,
+      "files": [
+        {
+          "view": "front",
+          "bytes": 17280,
+          "entities_back": 7,
+          "back_ok": true,
+          "reason": ""
+        },
+        {
+          "view": "top",
+          "bytes": 17024,
+          "entities_back": 5,
+          "back_ok": true,
+          "reason": ""
+        },
+        {
+          "view": "right",
+          "bytes": 17280,
+          "entities_back": 8,
+          "back_ok": true,
+          "reason": ""
+        }
+      ],
+      "message_ok": true,
+      "note": "informational: LibreDWG 2007 output is not read back by every reader"
+    },
+    "missing_tool": {
+      "ok": true,
+      "shown": 1,
+      "message": "أداة كتابة DWG غير موجودة في هذا التثبيت. أعد تثبيت البرنامج كاملاً، أو استخدم تصدير DXF."
+    },
+    "bundle_fallback": {
+      "ok": true,
+      "found": "C:\\DeltaTest\\Mod\\DeltaEngineering\\DeltaEngineering\\dwg\\dxf2dwg.exe"
+    },
+    "cancel": {
+      "ok": true
+    },
+    "empty_doc": {
+      "ok": true,
+      "message": "لا توجد مجسمات في المستند لتصديرها"
+    },
+    "wiring": {
+      "ok": true,
+      "added": [
+        "Delta_Dwg_Export",
+        "Delta_Dwg_Export"
+      ],
+      "menu": "تصدير DWG (تجريبي)"
+    }
+  },
+  "ok": true
+}

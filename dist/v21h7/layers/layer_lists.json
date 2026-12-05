@@ -1,0 +1,32 @@
+{
+  "source_file": "station-Front.dxf",
+  "drawing": "station-Front.dxf",
+  "ezdxf": "1.4.5",
+  "source_layers": {
+    "file": "station-Front.dxf",
+    "bytes": 64238,
+    "layers": [
+      "0",
+      "Defpoints"
+    ],
+    "entities_per_layer": {
+      "sheet_layer": 177
+    },
+    "audit_errors": 0
+  },
+  "document_layers": {
+    "values_found": {},
+    "note": "empty means the document carries no layer name on its objects"
+  },
+  "dxf_export_layers": {
+    "file": null,
+    "error": "missing"
+  },
+  "dwg_export_layers": {
+    "file": null,
+    "error": "missing"
+  },
+  "dxf_export_step": null,
+  "dwg_export_step": null,
+  "errors": {}
+}

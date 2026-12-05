@@ -1,0 +1,97 @@
+{
+  "done": true,
+  "steps": {
+    "Front": {
+      "bytes": 53116,
+      "has_section_entities_eof": true,
+      "entity_kinds": {
+        "SECTION": 1,
+        "LINE": 76,
+        "30": 38,
+        "11": 76,
+        "0": 153,
+        "SPLINE": 77,
+        "71": 77,
+        "40": 177,
+        "10": 833,
+        "ARC": 22,
+        "CIRCLE": 2,
+        "ENDSEC": 1,
+        "EOF": 1
+      },
+      "entity_count": 177,
+      "reimported_objects": 173,
+      "reimport_bbox_mm": [
+        1439.56,
+        2911.25
+      ],
+      "projected_bbox_mm": [
+        1439.55,
+        2911.25
+      ]
+    },
+    "Top": {
+      "bytes": 76204,
+      "has_section_entities_eof": true,
+      "entity_kinds": {
+        "SECTION": 1,
+        "LINE": 74,
+        "20": 68,
+        "11": 74,
+        "0": 180,
+        "SPLINE": 106,
+        "71": 106,
+        "40": 244,
+        "10": 1418,
+        "ARC": 14,
+        "30": 42,
+        "CIRCLE": 4,
+        "ENDSEC": 1,
+        "EOF": 1
+      },
+      "entity_count": 198,
+      "reimported_objects": 198,
+      "reimport_bbox_mm": [
+        2911.25,
+        2669.19
+      ],
+      "projected_bbox_mm": [
+        2911.25,
+        2669.19
+      ]
+    },
+    "Right": {
+      "bytes": 39220,
+      "has_section_entities_eof": true,
+      "entity_kinds": {
+        "SECTION": 1,
+        "LINE": 52,
+        "11": 52,
+        "0": 108,
+        "SPLINE": 54,
+        "71": 54,
+        "40": 122,
+        "10": 642,
+        "ARC": 16,
+        "51": 4,
+        "CIRCLE": 4,
+        "20": 4,
+        "30": 8,
+        "ENDSEC": 1,
+        "EOF": 1
+      },
+      "entity_count": 126,
+      "reimported_objects": 126,
+      "reimport_bbox_mm": [
+        1439.56,
+        2669.19
+      ],
+      "projected_bbox_mm": [
+        1439.55,
+        2669.19
+      ]
+    }
+  },
+  "solids_in": 28,
+  "ok": true
+}

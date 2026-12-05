@@ -1,0 +1,112 @@
+{
+  "started": "2026-12-05T17:53:57",
+  "runs_per_workload": 3,
+  "cleared": [
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-0 (before dxf_open_our_64kb_station_front run 1)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-1 (before dxf_open_our_64kb_station_front run 2)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-2 (before dxf_open_our_64kb_station_front run 3)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-3 (before cold start run 1)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-4 (before cold start run 2)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-5 (before cold start run 3)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-6 (before dxf_open_our_64kb run 1)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-7 (before dxf_open_our_64kb run 2)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-8 (before dxf_open_our_64kb run 3)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-9 (before dwg_open_our_4kb_and_heavy run 1)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-10 (before dwg_open_our_4kb_and_heavy run 2)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-11 (before dwg_open_our_4kb_and_heavy run 3)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-12 (before dxf_export_three_views run 1)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-13 (before dxf_export_three_views run 2)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-14 (before dxf_export_three_views run 3)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-15 (before dwg_export_experimental run 1)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-16 (before dwg_export_experimental run 2)",
+    "user config C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD -> C:\\Users\\runneradmin\\AppData\\Roaming\\FreeCAD.moved-20261205-175357-17 (before dwg_export_experimental run 3)"
+  ],
+  "workloads": {
+    "dxf_open_our_64kb_station_front": {
+      "ms": [
+        805,
+        784,
+        768
+      ],
+      "min_ms": 768,
+      "median_ms": 784,
+      "max_ms": 805,
+      "spread_ms": 37,
+      "in_process": [
+        "173 objects in 370 ms",
+        "173 objects in 366 ms",
+        "173 objects in 372 ms"
+      ],
+      "input": "dist/v21h6/dxf216/station-Front.dxf"
+    },
+    "cold_start_gui": {
+      "ms": [
+        417,
+        399,
+        398
+      ],
+      "min_ms": 398,
+      "median_ms": 399,
+      "max_ms": 417,
+      "spread_ms": 19,
+      "window_seen": true
+    },
+    "dxf_open_our_64kb": {
+      "ms": [
+        538,
+        529,
+        644
+      ],
+      "min_ms": 529,
+      "median_ms": 538,
+      "max_ms": 644,
+      "spread_ms": 115
+    },
+    "dwg_open_our_4kb_and_heavy": {
+      "ms": [
+        697,
+        711,
+        724
+      ],
+      "min_ms": 697,
+      "median_ms": 711,
+      "max_ms": 724,
+      "spread_ms": 27
+    },
+    "dxf_export_three_views": {
+      "ms": [
+        524,
+        515,
+        527
+      ],
+      "min_ms": 515,
+      "median_ms": 524,
+      "max_ms": 527,
+      "spread_ms": 12
+    },
+    "dwg_export_experimental": {
+      "ms": [
+        527,
+        635,
+        530
+      ],
+      "min_ms": 527,
+      "median_ms": 530,
+      "max_ms": 635,
+      "spread_ms": 108
+    }
+  },
+  "hardware": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cores": 2,
+    "threads": 4,
+    "ram_gb": 16.0,
+    "os": "Microsoft Windows Server 2022 Datacenter 10.0.20348",
+    "gpu": "Microsoft Hyper-V Video",
+    "gpu_driver": "10.0.20348.1",
+    "note": "Windows Server 2022 CI runner with Mesa llvmpipe software OpenGL, not real hardware"
+  },
+  "freecadcmd": "C:\\DeltaTest\\bin\\freecadcmd.exe",
+  "freecad_gui": "C:\\DeltaTest\\bin\\freecad.exe",
+  "finished": "2026-12-05T17:54:51"
+}
