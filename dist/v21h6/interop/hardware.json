@@ -1,5 +1,5 @@
 {
-  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
   "cores": 2,
   "threads": 4,
   "ram_gb": 16.0,
