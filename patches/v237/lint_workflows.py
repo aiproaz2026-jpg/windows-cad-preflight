@@ -11,6 +11,16 @@ import yaml
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 allow_unchecked = '--allow-unchecked' in sys.argv
 bad, unchecked, checked = [], [], 0
+def _bash():
+    import shutil
+    for cand in ('C:/Program Files/Git/bin/bash.exe', 'C:/Program Files/Git/usr/bin/bash.exe'):
+        if os.path.isfile(cand):
+            return cand
+    found = shutil.which('bash')
+    return found or 'bash'
+
+
+BASH = _bash()
 have_pwsh = subprocess.run('pwsh -NoProfile -Command 1', shell=True, capture_output=True).returncode == 0
 PS_PARSE = ("param([string]$Target)\n$e=$null;$t=$null\n"
             "[void][System.Management.Automation.Language.Parser]::ParseFile($Target,[ref]$t,[ref]$e)\n"
@@ -34,7 +44,7 @@ for path in args:
             label = '%s [%s step %d] %s' % (path, jname, i, st.get('name', ''))
             body = st['run']
             if shell == 'bash':
-                r = subprocess.run(['bash', '-n'], input=body.replace('\r\n', '\n'), capture_output=True, text=True)
+                r = subprocess.run([BASH, '-n'], input=body.replace('\r\n', '\n'), capture_output=True, text=True)
                 checked += 1
                 if r.returncode:
                     bad.append(label + ' bash (exit %d): ' % r.returncode + (r.stderr + r.stdout).strip()[:300])
