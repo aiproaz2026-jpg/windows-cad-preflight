@@ -1,0 +1,85 @@
+name: Probe third party CAD tools before a full build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Runner hardware, for the performance numbers later
+        shell: pwsh
+        run: |
+          $c = Get-CimInstance Win32_Processor | Select-Object -First 1
+          $m = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
+          "CPU: $($c.Name.Trim()) | cores $($c.NumberOfCores) threads $($c.NumberOfLogicalProcessors) | RAM ${m} GB"
+          $o = Get-CimInstance Win32_OperatingSystem
+          "OS: $($o.Caption) $($o.Version)"
+          exit 0
+      - name: Install ODA File Converter and convert our DXF both ways
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/oda,C:/interop/in,C:/interop/out,C:/interop/out2 | Out-Null
+          $msi = 'C:/oda/ODAFileConverter.msi'
+          $url = 'https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_vc16_amd64dll_27.10.msi'
+          try {
+            Invoke-WebRequest -Uri $url -OutFile $msi -MaximumRedirection 10 -TimeoutSec 240 -UserAgent 'Mozilla/5.0'
+          } catch {
+            "download failed: $($_.Exception.Message)"
+          }
+          if (-not (Test-Path $msi)) { throw 'ODA: no installer downloaded' }
+          $len = (Get-Item $msi).Length
+          "ODA installer bytes: $len"
+          if ($len -lt 20000000) { throw "ODA: installer too small ($len bytes), the guest link probably returned a page" }
+          $p = Start-Process msiexec.exe -ArgumentList '/i',"`"$msi`"",'/qn','/norestart' -Wait -PassThru
+          "msiexec exit: $($p.ExitCode)"
+          $exe = Get-ChildItem 'C:/Program Files/ODA' -Recurse -Filter ODAFileConverter.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'ODA: ODAFileConverter.exe not found after install' }
+          "ODA converter: $($exe.FullName)  version $($exe.VersionInfo.FileVersion)  bytes $($exe.Length)"
+          Copy-Item patches/v226/foreign_r2000.dxf C:/interop/in/sample.dxf -Force
+          & $exe.FullName 'C:\interop\in' 'C:\interop\out' 'ACAD2018' 'DWG' '0' '1' '*.dxf'
+          "ODA dxf to dwg exit: $LASTEXITCODE"
+          Start-Sleep 3
+          (Get-ChildItem C:/interop/out | Select-Object Name,Length | Format-Table | Out-String)
+          if (-not (Get-ChildItem C:/interop/out -Filter *.dwg -ErrorAction SilentlyContinue)) { throw 'ODA: no dwg produced from our dxf' }
+          & $exe.FullName 'C:\interop\out' 'C:\interop\out2' 'ACAD2018' 'DXF' '0' '1' '*.dwg'
+          "ODA dwg to dxf exit: $LASTEXITCODE"
+          Start-Sleep 3
+          (Get-ChildItem C:/interop/out2 | Select-Object Name,Length | Format-Table | Out-String)
+          if (-not (Get-ChildItem C:/interop/out2 -Filter *.dxf -ErrorAction SilentlyContinue)) { throw 'ODA: no dxf produced back from the dwg' }
+          "ODA ROUND TRIP OK"
+          exit 0
+      - name: Compare the drawing with ezdxf on both sides
+        shell: pwsh
+        run: |
+          python -m pip install --quiet --disable-pip-version-check ezdxf==1.4.5
+          python patches/v234/interop_compare.py C:/interop/in/sample.dxf C:/interop/out2
+          if ($LASTEXITCODE -ne 0) { throw 'interop compare found a problem, see the json above' }
+          exit 0
+      - name: Install LibreCAD and try to open the same DXF headless
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:/lc,C:/lcrun | Out-Null
+          $zip = 'C:/lc/librecad.zip'
+          try {
+            Invoke-WebRequest -Uri 'https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6.zip' -OutFile $zip -MaximumRedirection 10 -TimeoutSec 240 -UserAgent 'Mozilla/5.0'
+          } catch { "librecad download failed: $($_.Exception.Message)" }
+          if (-not (Test-Path $zip)) { throw 'LibreCAD: nothing downloaded' }
+          "LibreCAD zip bytes: $((Get-Item $zip).Length)"
+          Expand-Archive -Path $zip -DestinationPath C:/lc -Force
+          $exe = Get-ChildItem C:/lc -Recurse -Filter librecad.exe | Select-Object -First 1
+          if (-not $exe) { throw 'LibreCAD: librecad.exe not found in the zip' }
+          "LibreCAD exe: $($exe.FullName)  version $($exe.VersionInfo.FileVersion)"
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          Copy-Item patches/v226/foreign_r2000.dxf C:/lcrun/sample.dxf -Force
+          $pr = Start-Process $exe.FullName -ArgumentList 'C:\lcrun\sample.dxf' -PassThru -RedirectStandardOutput C:/lcrun/out.txt -RedirectStandardError C:/lcrun/err.txt
+          $alive = -not $pr.WaitForExit(45000)
+          if ($alive) { $pr.Kill() }
+          "LibreCAD stayed running 45s: $alive  exit: $($pr.ExitCode)"
+          "--- stdout"
+          Get-Content C:/lcrun/out.txt -ErrorAction SilentlyContinue | Select-Object -Last 20
+          "--- stderr"
+          Get-Content C:/lcrun/err.txt -ErrorAction SilentlyContinue | Select-Object -Last 20
+          exit 0
