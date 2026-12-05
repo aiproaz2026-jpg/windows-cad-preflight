@@ -64,7 +64,7 @@ jobs:
           $q.GetEnumerator() | ForEach-Object { "$($_.Key): $($_.Value)" }
           $q | ConvertTo-Json | Set-Content -Encoding utf8 dist/v21h6/interop/qcad_install.json
           exit 0
-      - name: QCAD opens our DWG and our DXF, and we read what its window reports
+      - name: QCAD opens our DWG and our DXF, past the first start dialog
         shell: pwsh
         run: |
           $dir = 'C:\Program Files\QCAD'
@@ -75,7 +75,7 @@ jobs:
           Copy-Item dist/v21h6/dxf216/station-Front.dxf C:/qrun/ours.dxf -Force
           $res.input_dwg_bytes = (Get-Item C:/qrun/ours.dwg).Length
           $res.input_dxf_bytes = (Get-Item C:/qrun/ours.dxf).Length
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing, Microsoft.VisualBasic
           function Shot($path) {
             $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
             $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
@@ -87,16 +87,32 @@ jobs:
           function TryOpen($exe, $file, $tag) {
             if (-not (Test-Path $exe)) { return @{ ok = $false; why = 'checker unavailable: ' + (Split-Path $exe -Leaf) + ' missing' } }
             $pr = Start-Process $exe -ArgumentList ('"' + $file + '"') -PassThru
-            $title = ''
-            for ($i = 0; $i -lt 30; $i++) {
+            $leaf = Split-Path $file -Leaf
+            $titles = @()
+            $matched = $false
+            for ($i = 0; $i -lt 40; $i++) {
               Start-Sleep 2
               $pr.Refresh()
               if ($pr.HasExited) { break }
-              if ($pr.MainWindowTitle) { $title = $pr.MainWindowTitle; if ($title -match '\.(dwg|dxf)') { break } }
+              $t = $pr.MainWindowTitle
+              if ($t) { $titles += $t }
+              if ($t -and $t -match 'First Start') {
+                [Microsoft.VisualBasic.Interaction]::AppActivate($pr.Id) | Out-Null
+                Start-Sleep 1
+                [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+                Start-Sleep 3
+              }
+              if ($t -and $t.Contains($leaf)) { $matched = $true; break }
             }
-            if (-not $title -and -not $pr.HasExited) { $title = (Get-Process -Id $pr.Id).MainWindowTitle }
+            Start-Sleep 2
+            $pr.Refresh()
             Shot "C:/qrun/$tag.png"
-            $out = @{ ok = [bool]$title; title = $title; exited = $pr.HasExited; exit = $(if ($pr.HasExited) { $pr.ExitCode } else { $null }) }
+            $final = $pr.MainWindowTitle
+            $out = @{
+              ok = $matched; title = $final; expected = $leaf
+              titles_seen = ($titles | Select-Object -Unique) -join ' | '
+              exited = $pr.HasExited
+            }
             if (-not $pr.HasExited) { $pr.Kill() }
             return $out
           }
@@ -106,7 +122,6 @@ jobs:
           Copy-Item C:/qrun/qcad-dwg.png dist/v21h6/interop/qcad-dwg.png -Force -ErrorAction SilentlyContinue
           Copy-Item C:/qrun/qcad-dxf.png dist/v21h6/interop/qcad-dxf.png -Force -ErrorAction SilentlyContinue
           $res | ConvertTo-Json -Depth 4
-          if (-not $res.dwg.ok) { Write-Host "RESULT: $($res.dwg.why)" }
           exit 0
       - name: LibreCAD opens the same DXF headless
         shell: pwsh
@@ -132,7 +147,7 @@ jobs:
         shell: pwsh
         run: |
           python -m pip install --quiet --disable-pip-version-check ezdxf==1.4.5
-          python -c "import json,ezdxf;from ezdxf import bbox;d=ezdxf.readfile('dist/v21h6/dxf216/station-Front.dxf');m=d.modelspace();e=bbox.extents(m);out={'ezdxf':ezdxf.__version__,'dxf_entities':len(list(m)),'dxf_layers':[l.dxf.name for l in d.layers],'dxf_audit_errors':len(d.audit().errors),'dxf_extents_mm':[round(v,2) for v in (e.extmin.x,e.extmin.y,e.extmax.x,e.extmax.y)] if e.has_data else None};open('dist/v21h6/interop/ezdxf.json','w',encoding='utf-8').write(json.dumps(out,indent=2));print(json.dumps(out,indent=2))"
+          python patches/v235/count_dxf.py dist/v21h6/dxf216/station-Front.dxf dist/v21h6/interop/ezdxf.json
           exit 0
       - name: Commit the probe evidence
         if: always()
