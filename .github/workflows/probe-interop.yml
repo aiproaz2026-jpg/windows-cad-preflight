@@ -1,8 +1,12 @@
+# Interop probe. QCAD Professional Trial is used as a CI-only third-party checker:
+# the trial is a 15-day evaluation, so this check has a shelf life. When the trial
+# refuses to run, the step fails with the distinct message "checker unavailable"
+# and that is a checker problem, not a geometry problem.
 name: Probe third party CAD tools before a full build
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: windows-2022
@@ -12,93 +16,139 @@ jobs:
       - name: Runner hardware, for the performance numbers later
         shell: pwsh
         run: |
+          New-Item -ItemType Directory -Force dist/v21h6/interop | Out-Null
           $c = Get-CimInstance Win32_Processor | Select-Object -First 1
           $m = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
-          "CPU: $($c.Name.Trim()) | cores $($c.NumberOfCores) threads $($c.NumberOfLogicalProcessors) | RAM ${m} GB"
           $o = Get-CimInstance Win32_OperatingSystem
-          "OS: $($o.Caption) $($o.Version)"
           $g = Get-CimInstance Win32_VideoController | Select-Object -First 1
-          "GPU: $($g.Name) driver $($g.DriverVersion)"
+          $h = [ordered]@{
+            cpu = $c.Name.Trim(); cores = $c.NumberOfCores; threads = $c.NumberOfLogicalProcessors
+            ram_gb = $m; os = "$($o.Caption) $($o.Version)"; gpu = $g.Name; gpu_driver = $g.DriverVersion
+          }
+          $h.GetEnumerator() | ForEach-Object { "$($_.Key): $($_.Value)" }
+          $h | ConvertTo-Json | Set-Content -Encoding utf8 dist/v21h6/interop/hardware.json
           exit 0
       - name: Why ODA is not available, recorded rather than retried
         shell: pwsh
         run: |
-          "winget present: $([bool](Get-Command winget -ErrorAction SilentlyContinue))"
-          "choco present: $(Get-Command choco -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source)"
+          $o = [ordered]@{ winget_present = [bool](Get-Command winget -ErrorAction SilentlyContinue) }
+          $o.choco = (Get-Command choco -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source)
           $u = 'https://download.opendesign.com/guestfiles/ODAFileConverter/ODAFileConverter_QT5_vc14_amd64dll.msi'
           try {
-            $r = Invoke-WebRequest -Uri $u -Method Head -MaximumRedirection 5 -ErrorAction Stop
-            "ODA url status: $($r.StatusCode) type $($r.Headers['Content-Type'])"
+            $r = Invoke-WebRequest -Uri $u -Method Head -MaximumRedirection 0 -ErrorAction Stop
+            $o.oda_status = $r.StatusCode
           } catch {
-            "ODA url threw: $($_.Exception.Message)"
-            if ($_.Exception.Response) { "ODA url status: $([int]$_.Exception.Response.StatusCode) location $($_.Exception.Response.Headers['Location'])" }
+            if ($_.Exception.Response) {
+              $o.oda_status = [int]$_.Exception.Response.StatusCode
+              $o.oda_location = [string]$_.Exception.Response.Headers['Location']
+            } else { $o.oda_error = $_.Exception.Message }
           }
+          try {
+            $c = Invoke-WebRequest -Uri $u -MaximumRedirection 5 -ErrorAction Stop
+            $o.oda_body_bytes = $c.RawContentLength
+          } catch { $o.oda_body_error = $_.Exception.Message }
+          $o.GetEnumerator() | ForEach-Object { "$($_.Key): $($_.Value)" }
+          $o | ConvertTo-Json | Set-Content -Encoding utf8 dist/v21h6/interop/oda.json
           exit 0
       - name: Install QCAD from Chocolatey (vendor msi, checksum pinned in the package)
         shell: pwsh
         run: |
-          try {
-            & choco install qcad -y --no-progress 2>&1 | Select-Object -Last 12
-            "choco exit: $LASTEXITCODE"
-          } catch { "choco threw: $($_.Exception.Message)" }
+          $q = [ordered]@{}
+          try { & choco install qcad -y --no-progress 2>&1 | Select-Object -Last 8; $q.choco_exit = $LASTEXITCODE } catch { $q.choco_error = $_.Exception.Message }
           $dir = 'C:\Program Files\QCAD'
-          if (Test-Path $dir) {
-            "QCAD dir present"
-            (Get-ChildItem $dir -Filter *.exe | Select-Object Name,Length | Format-Table -AutoSize | Out-String)
-            "QCAD version: $((Get-Item "$dir\qcad.exe" -ErrorAction SilentlyContinue).VersionInfo.FileVersion)"
-          } else { "QCAD dir missing" }
+          $q.dir_present = Test-Path $dir
+          if ($q.dir_present) {
+            $q.exe = (Get-ChildItem $dir -Filter *.exe | Select-Object -ExpandProperty Name) -join ', '
+            $q.version = (Get-Item "$dir\qcad.exe" -ErrorAction SilentlyContinue).VersionInfo.FileVersion
+          }
+          $q.GetEnumerator() | ForEach-Object { "$($_.Key): $($_.Value)" }
+          $q | ConvertTo-Json | Set-Content -Encoding utf8 dist/v21h6/interop/qcad_install.json
           exit 0
-      - name: QCAD opens the DWG our exporter wrote
+      - name: QCAD renders our DWG and our DXF, twice each, and we count the geometry
         shell: pwsh
         run: |
           $env:QT_QPA_PLATFORM = 'offscreen'
           New-Item -ItemType Directory -Force C:/qrun | Out-Null
           Copy-Item dist/v21h6/dwgexp233/gate-front.dwg C:/qrun/ours.dwg -Force
           Copy-Item dist/v21h6/dxf216/station-Front.dxf C:/qrun/ours.dxf -Force
-          "input dwg bytes: $((Get-Item C:/qrun/ours.dwg).Length)  dxf bytes: $((Get-Item C:/qrun/ours.dxf).Length)"
-          $tools = @('dwg2svg.exe','dwg2pdf.exe','dxf2svg.exe','dxf2pdf.exe')
-          foreach ($t in $tools) {
-            $p = "C:\Program Files\QCAD\$t"
-            if (-not (Test-Path $p)) { "$t missing"; continue }
-            if ($t -like 'dwg*') { $in = 'C:/qrun/ours.dwg'; $out = "C:/qrun/ours-$($t -replace '\.exe','').svg" } else { $in = 'C:/qrun/ours.dxf'; $out = "C:/qrun/ours-$($t -replace '\.exe','').svg" }
-            if ($t -like '*pdf') { $out = $out -replace '\.svg$','.pdf' }
-            & $p -o $out $in 2>&1 | Select-Object -Last 6
-            "--- $t exit: $LASTEXITCODE"
-            if (Test-Path $out) {
-              $len = (Get-Item $out).Length
-              "--- $t output: $out $len bytes"
-              if ($out -like '*.svg') {
-                $x = Get-Content $out -Raw
-                $paths = ([regex]::Matches($x,'<path')).Count
-                $lines = ([regex]::Matches($x,'<line')).Count
-                $circles = ([regex]::Matches($x,'<circle')).Count
-                $polys = ([regex]::Matches($x,'<polyline|<polygon')).Count
-                "--- svg elements: path $paths line $lines circle $circles poly $polys"
-              }
-            } else { "--- $t produced no file" }
+          $res = [ordered]@{}
+          $res.input_dwg_bytes = (Get-Item C:/qrun/ours.dwg).Length
+          $res.input_dxf_bytes = (Get-Item C:/qrun/ours.dxf).Length
+          function Render($exe, $in, $out) {
+            if (-not (Test-Path $exe)) { return @{ ok = $false; why = 'checker unavailable: ' + (Split-Path $exe -Leaf) + ' missing' } }
+            & $exe -o $out $in 2>&1 | Select-Object -Last 4 | Out-String | Write-Host
+            $code = $LASTEXITCODE
+            if (-not (Test-Path $out)) { return @{ ok = $false; why = "checker unavailable: no output, exit $code" } }
+            $x = Get-Content $out -Raw
+            return @{
+              ok = $true; exit = $code; bytes = (Get-Item $out).Length
+              viewbox = ([regex]::Match($x,'viewBox="([^"]+)"')).Groups[1].Value
+              path = ([regex]::Matches($x,'<path')).Count
+              line = ([regex]::Matches($x,'<line')).Count
+              circle = ([regex]::Matches($x,'<circle')).Count
+              poly = ([regex]::Matches($x,'<polyline|<polygon')).Count
+              groups = ([regex]::Matches($x,'<g ')).Count
+              layers = (([regex]::Matches($x,'inkscape:label="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }) -join '|')
+            }
           }
+          $res.dwg_run1 = Render 'C:\Program Files\QCAD\dwg2svg.exe' 'C:/qrun/ours.dwg' 'C:/qrun/dwg1.svg'
+          $res.dwg_run2 = Render 'C:\Program Files\QCAD\dwg2svg.exe' 'C:/qrun/ours.dwg' 'C:/qrun/dwg2.svg'
+          $res.dxf_run1 = Render 'C:\Program Files\QCAD\dxf2svg.exe' 'C:/qrun/ours.dxf' 'C:/qrun/dxf1.svg'
+          $res.dxf_run2 = Render 'C:\Program Files\QCAD\dxf2svg.exe' 'C:/qrun/ours.dxf' 'C:/qrun/dxf2.svg'
+          if ($res.dwg_run1.ok -and $res.dwg_run2.ok) {
+            $res.watermark_constant = ($res.dwg_run1.path -eq $res.dwg_run2.path) -and ($res.dwg_run1.line -eq $res.dwg_run2.line) -and ($res.dwg_run1.bytes -eq $res.dwg_run2.bytes)
+          }
+          $res | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 dist/v21h6/interop/qcad_render.json
+          $res | ConvertTo-Json -Depth 4
+          if (-not $res.dwg_run1.ok) { Write-Host "RESULT: $($res.dwg_run1.why)"; exit 1 }
           exit 0
       - name: LibreCAD opens the same DXF headless
         shell: pwsh
         run: |
-          try {
-            & choco install librecad -y --no-progress 2>&1 | Select-Object -Last 10
-            "choco exit: $LASTEXITCODE"
-          } catch { "choco threw: $($_.Exception.Message)" }
+          $l = [ordered]@{}
+          try { & choco install librecad -y --no-progress 2>&1 | Select-Object -Last 8; $l.choco_exit = $LASTEXITCODE } catch { $l.choco_error = $_.Exception.Message }
           $exe = Get-ChildItem 'C:/Program Files/LibreCAD','C:/Program Files (x86)/LibreCAD' -Recurse -Filter librecad.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $exe) { "LibreCAD exe missing"; exit 0 }
-          "LibreCAD exe: $($exe.FullName) version $($exe.VersionInfo.FileVersion)"
-          $env:QT_QPA_PLATFORM = 'offscreen'
-          $pr = Start-Process $exe.FullName -ArgumentList 'C:/qrun/ours.dxf' -PassThru -RedirectStandardOutput C:/qrun/lc-out.txt -RedirectStandardError C:/qrun/lc-err.txt
-          $alive = -not $pr.WaitForExit(45000)
-          if ($alive) { $pr.Kill() }
-          "LibreCAD stayed running 45s: $alive exit: $($pr.ExitCode)"
-          "--- stdout"; Get-Content C:/qrun/lc-out.txt -ErrorAction SilentlyContinue | Select-Object -Last 20
-          "--- stderr"; Get-Content C:/qrun/lc-err.txt -ErrorAction SilentlyContinue | Select-Object -Last 20
+          if (-not $exe) { $l.exe = 'missing' } else {
+            $l.exe = $exe.FullName
+            $l.version = $exe.VersionInfo.FileVersion
+            $env:QT_QPA_PLATFORM = 'offscreen'
+            $pr = Start-Process $exe.FullName -ArgumentList 'C:/qrun/ours.dxf' -PassThru -RedirectStandardOutput C:/qrun/lc-out.txt -RedirectStandardError C:/qrun/lc-err.txt
+            $l.stayed_45s = -not $pr.WaitForExit(45000)
+            if ($l.stayed_45s) { $pr.Kill() }
+            $l.exit = $pr.ExitCode
+            $l.stdout = (Get-Content C:/qrun/lc-out.txt -ErrorAction SilentlyContinue | Select-Object -Last 10) -join ' / '
+            $l.stderr = (Get-Content C:/qrun/lc-err.txt -ErrorAction SilentlyContinue | Select-Object -Last 10) -join ' / '
+          }
+          $l.GetEnumerator() | ForEach-Object { "$($_.Key): $($_.Value)" }
+          $l | ConvertTo-Json | Set-Content -Encoding utf8 dist/v21h6/interop/librecad.json
           exit 0
-      - name: Count what our own files contain, with ezdxf, for the comparison
+      - name: What our own files contain, with ezdxf, for the comparison
         shell: pwsh
         run: |
           python -m pip install --quiet --disable-pip-version-check ezdxf==1.4.5
-          python -c "import ezdxf,sys; d=ezdxf.readfile('dist/v21h6/dxf216/station-Front.dxf'); msp=d.modelspace(); print('our dxf: ezdxf',ezdxf.__version__,'entities',len(list(msp)),'layers',len(d.layers)); print('audit errors',len(d.audit().errors))"
+          @'
+import json, ezdxf
+from ezdxf import bbox
+out = {"ezdxf": ezdxf.__version__}
+d = ezdxf.readfile("dist/v21h6/dxf216/station-Front.dxf")
+msp = d.modelspace()
+out["dxf_entities"] = len(list(msp))
+out["dxf_layers"] = [l.dxf.name for l in d.layers]
+out["dxf_audit_errors"] = len(d.audit().errors)
+ext = bbox.extents(msp)
+out["dxf_extents_mm"] = [round(v, 2) for v in (ext.extmin.x, ext.extmin.y, ext.extmax.x, ext.extmax.y)] if ext.has_data else None
+open("dist/v21h6/interop/ezdxf.json", "w", encoding="utf-8").write(json.dumps(out, indent=2))
+print(json.dumps(out, indent=2))
+'@ | Set-Content -Encoding utf8 C:/qrun/count.py
+          python C:/qrun/count.py
+          exit 0
+      - name: Commit the probe evidence
+        shell: pwsh
+        run: |
+          git config user.name instinct-ci
+          git config user.email ci@local
+          git add dist/v21h6/interop
+          git commit -m "interop probe evidence: hardware, oda gate, qcad render, librecad, ezdxf" 2>&1 | Select-Object -Last 3
+          git pull --rebase --autostash origin main 2>&1 | Select-Object -Last 2
+          git push origin HEAD:main 2>&1 | Select-Object -Last 2
           exit 0
