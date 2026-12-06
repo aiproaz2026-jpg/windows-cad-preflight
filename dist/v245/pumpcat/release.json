@@ -1,0 +1,13 @@
+{
+ "tag": "standalone-v21-r74",
+ "asset": "CAD-Mahmoud-Zuhair-Setup-v245-pump-catalogue.exe",
+ "built_file": "CAD-Mahmoud-Zuhair-Setup-v245.exe",
+ "byte_size": 598903168,
+ "release_id": "471301813",
+ "create_http": "201",
+ "asset_http": "201",
+ "sha256": "79f25a8becae76d1c16a062ddb5a97caba752c6bc05538ff81ce2723c83aa0ea",
+ "md5": "fbac5429d8f6515290426984a9ca3c4d",
+ "gate": "run 47666865528, the same file was installed and gated in that job",
+ "note": "unsigned and experimental; not certified"
+}
