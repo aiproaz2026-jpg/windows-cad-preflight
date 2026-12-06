@@ -1,0 +1,6 @@
+try:
+    from DeltaEngineering import pump_catalogue_commands as _pcc
+    _pcc.register()
+except Exception as _e13:
+    import FreeCAD as _A13
+    _A13.Console.PrintError("pump catalogue command failed: " + str(_e13) + "\n")
